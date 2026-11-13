@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AURORA · Moda & Lifestyle</title>
+  <meta name="description" content="AURORA — moda e lifestyle premium. Peças atemporais com design sofisticado." />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Google Fonts: Plus Jakarta Sans + Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Configuração inline do Tailwind: cores e fontes da marca -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink:    '#111113',  // preto grafite principal
+            coal:   '#1c1c1f',  // grafite escuro
+            stone:  '#6b6b70',  // cinza texto
+            mist:   '#f5f4f1',  // fundo claro quente
+            amber:  '#c08a3e',  // acento âmbar (premium)
+            'amber-deep': '#9c6c2a',
+          },
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+          boxShadow: {
+            soft: '0 10px 40px -12px rgba(17,17,19,0.18)',
+            card: '0 4px 24px -8px rgba(17,17,19,0.12)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    h1,h2,h3,h4,.font-display { font-family: 'Plus Jakarta Sans', sans-serif; }
+    /* Esconder scrollbar horizontal das categorias no mobile */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    /* Animação de entrada suave */
+    @keyframes fadeUp { from { opacity:0; transform: translateY(16px);} to {opacity:1; transform:none;} }
+    .fade-up { animation: fadeUp .5s ease both; }
+  </style>
+</head>
+
+<body class="bg-white text-ink antialiased">
+
+  <!-- Selo DEMO discreto fixo -->
+  <div class="fixed bottom-4 left-4 z-[60] select-none pointer-events-none">
+    <span class="inline-flex items-center gap-1.5 rounded-full bg-ink/85 px-3 py-1 text-[11px] font-semibold tracking-widest text-white shadow-soft backdrop-blur">
+      <span class="h-1.5 w-1.5 rounded-full bg-amber animate-pulse"></span> DEMO
+    </span>
+  </div>
+
+  <!-- ====================== HEADER FIXO ====================== -->
+  <header class="fixed top-0 inset-x-0 z-50 border-b border-black/5 bg-white/80 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4 lg:px-8">
+      <!-- Logo -->
+      <a href="#inicio" class="font-display text-2xl font-extrabold tracking-[0.25em] text-ink">
+        AURORA
+      </a>
+
+      <!-- Navegação desktop -->
+      <nav class="hidden items-center gap-8 text-sm font-medium text-stone md:flex" aria-label="Navegação principal">
+        <a href="#inicio"     class="transition hover:text-ink">Início</a>
+        <a href="#novidades"  class="transition hover:text-ink">Novidades</a>
+        <a href="#colecoes"   class="transition hover:text-ink">Coleções</a>
+        <a href="#sobre"      class="transition hover:text-ink">Sobre</a>
+      </nav>
+
+      <!-- Ações -->
+      <div class="flex items-center gap-1">
+        <button onclick="toggleSearch()" aria-label="Buscar produtos"
+          class="grid h-10 w-10 place-items-center rounded-full text-ink transition hover:bg-mist">
+          <i data-lucide="search" class="h-5 w-5"></i>
+        </button>
+
+        <!-- Carrinho com badge -->
+        <button onclick="openCart()" aria-label="Abrir carrinho de compras"
+          class="relative grid h-10 w-10 place-items-center rounded-full text-ink transition hover:bg-mist">
+          <i data-lucide="shopping-bag" class="h-5 w-5"></i>
+          <span id="cartCount"
+            class="absolute -right-0.5 -top-0.5 grid h-5 min-w-[20px] place-items-center rounded-full bg-amber px-1 text-[11px] font-bold text-white">0</span>
+        </button>
+
+        <!-- Menu mobile -->
+        <button onclick="toggleMobileNav()" aria-label="Abrir menu"
+          class="grid h-10 w-10 place-items-center rounded-full text-ink transition hover:bg-mist md:hidden">
+          <i data-lucide="menu" class="h-5 w-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Barra de busca expansível -->
+    <div id="searchBar" class="hidden border-t border-black/5 bg-white px-5 py-3 lg:px-8">
+      <div class="mx-auto flex max-w-7xl items-center gap-3">
+        <i data-lucide="search" class="h-5 w-5 text-stone"></i>
+        <input id="searchInput" oninput="applyFilters()" type="text" placeholder="Buscar por produto..."
+          class="w-full bg-transparent text-sm outline-none placeholder:text-stone" />
+        <button onclick="toggleSearch()" aria-label="Fechar busca" class="text-stone hover:text-ink">
+          <i data-lucide="x" class="h-5 w-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Nav mobile -->
+    <nav id="mobileNav" class="hidden border-t border-black/5 bg-white px-5 py-3 md:hidden" aria-label="Navegação mobile">
+      <div class="flex flex-col gap-1 text-sm font-medium text-stone">
+        <a href="#inicio"    onclick="toggleMobileNav()" class="rounded-lg px-2 py-2 hover:bg-mist hover:text-ink">Início</a>
+        <a href="#novidades" onclick="toggleMobileNav()" class="rounded-lg px-2 py-2 hover:bg-mist hover:text-ink">Novidades</a>
+        <a href="#colecoes"  onclick="toggleMobileNav()" class="rounded-lg px-2 py-2 hover:bg-mist hover:text-ink">Coleções</a>
+        <a href="#sobre"     onclick="toggleMobileNav()" class="rounded-lg px-2 py-2 hover:bg-mist hover:text-ink">Sobre</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ====================== HERO ====================== -->
+  <section id="inicio" class="relative overflow-hidden pt-[72px]">
+    <div class="relative">
+      <!-- Imagem de fundo -->
+      <img src="https://picsum.photos/seed/aurora-hero-fashion/1920/1080"
+        alt="Modelo vestindo a coleção AURORA"
+        class="h-[78vh] min-h-[520px] w-full object-cover" />
+      <!-- Gradiente sobreposto -->
+      <div class="absolute inset-0 bg-gradient-to-r from-ink/85 via-ink/45 to-transparent"></div>
+
+      <!-- Conteúdo -->
+      <div class="absolute inset-0 flex items-center">
+        <div class="mx-auto w-full max-w-7xl px-5 lg:px-8">
+          <div class="max-w-xl text-white fade-up">
+            <span class="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-xs font-medium tracking-wide backdrop-blur">
+              <span class="h-1.5 w-1.5 rounded-full bg-amber"></span> Nova Coleção · Outono/Inverno
+            </span>
+            <h1 class="mt-6 font-display text-4xl font-extrabold leading-[1.05] sm:text-5xl lg:text-6xl">
+              Elegância que<br />acompanha o seu tempo
+            </h1>
+            <p class="mt-5 max-w-md text-base text-white/80 sm:text-lg">
+              Peças atemporais, tecidos nobres e design pensado para durar. Descubra a nova estação da AURORA.
+            </p>
+            <div class="mt-8 flex flex-wrap items-center gap-3">
+              <a href="#novidades"
+                class="inline-flex items-center gap-2 rounded-full bg-amber px-7 py-3.5 text-sm font-semibold text-white shadow-soft transition hover:bg-amber-deep hover:shadow-lg active:scale-95">
+                Comprar agora <i data-lucide="arrow-right" class="h-4 w-4"></i>
+              </a>
+              <a href="#colecoes"
+                class="inline-flex items-center gap-2 rounded-full border border-white/30 px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-white/10">
+                Ver coleções
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================== BENEFÍCIOS ====================== -->
+  <section class="border-b border-black/5 bg-mist">
+    <div class="mx-auto grid max-w-7xl grid-cols-2 gap-4 px-5 py-8 sm:grid-cols-4 lg:px-8">
+      <!-- cada benefício -->
+      <div class="flex items-center gap-3">
+        <span class="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white text-amber shadow-card"><i data-lucide="truck" class="h-5 w-5"></i></span>
+        <div><p class="text-sm font-semibold">Frete grátis</p><p class="text-xs text-stone">Acima de R$ 299</p></div>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white text-amber shadow-card"><i data-lucide="refresh-ccw" class="h-5 w-5"></i></span>
+        <div><p class="text-sm font-semibold">Troca fácil</p><p class="text-xs text-stone">Até 30 dias</p></div>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white text-amber shadow-card"><i data-lucide="shield-check" class="h-5 w-5"></i></span>
+        <div><p class="text-sm font-semibold">Pagamento seguro</p><p class="text-xs text-stone">Ambiente protegido</p></div>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white text-amber shadow-card"><i data-lucide="credit-card" class="h-5 w-5"></i></span>
+        <div><p class="text-sm font-semibold">Em até 10x</p><p class="text-xs text-stone">Sem juros</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================== PRODUTOS + FILTROS ====================== -->
+  <section id="novidades" class="mx-auto max-w-7xl px-5 py-16 lg:px-8 lg:py-20">
+    <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-amber">Seleção AURORA</p>
+        <h2 class="mt-2 font-display text-3xl font-bold sm:text-4xl">Novidades em destaque</h2>
+      </div>
+      <p class="max-w-sm text-sm text-stone">Curadoria das peças mais desejadas da temporada. Filtre por categoria e encontre o seu estilo.</p>
+    </div>
+
+    <!-- Barra de categorias / filtros -->
+    <div id="filterBar" class="no-scrollbar mt-8 flex gap-2 overflow-x-auto pb-1">
+      <!-- botões gerados via JS -->
+    </div>
+
+    <!-- Grade de produtos -->
+    <div id="productGrid" class="mt-8 grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-6 lg:grid-cols-4">
+      <!-- cards gerados via JS -->
+    </div>
+
+    <!-- mensagem vazio -->
+    <p id="emptyState" class="hidden py-16 text-center text-stone">Nenhum produto encontrado para sua busca.</p>
+  </section>
+
+  <!-- ====================== COLEÇÕES ====================== -->
+  <section id="colecoes" class="bg-ink py-16 text-white lg:py-24">
+    <div class="mx-auto max-w-7xl px-5 lg:px-8">
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-amber">Explore</p>
+          <h2 class="mt-2 font-display text-3xl font-bold sm:text-4xl">Nossas coleções</h2>
+        </div>
+      </div>
+      <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <!-- coleção 1 (destaque grande) -->
+        <a href="#novidades" class="group relative col-span-1 overflow-hidden rounded-3xl sm:col-span-2 lg:row-span-2 lg:col-span-1">
+          <img src="https://picsum.photos/seed/aurora-col-essencial/800/1000" alt="Coleção Essencial" class="h-72 w-full object-cover transition duration-700 group-hover:scale-105 lg:h-full" />
+          <div class="absolute inset-0 bg-gradient-to-t from-ink/80 to-transparent"></div>
+          <div class="absolute bottom-0 p-6">
+            <h3 class="font-display text-2xl font-bold">Essencial</h3>
+            <p class="mt-1 text-sm text-white/75">O básico reinventado</p>
+          </div>
+        </a>
+        <a href="#novidades" class="group relative overflow-hidden rounded-3xl">
+          <img src="https://picsum.photos/seed/aurora-col-urbano/800/600" alt="Coleção Urbano" class="h-56 w-full object-cover transition duration-700 group-hover:scale-105" />
+          <div class="absolute inset-0 bg-gradient-to-t from-ink/80 to-transparent"></div>
+          <div class="absolute bottom-0 p-6"><h3 class="font-display text-xl font-bold">Urbano</h3><p class="mt-1 text-sm text-white/75">Para o dia a dia</p></div>
+        </a>
+        <a href="#novidades" class="group relative overflow-hidden rounded-3xl">
+          <img src="https://picsum.photos/seed/aurora-col-noite/800/600" alt="Coleção Noite" class="h-56 w-full object-cover transition duration-700 group-hover:scale-105" />
+          <div class="absolute inset-0 bg-gradient-to-t from-ink/80 to-transparent"></div>
+          <div class="absolute bottom-0 p-6"><h3 class="font-display text-xl font-bold">Noite</h3><p class="mt-1 text-sm text-white/75">Ocasiões especiais</p></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================== SOBRE ====================== -->
+  <section id="sobre" class="mx-auto max-w-7xl px-5 py-16 lg:px-8 lg:py-24">
+    <div class="grid items-center gap-12 lg:grid-cols-2">
+      <div class="relative">
+        <img src="https://picsum.photos/seed/aurora-sobre-atelie/800/900" alt="Ateliê AURORA" class="w-full rounded-3xl object-cover shadow-soft" />
+        <div class="absolute -bottom-6 -right-2 rounded-2xl bg-amber px-6 py-4 text-white shadow-soft sm:-right-6">
+          <p class="font-display text-3xl font-extrabold">12<span class="text-amber-deep">+</span></p>
+          <p class="text-xs">anos de história</p>
+        </div>
+      </div>
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-amber">Sobre a AURORA</p>
+        <h2 class="mt-2 font-display text-3xl font-bold sm:text-4xl">Moda feita para durar</h2>
+        <p class="mt-5 text-stone">Nascemos da crença de que estilo e responsabilidade caminham juntos. Cada peça AURORA é desenhada com atenção ao detalhe, produzida com tecidos selecionados e pensada para acompanhar você por muitas estações.</p>
+        <p class="mt-4 text-stone">Trabalhamos com produção consciente, fornecedores parceiros e um compromisso real com a qualidade — porque elegância de verdade é aquela que respeita o tempo.</p>
+        <div class="mt-8 grid grid-cols-3 gap-6">
+          <div><p class="font-display text-2xl font-bold">50k+</p><p class="text-xs text-stone">clientes felizes</p></div>
+          <div><p class="font-display text-2xl font-bold">4.9★</p><p class="text-xs text-stone">avaliação média</p></div>
+          <div><p class="font-display text-2xl font-bold">100%</p><p class="text-xs text-stone">algodão certificado</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================== NEWSLETTER ====================== -->
+  <section class="bg-mist">
+    <div class="mx-auto max-w-3xl px-5 py-16 text-center lg:py-20">
+      <h2 class="font-display text-3xl font-bold sm:text-4xl">Entre para o clube AURORA</h2>
+      <p class="mx-auto mt-3 max-w-md text-stone">Receba novidades, acesso antecipado a coleções e 10% de desconto na primeira compra.</p>
+      <form onsubmit="subscribeNewsletter(event)" class="mx-auto mt-8 flex max-w-md flex-col gap-3 sm:flex-row">
+        <input type="email" required placeholder="Seu melhor e-mail" aria-label="E-mail para newsletter"
+          class="w-full rounded-full border border-black/10 bg-white px-5 py-3.5 text-sm outline-none transition focus:border-amber focus:ring-2 focus:ring-amber/30" />
+        <button type="submit"
+          class="shrink-0 rounded-full bg-ink px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-coal active:scale-95">Inscrever</button>
+      </form>
+      <p id="newsletterMsg" class="mt-3 hidden text-sm font-medium text-amber-deep">Pronto! Verifique seu e-mail. 🎉</p>
+    </div>
+  </section>
+
+  <!-- ====================== RODAPÉ ====================== -->
+  <footer class="bg-ink text-white">
+    <div class="mx-auto max-w-7xl px-5 py-14 lg:px-8">
+      <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+        <div>
+          <p class="font-display text-2xl font-extrabold tracking-[0.25em]">AURORA</p>
+          <p class="mt-4 max-w-xs text-sm text-white/60">Moda e lifestyle premium. Peças atemporais para quem valoriza o essencial.</p>
+          <div class="mt-5 flex gap-2">
+            <a href="#" aria-label="Instagram" class="grid h-10 w-10 place-items-center rounded-full bg-white/10 transition hover:bg-amber"><i data-lucide="instagram" class="h-5 w-5"></i></a>
+            <a href="#" aria-label="Facebook"  class="grid h-10 w-10 place-items-center rounded-full bg-white/10 transition hover:bg-amber"><i data-lucide="facebook" class="h-5 w-5"></i></a>
+            <a href="#" aria-label="Twitter"   class="grid h-10 w-10 place-items-center rounded-full bg-white/10 transition hover:bg-amber"><i data-lucide="twitter" class="h-5 w-5"></i></a>
+            <a href="#" aria-label="YouTube"   class="grid h-10 w-10 place-items-center rounded-full bg-white/10 transition hover:bg-amber"><i data-lucide="youtube" class="h-5 w-5"></i></a>
+          </div>
+        </div>
+        <div>
+          <h4 class="text-sm font-semibold">Loja</h4>
+          <ul class="mt-4 space-y-2.5 text-sm text-white/60">
+            <li><a href="#novidades" class="transition hover:text-white">Novidades</a></li>
+            <li><a href="#colecoes" class="transition hover:text-white">Coleções</a></li>
+            <li><a href="#novidades" class="transition hover:text-white">Mais vendidos</a></li>
+            <li><a href="#novidades" class="transition hover:text-white">Promoções</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-sm font-semibold">Ajuda</h4>
+          <ul class="mt-4 space-y-2.5 text-sm text-white/60">
+            <li><a href="#" class="transition hover:text-white">Central de atendimento</a></li>
+            <li><a href="#" class="transition hover:text-white">Trocas e devoluções</a></li>
+            <li><a href="#" class="transition hover:text-white">Rastrear pedido</a></li>
+            <li><a href="#" class="transition hover:text-white">Guia de tamanhos</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-sm font-semibold">Pagamento</h4>
+          <p class="mt-4 text-sm text-white/60">Aceitamos as principais formas de pagamento:</p>
+          <div class="mt-4 flex flex-wrap gap-2">
+            <span class="rounded-md bg-white/10 px-3 py-1.5 text-xs font-medium">Visa</span>
+            <span class="rounded-md bg-white/10 px-3 py-1.5 text-xs font-medium">Master</span>
+            <span class="rounded-md bg-white/10 px-3 py-1.5 text-xs font-medium">Pix</span>
+            <span class="rounded-md bg-white/10 px-3 py-1.5 text-xs font-medium">Boleto</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 text-center text-sm text-white/50 sm:flex-row sm:text-left">
+        <p>© 2026 AURORA. Site demonstrativo · Modelo disponível para personalização</p>
+        <a href="../index.html" class="inline-flex items-center gap-1.5 font-medium text-white/80 transition hover:text-amber">← Voltar ao portfólio</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ====================== DRAWER DO CARRINHO ====================== -->
+  <div id="cartOverlay" onclick="closeCart()" class="fixed inset-0 z-[70] hidden bg-ink/40 backdrop-blur-sm transition-opacity"></div>
+
+  <aside id="cartDrawer" aria-label="Carrinho de compras"
+    class="fixed right-0 top-0 z-[80] flex h-full w-full max-w-md translate-x-full flex-col bg-white shadow-2xl transition-transform duration-300">
+    <!-- Cabeçalho -->
+    <div class="flex items-center justify-between border-b border-black/5 px-6 py-5">
+      <h3 class="font-display text-lg font-bold">Seu carrinho</h3>
+      <button onclick="closeCart()" aria-label="Fechar carrinho" class="grid h-9 w-9 place-items-center rounded-full text-stone transition hover:bg-mist hover:text-ink">
+        <i data-lucide="x" class="h-5 w-5"></i>
+      </button>
+    </div>
+
+    <!-- Itens -->
+    <div id="cartItems" class="flex-1 space-y-4 overflow-y-auto px-6 py-5"></div>
+
+    <!-- Estado vazio -->
+    <div id="cartEmpty" class="flex flex-1 flex-col items-center justify-center px-6 text-center">
+      <span class="grid h-16 w-16 place-items-center rounded-full bg-mist text-stone"><i data-lucide="shopping-bag" class="h-7 w-7"></i></span>
+      <p class="mt-4 font-medium">Seu carrinho está vazio</p>
+      <p class="mt-1 text-sm text-stone">Adicione peças para começar.</p>
+      <button onclick="closeCart()" class="mt-5 rounded-full bg-ink px-6 py-3 text-sm font-semibold text-white transition hover:bg-coal">Explorar produtos</button>
+    </div>
+
+    <!-- Rodapé / total -->
+    <div id="cartFooter" class="border-t border-black/5 px-6 py-5">
+      <div class="flex items-center justify-between text-sm text-stone">
+        <span>Subtotal</span><span id="cartSubtotal">R$ 0,00</span>
+      </div>
+      <div class="mt-1 flex items-center justify-between text-sm text-stone">
+        <span>Frete</span><span id="cartShipping" class="text-amber-deep">Grátis</span>
+      </div>
+      <div class="mt-3 flex items-center justify-between border-t border-black/5 pt-3 font-display text-lg font-bold">
+        <span>Total</span><span id="cartTotal">R$ 0,00</span>
+      </div>
+      <button onclick="openCheckout()"
+        class="mt-4 w-full rounded-full bg-amber py-3.5 text-sm font-semibold text-white transition hover:bg-amber-deep active:scale-[0.98]">
+        Finalizar compra
+      </button>
+    </div>
+  </aside>
+
+  <!-- ====================== MODAL DE CHECKOUT ====================== -->
+  <div id="checkoutModal" class="fixed inset-0 z-[90] hidden items-center justify-center p-4">
+    <div onclick="closeCheckout()" class="absolute inset-0 bg-ink/50 backdrop-blur-sm"></div>
+
+    <div class="relative max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-3xl bg-white p-6 shadow-2xl sm:p-8">
+      <!-- Formulário -->
+      <div id="checkoutForm">
+        <div class="flex items-center justify-between">
+          <h3 class="font-display text-xl font-bold">Finalizar pedido</h3>
+          <button onclick="closeCheckout()" aria-label="Fechar" class="grid h-9 w-9 place-items-center rounded-full text-stone transition hover:bg-mist hover:text-ink"><i data-lucide="x" class="h-5 w-5"></i></button>
+        </div>
+        <p class="mt-1 text-sm text-stone">Pagamento simulado — nenhum dado é enviado.</p>
+
+        <form onsubmit="confirmOrder(event)" class="mt-6 space-y-4">
+          <div>
+            <label class="text-xs font-semibold text-ink">Nome completo</label>
+            <input name="nome" required placeholder="Maria Silva"
+              class="mt-1 w-full rounded-xl border border-black/10 px-4 py-3 text-sm outline-none transition focus:border-amber focus:ring-2 focus:ring-amber/30" />
+          </div>
+          <div>
+            <label class="text-xs font-semibold text-ink">E-mail</label>
+            <input name="email" type="email" required placeholder="maria@email.com"
+              class="mt-1 w-full rounded-xl border border-black/10 px-4 py-3 text-sm outline-none transition focus:border-amber focus:ring-2 focus:ring-amber/30" />
+          </div>
+          <div>
+            <label class="text-xs font-semibold text-ink">Endereço de entrega</label>
+            <input name="endereco" required placeholder="Rua, número, cidade - UF"
+              class="mt-1 w-full rounded-xl border border-black/10 px-4 py-3 text-sm outline-none transition focus:border-amber focus:ring-2 focus:ring-amber/30" />
+          </div>
+          <div>
+            <label class="text-xs font-semibold text-ink">Número do cartão (fictício)</label>
+            <input name="cartao" required inputmode="numeric" maxlength="19" placeholder="0000 0000 0000 0000"
+              oninput="formatCard(this)"
+              class="mt-1 w-full rounded-xl border border-black/10 px-4 py-3 text-sm outline-none transition focus:border-amber focus:ring-2 focus:ring-amber/30" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="text-xs font-semibold text-ink">Validade</label>
+              <input name="validade" required maxlength="5" placeholder="MM/AA"
+                class="mt-1 w-full rounded-xl border border-black/10 px-4 py-3 text-sm outline-none transition focus:border-amber focus:ring-2 focus:ring-amber/30" />
+            </div>
+            <div>
+              <label class="text-xs font-semibold text-ink">CVV</label>
+              <input name="cvv" required inputmode="numeric" maxlength="4" placeholder="123"
+                class="mt-1 w-full rounded-xl border border-black/10 px-4 py-3 text-sm outline-none transition focus:border-amber focus:ring-2 focus:ring-amber/30" />
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between rounded-xl bg-mist px-4 py-3">
+            <span class="text-sm text-stone">Total a pagar</span>
+            <span id="checkoutTotal" class="font-display text-lg font-bold">R$ 0,00</span>
+          </div>
+
+          <button type="submit"
+            class="w-full rounded-full bg-amber py-3.5 text-sm font-semibold text-white transition hover:bg-amber-deep active:scale-[0.98]">
+            Confirmar pagamento
+          </button>
+        </form>
+      </div>
+
+      <!-- Confirmação -->
+      <div id="checkoutSuccess" class="hidden py-6 text-center">
+        <span class="mx-auto grid h-16 w-16 place-items-center rounded-full bg-amber/15 text-amber"><i data-lucide="check" class="h-8 w-8"></i></span>
+        <h3 class="mt-5 font-display text-2xl font-bold">Pedido confirmado!</h3>
+        <p class="mx-auto mt-2 max-w-xs text-sm text-stone">Obrigado pela sua compra. Você receberá os detalhes por e-mail em instantes.</p>
+        <p class="mt-4 text-sm font-medium">Pedido <span id="orderNumber" class="text-amber-deep"></span></p>
+        <button onclick="closeCheckout()" class="mt-6 rounded-full bg-ink px-7 py-3 text-sm font-semibold text-white transition hover:bg-coal">Continuar comprando</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast de feedback -->
+  <div id="toast" class="fixed bottom-6 left-1/2 z-[100] -translate-x-1/2 translate-y-4 rounded-full bg-ink px-5 py-3 text-sm font-medium text-white opacity-0 shadow-soft transition-all duration-300">
+  </div>
+
+  <!-- ====================== JAVASCRIPT ====================== -->
+  <script>
+  /* ---------- Dados dos produtos ---------- */
+  const PRODUCTS = [
+    { id:'p1', name:'Casaco Trench Atemporal', cat:'Roupas',     price:589.90, rating:4.9, seed:'aurora-trench' },
+    { id:'p2', name:'Camisa de Linho Areia',   cat:'Roupas',     price:229.90, rating:4.7, seed:'aurora-linho' },
+    { id:'p3', name:'Bolsa Estruturada Cognac',cat:'Acessórios', price:449.90, rating:4.8, seed:'aurora-bolsa' },
+    { id:'p4', name:'Tênis Minimal Branco',    cat:'Calçados',   price:399.90, rating:4.6, seed:'aurora-tenis' },
+    { id:'p5', name:'Cachecol de Lã Grafite',  cat:'Acessórios', price:159.90, rating:4.9, seed:'aurora-cachecol' },
+    { id:'p6', name:'Vestido Midi Oliva',      cat:'Roupas',     price:339.90, rating:4.8, seed:'aurora-vestido' },
+    { id:'p7', name:'Bota de Couro Ébano',     cat:'Calçados',   price:629.90, rating:4.9, seed:'aurora-bota' },
+    { id:'p8', name:'Manta Aconchego Bege',    cat:'Casa',       price:199.90, rating:4.7, seed:'aurora-manta' },
+    { id:'p9', name:'Óculos Acetato Tartaruga',cat:'Acessórios', price:289.90, rating:4.5, seed:'aurora-oculos' },
+    { id:'p10',name:'Vela Aromática Âmbar',    cat:'Casa',       price:89.90,  rating:4.8, seed:'aurora-vela' },
+    { id:'p11',name:'Calça Alfaiataria Grafite',cat:'Roupas',    price:359.90, rating:4.7, seed:'aurora-calca' },
+    { id:'p12',name:'Jogo de Toalhas Premium', cat:'Casa',       price:149.90, rating:4.6, seed:'aurora-toalha' },
+  ];
+  const CATEGORIES = ['Todos','Roupas','Acessórios','Calçados','Casa'];
+
+  let activeCat = 'Todos';
+  let cart = JSON.parse(localStorage.getItem('aurora_cart') || '{}'); // { id: qty }
+
+  /* ---------- Utilidades ---------- */
+  const BRL = v => v.toLocaleString('pt-BR', { style:'currency', currency:'BRL' });
+  const findProduct = id => PRODUCTS.find(p => p.id === id);
+  const refreshIcons = () => { if (window.lucide) lucide.createIcons(); };
+
+  function stars(rating){
+    const full = Math.round(rating);
+    let s = '';
+    for (let i=1;i<=5;i++){
+      s += `<i data-lucide="star" class="h-3.5 w-3.5 ${i<=full?'fill-amber text-amber':'text-black/15'}"></i>`;
+    }
+    return s;
+  }
+
+  /* ---------- Filtros (categoria + busca) ---------- */
+  function renderFilters(){
+    const bar = document.getElementById('filterBar');
+    bar.innerHTML = CATEGORIES.map(c => {
+      const on = c === activeCat;
+      return `<button onclick="setCategory('${c}')"
+        class="shrink-0 rounded-full px-5 py-2.5 text-sm font-medium transition ${on
+          ? 'bg-ink text-white shadow-card'
+          : 'border border-black/10 text-stone hover:border-ink hover:text-ink'}">${c}</button>`;
+    }).join('');
+  }
+  function setCategory(c){ activeCat = c; renderFilters(); applyFilters(); }
+
+  function applyFilters(){
+    const q = (document.getElementById('searchInput').value || '').toLowerCase().trim();
+    const list = PRODUCTS.filter(p =>
+      (activeCat === 'Todos' || p.cat === activeCat) &&
+      (q === '' || p.name.toLowerCase().includes(q))
+    );
+    renderProducts(list);
+  }
+
+  /* ---------- Grade de produtos ---------- */
+  function renderProducts(list){
+    const grid = document.getElementById('productGrid');
+    const empty = document.getElementById('emptyState');
+    empty.classList.toggle('hidden', list.length !== 0);
+
+    grid.innerHTML = list.map(p => `
+      <article class="group flex flex-col">
+        <div class="relative overflow-hidden rounded-2xl bg-mist">
+          <img src="https://picsum.photos/seed/${p.seed}/600/700" alt="${p.name}"
+            loading="lazy"
+            class="aspect-[5/6] w-full object-cover transition duration-700 group-hover:scale-105" />
+          <span class="absolute left-3 top-3 rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-semibold text-ink backdrop-blur">${p.cat}</span>
+          <!-- botão adicionar (aparece no hover em desktop) -->
+          <button onclick="addToCart('${p.id}')" aria-label="Adicionar ${p.name} ao carrinho"
+            class="absolute inset-x-3 bottom-3 flex translate-y-2 items-center justify-center gap-2 rounded-full bg-ink/95 py-2.5 text-xs font-semibold text-white opacity-0 backdrop-blur transition-all duration-300 hover:bg-amber group-hover:translate-y-0 group-hover:opacity-100">
+            <i data-lucide="plus" class="h-4 w-4"></i> Adicionar
+          </button>
+        </div>
+        <div class="mt-3 flex flex-1 flex-col">
+          <div class="flex items-center gap-1">${stars(p.rating)}<span class="ml-1 text-xs text-stone">${p.rating.toFixed(1)}</span></div>
+          <h3 class="mt-1.5 text-sm font-semibold leading-snug">${p.name}</h3>
+          <div class="mt-auto flex items-center justify-between pt-2">
+            <p class="font-display text-base font-bold">${BRL(p.price)}</p>
+            <button onclick="addToCart('${p.id}')" aria-label="Adicionar ${p.name}"
+              class="grid h-9 w-9 place-items-center rounded-full bg-mist text-ink transition hover:bg-amber hover:text-white sm:hidden">
+              <i data-lucide="plus" class="h-4 w-4"></i>
+            </button>
+          </div>
+        </div>
+      </article>`).join('');
+    refreshIcons();
+  }
+
+  /* ---------- Carrinho ---------- */
+  function saveCart(){ localStorage.setItem('aurora_cart', JSON.stringify(cart)); }
+
+  function cartCount(){ return Object.values(cart).reduce((a,b)=>a+b,0); }
+  function cartSubtotal(){ return Object.entries(cart).reduce((sum,[id,q])=> sum + (findProduct(id)?.price||0)*q, 0); }
+
+  function addToCart(id){
+    cart[id] = (cart[id]||0) + 1;
+    saveCart(); updateCartUI();
+    showToast('Adicionado ao carrinho');
+  }
+  function changeQty(id, delta){
+    cart[id] = (cart[id]||0) + delta;
+    if (cart[id] <= 0) delete cart[id];
+    saveCart(); updateCartUI();
+  }
+  function removeItem(id){ delete cart[id]; saveCart(); updateCartUI(); }
+
+  function updateCartUI(){
+    const count = cartCount();
+    document.getElementById('cartCount').textContent = count;
+
+    const itemsEl = document.getElementById('cartItems');
+    const emptyEl = document.getElementById('cartEmpty');
+    const footerEl = document.getElementById('cartFooter');
+    const entries = Object.entries(cart);
+
+    if (entries.length === 0){
+      itemsEl.classList.add('hidden');
+      footerEl.classList.add('hidden');
+      emptyEl.classList.remove('hidden');
+    } else {
+      itemsEl.classList.remove('hidden');
+      footerEl.classList.remove('hidden');
+      emptyEl.classList.add('hidden');
+
+      itemsEl.innerHTML = entries.map(([id,q]) => {
+        const p = findProduct(id); if(!p) return '';
+        return `
+        <div class="flex gap-3">
+          <img src="https://picsum.photos/seed/${p.seed}/200/200" alt="${p.name}" class="h-20 w-20 shrink-0 rounded-xl object-cover" />
+          <div class="flex flex-1 flex-col">
+            <div class="flex items-start justify-between gap-2">
+              <h4 class="text-sm font-semibold leading-snug">${p.name}</h4>
+              <button onclick="removeItem('${id}')" aria-label="Remover ${p.name}" class="text-stone transition hover:text-ink"><i data-lucide="trash-2" class="h-4 w-4"></i></button>
+            </div>
+            <p class="text-xs text-stone">${BRL(p.price)}</p>
+            <div class="mt-auto flex items-center justify-between">
+              <div class="flex items-center gap-1 rounded-full border border-black/10">
+                <button onclick="changeQty('${id}',-1)" aria-label="Diminuir" class="grid h-8 w-8 place-items-center rounded-full transition hover:bg-mist"><i data-lucide="minus" class="h-3.5 w-3.5"></i></button>
+                <span class="w-5 text-center text-sm font-semibold">${q}</span>
+                <button onclick="changeQty('${id}',1)" aria-label="Aumentar" class="grid h-8 w-8 place-items-center rounded-full transition hover:bg-mist"><i data-lucide="plus" class="h-3.5 w-3.5"></i></button>
+              </div>
+              <span class="font-display text-sm font-bold">${BRL(p.price*q)}</span>
+            </div>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    const sub = cartSubtotal();
+    document.getElementById('cartSubtotal').textContent = BRL(sub);
+    document.getElementById('cartTotal').textContent = BRL(sub);
+    document.getElementById('cartShipping').textContent = sub >= 299 || sub === 0 ? 'Grátis' : BRL(29.90);
+    if (sub > 0 && sub < 299){
+      const total = sub + 29.90;
+      document.getElementById('cartTotal').textContent = BRL(total);
+    }
+    refreshIcons();
+  }
+
+  function getTotal(){
+    const sub = cartSubtotal();
+    return sub > 0 && sub < 299 ? sub + 29.90 : sub;
+  }
+
+  /* ---------- Abrir/fechar drawer ---------- */
+  function openCart(){
+    document.getElementById('cartOverlay').classList.remove('hidden');
+    document.getElementById('cartDrawer').classList.remove('translate-x-full');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeCart(){
+    document.getElementById('cartOverlay').classList.add('hidden');
+    document.getElementById('cartDrawer').classList.add('translate-x-full');
+    document.body.style.overflow = '';
+  }
+
+  /* ---------- Checkout ---------- */
+  function openCheckout(){
+    if (cartCount() === 0){ showToast('Seu carrinho está vazio'); return; }
+    closeCart();
+    document.getElementById('checkoutForm').classList.remove('hidden');
+    document.getElementById('checkoutSuccess').classList.add('hidden');
+    document.getElementById('checkoutTotal').textContent = BRL(getTotal());
+    const modal = document.getElementById('checkoutModal');
+    modal.classList.remove('hidden'); modal.classList.add('flex');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeCheckout(){
+    const modal = document.getElementById('checkoutModal');
+    modal.classList.add('hidden'); modal.classList.remove('flex');
+    document.body.style.overflow = '';
+  }
+  function formatCard(el){
+    el.value = el.value.replace(/\D/g,'').slice(0,16).replace(/(.{4})/g,'$1 ').trim();
+  }
+  function confirmOrder(e){
+    e.preventDefault();
+    // Validação básica já garantida pelos required; gera pedido simulado
+    cart = {}; saveCart(); updateCartUI();
+    document.getElementById('checkoutForm').classList.add('hidden');
+    document.getElementById('orderNumber').textContent = '#AUR' + Math.floor(100000 + Math.random()*900000);
+    document.getElementById('checkoutSuccess').classList.remove('hidden');
+    refreshIcons();
+  }
+
+  /* ---------- Busca / nav / newsletter ---------- */
+  function toggleSearch(){
+    const bar = document.getElementById('searchBar');
+    bar.classList.toggle('hidden');
+    if (!bar.classList.contains('hidden')) document.getElementById('searchInput').focus();
+  }
+  function toggleMobileNav(){ document.getElementById('mobileNav').classList.toggle('hidden'); }
+  function subscribeNewsletter(e){ e.preventDefault(); e.target.reset(); document.getElementById('newsletterMsg').classList.remove('hidden'); }
+
+  /* ---------- Toast ---------- */
+  let toastTimer;
+  function showToast(msg){
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.remove('translate-y-4','opacity-0');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(()=> t.classList.add('translate-y-4','opacity-0'), 2000);
+  }
+
+  /* ---------- Fechar com ESC ---------- */
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape'){ closeCart(); closeCheckout(); }
+  });
+
+  /* ---------- Inicialização ---------- */
+  renderFilters();
+  applyFilters();
+  updateCartUI();
+  refreshIcons();
+  </script>
+</body>
+</html>

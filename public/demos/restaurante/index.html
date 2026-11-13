@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trattoria Bella · Cozinha Italiana Artesanal</title>
+  <meta name="description" content="Trattoria Bella — cozinha italiana artesanal, massas frescas, pizzas em forno a lenha e ambiente acolhedor. Peça delivery ou reserve sua mesa." />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Configuração do Tailwind (paleta quente e elegante: vinho/terracota + creme + verde escuro) -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            vinho:     { DEFAULT: '#7b2c3b', dark: '#5e1f2c', light: '#9c4453' },
+            terracota: { DEFAULT: '#c4633a', light: '#d98158' },
+            creme:     { DEFAULT: '#faf4e8', soft: '#f3e9d6' },
+            oliva:     { DEFAULT: '#2f4030', dark: '#22301f' },
+            dourado:   { DEFAULT: '#c9a24b' },
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'serif'],
+            sans:  ['Inter', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+    body { background-color: #faf4e8; }
+    /* Esconde a barra de rolagem do drawer mantendo o scroll */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    /* Animação suave de entrada */
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+    .animate-fadeUp { animation: fadeUp .5s ease both; }
+    /* Microinteração nos cartões do cardápio */
+    .menu-card { transition: transform .25s ease, box-shadow .25s ease; }
+    .menu-card:hover { transform: translateY(-6px); box-shadow: 0 18px 40px -18px rgba(94,31,44,.45); }
+  </style>
+</head>
+
+<body class="font-sans text-oliva-dark antialiased">
+
+  <!-- ====================== HEADER ====================== -->
+  <header id="topo" class="fixed top-0 inset-x-0 z-40 bg-creme/90 backdrop-blur border-b border-vinho/10">
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between" aria-label="Navegação principal">
+      <!-- Logo -->
+      <a href="#topo" class="flex items-center gap-2 group">
+        <span class="grid place-items-center w-9 h-9 rounded-full bg-vinho text-creme font-serif font-bold text-lg group-hover:bg-vinho-dark transition-colors">B</span>
+        <span class="font-serif text-xl sm:text-2xl font-bold text-vinho tracking-tight leading-none">
+          Trattoria <span class="text-terracota">Bella</span>
+        </span>
+      </a>
+
+      <!-- Navegação desktop -->
+      <ul class="hidden lg:flex items-center gap-7 text-sm font-medium">
+        <li><a href="#topo" class="hover:text-terracota transition-colors">Início</a></li>
+        <li><a href="#cardapio" class="hover:text-terracota transition-colors">Cardápio</a></li>
+        <li><a href="#sobre" class="hover:text-terracota transition-colors">Sobre</a></li>
+        <li><a href="#reservas" class="hover:text-terracota transition-colors">Reservas</a></li>
+        <li><a href="#contato" class="hover:text-terracota transition-colors">Contato</a></li>
+      </ul>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Botão sacola -->
+        <button onclick="abrirSacola()" class="relative grid place-items-center w-10 h-10 rounded-full hover:bg-vinho/10 transition-colors" aria-label="Abrir sacola de pedido">
+          <i data-lucide="shopping-bag" class="w-5 h-5 text-vinho"></i>
+          <span id="contadorSacola" class="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 grid place-items-center rounded-full bg-terracota text-white text-[10px] font-bold scale-0 transition-transform">0</span>
+        </button>
+
+        <!-- CTA delivery -->
+        <a href="#cardapio" class="hidden sm:inline-flex items-center gap-2 bg-vinho hover:bg-vinho-dark text-creme text-sm font-semibold px-4 py-2.5 rounded-full transition-colors shadow-sm">
+          <i data-lucide="bike" class="w-4 h-4"></i> Pedir Delivery
+        </a>
+
+        <!-- Menu mobile -->
+        <button onclick="toggleMenuMobile()" class="lg:hidden grid place-items-center w-10 h-10 rounded-full hover:bg-vinho/10" aria-label="Abrir menu">
+          <i data-lucide="menu" class="w-6 h-6 text-vinho"></i>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Menu mobile dropdown -->
+    <div id="menuMobile" class="lg:hidden hidden border-t border-vinho/10 bg-creme">
+      <ul class="px-6 py-4 space-y-3 text-sm font-medium">
+        <li><a href="#topo" onclick="toggleMenuMobile()" class="block py-1">Início</a></li>
+        <li><a href="#cardapio" onclick="toggleMenuMobile()" class="block py-1">Cardápio</a></li>
+        <li><a href="#sobre" onclick="toggleMenuMobile()" class="block py-1">Sobre</a></li>
+        <li><a href="#reservas" onclick="toggleMenuMobile()" class="block py-1">Reservas</a></li>
+        <li><a href="#contato" onclick="toggleMenuMobile()" class="block py-1">Contato</a></li>
+        <li><a href="#cardapio" onclick="toggleMenuMobile()" class="inline-flex items-center gap-2 bg-vinho text-creme px-4 py-2 rounded-full mt-2"><i data-lucide="bike" class="w-4 h-4"></i> Pedir Delivery</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- ====================== HERO ====================== -->
+  <section class="relative min-h-screen flex items-center pt-16 overflow-hidden">
+    <!-- Imagem de fundo apetitosa -->
+    <div class="absolute inset-0">
+      <img src="https://picsum.photos/seed/pasta/1600/1100" alt="Prato de massa italiana artesanal" class="w-full h-full object-cover" />
+      <div class="absolute inset-0 bg-gradient-to-r from-oliva-dark/90 via-vinho-dark/70 to-vinho/30"></div>
+    </div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 py-20 w-full">
+      <div class="max-w-2xl text-creme animate-fadeUp">
+        <p class="inline-flex items-center gap-2 text-dourado font-medium tracking-widest uppercase text-xs mb-5">
+          <span class="w-8 h-px bg-dourado"></span> Cozinha Italiana Artesanal
+        </p>
+        <h1 class="font-serif text-5xl sm:text-6xl lg:text-7xl font-bold leading-[1.05] mb-6">
+          Trattoria <span class="text-terracota-light italic">Bella</span>
+        </h1>
+        <p class="text-lg sm:text-xl text-creme/90 mb-9 max-w-lg leading-relaxed">
+          Massas frescas feitas à mão, pizzas em forno a lenha e o sabor genuíno da Itália em cada detalhe. <em class="text-dourado not-italic font-medium">Buon appetito!</em>
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <a href="#cardapio" class="inline-flex items-center gap-2 bg-terracota hover:bg-terracota-light text-white font-semibold px-7 py-3.5 rounded-full transition-colors shadow-lg shadow-vinho-dark/30">
+            <i data-lucide="utensils-crossed" class="w-5 h-5"></i> Ver cardápio
+          </a>
+          <a href="#reservas" class="inline-flex items-center gap-2 bg-creme/10 hover:bg-creme/20 border border-creme/40 text-creme font-semibold px-7 py-3.5 rounded-full backdrop-blur transition-colors">
+            <i data-lucide="calendar-heart" class="w-5 h-5"></i> Reservar mesa
+          </a>
+        </div>
+
+        <!-- Selos -->
+        <div class="flex flex-wrap gap-x-8 gap-y-3 mt-12 text-sm text-creme/85">
+          <span class="inline-flex items-center gap-2"><i data-lucide="star" class="w-4 h-4 text-dourado fill-dourado"></i> 4,9 · +2.300 avaliações</span>
+          <span class="inline-flex items-center gap-2"><i data-lucide="clock" class="w-4 h-4 text-dourado"></i> Entrega em ~40 min</span>
+          <span class="inline-flex items-center gap-2"><i data-lucide="leaf" class="w-4 h-4 text-dourado"></i> Ingredientes frescos</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================== CARDÁPIO ====================== -->
+  <section id="cardapio" class="py-20 sm:py-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <p class="text-terracota font-medium tracking-widest uppercase text-xs mb-3">Il Menu</p>
+        <h2 class="font-serif text-4xl sm:text-5xl font-bold text-vinho mb-4">Nosso Cardápio</h2>
+        <p class="text-oliva/80">Receitas tradicionais preparadas diariamente com ingredientes selecionados. Escolha uma categoria e monte seu pedido.</p>
+      </div>
+
+      <!-- Abas das categorias -->
+      <div id="abasCardapio" class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-12" role="tablist" aria-label="Categorias do cardápio">
+        <!-- Botões gerados via JS -->
+      </div>
+
+      <!-- Grade de itens -->
+      <div id="gradeCardapio" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Itens gerados via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================== DESTAQUES / PRATOS DO CHEF ====================== -->
+  <section class="py-20 sm:py-24 bg-oliva text-creme">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <p class="text-dourado font-medium tracking-widest uppercase text-xs mb-3">Speciale dello Chef</p>
+        <h2 class="font-serif text-4xl sm:text-5xl font-bold mb-4">Os Destaques da Casa</h2>
+        <p class="text-creme/75">Criações assinadas pelo Chef Lorenzo Bianchi, com mais de 25 anos de cozinha italiana.</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        <!-- Destaque 1 -->
+        <article class="group">
+          <div class="relative overflow-hidden rounded-2xl mb-5">
+            <img src="https://picsum.photos/seed/risotto/600/450" alt="Risoto de funghi com trufas" class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-500" />
+            <span class="absolute top-4 left-4 bg-dourado text-oliva-dark text-xs font-bold px-3 py-1 rounded-full">Mais pedido</span>
+          </div>
+          <h3 class="font-serif text-2xl font-semibold mb-2">Risotto ai Funghi</h3>
+          <p class="text-creme/70 text-sm leading-relaxed">Arroz arbóreo cremoso com funghi porcini, finalizado com lâminas de trufa negra e parmesão de 24 meses.</p>
+        </article>
+        <!-- Destaque 2 -->
+        <article class="group">
+          <div class="relative overflow-hidden rounded-2xl mb-5">
+            <img src="https://picsum.photos/seed/osso/600/450" alt="Osso buco com polenta cremosa" class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-500" />
+            <span class="absolute top-4 left-4 bg-terracota text-white text-xs font-bold px-3 py-1 rounded-full">Do Chef</span>
+          </div>
+          <h3 class="font-serif text-2xl font-semibold mb-2">Osso Buco alla Milanese</h3>
+          <p class="text-creme/70 text-sm leading-relaxed">Ossobuco cozido lentamente por 6 horas no vinho tinto, servido sobre polenta cremosa e gremolata.</p>
+        </article>
+        <!-- Destaque 3 -->
+        <article class="group">
+          <div class="relative overflow-hidden rounded-2xl mb-5">
+            <img src="https://picsum.photos/seed/tiramisu/600/450" alt="Tiramisù tradicional" class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-500" />
+            <span class="absolute top-4 left-4 bg-vinho text-creme text-xs font-bold px-3 py-1 rounded-full">Imperdível</span>
+          </div>
+          <h3 class="font-serif text-2xl font-semibold mb-2">Tiramisù della Nonna</h3>
+          <p class="text-creme/70 text-sm leading-relaxed">A receita secreta da Nonna Maria: biscoito champagne, café espresso, mascarpone aveludado e cacau.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================== SOBRE / NOSSA HISTÓRIA ====================== -->
+  <section id="sobre" class="py-20 sm:py-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+      <!-- Imagem -->
+      <div class="relative">
+        <img src="https://picsum.photos/seed/trattoria/700/800" alt="Ambiente acolhedor da Trattoria Bella" class="rounded-2xl w-full h-[420px] sm:h-[520px] object-cover shadow-xl" />
+        <div class="absolute -bottom-6 -right-4 sm:-right-6 bg-vinho text-creme rounded-2xl px-7 py-5 shadow-xl">
+          <p class="font-serif text-4xl font-bold leading-none">38</p>
+          <p class="text-creme/80 text-sm mt-1">anos de tradição</p>
+        </div>
+      </div>
+
+      <!-- Texto -->
+      <div>
+        <p class="text-terracota font-medium tracking-widest uppercase text-xs mb-3">La Nostra Storia</p>
+        <h2 class="font-serif text-4xl sm:text-5xl font-bold text-vinho mb-6 leading-tight">Um pedacinho da Itália no coração da cidade</h2>
+        <p class="text-oliva/80 leading-relaxed mb-4">
+          Fundada em 1988 pela família Bianchi, a Trattoria Bella nasceu do desejo de levar à mesa o verdadeiro sabor da cozinha italiana. Tudo começou com a Nonna Maria e suas receitas trazidas da Toscana.
+        </p>
+        <p class="text-oliva/80 leading-relaxed mb-8">
+          Hoje, três gerações depois, mantemos viva a mesma paixão: massas frescas feitas à mão todas as manhãs, molhos cozidos lentamente e ingredientes escolhidos a dedo. Aqui, cada prato é servido com o calor de uma casa de família.
+        </p>
+        <div class="grid grid-cols-3 gap-4 text-center">
+          <div class="bg-creme-soft rounded-xl py-4">
+            <i data-lucide="wheat" class="w-6 h-6 mx-auto text-terracota mb-2"></i>
+            <p class="text-sm font-medium">Massa fresca diária</p>
+          </div>
+          <div class="bg-creme-soft rounded-xl py-4">
+            <i data-lucide="flame" class="w-6 h-6 mx-auto text-terracota mb-2"></i>
+            <p class="text-sm font-medium">Forno a lenha</p>
+          </div>
+          <div class="bg-creme-soft rounded-xl py-4">
+            <i data-lucide="heart-handshake" class="w-6 h-6 mx-auto text-terracota mb-2"></i>
+            <p class="text-sm font-medium">Receitas de família</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================== RESERVA DE MESA ====================== -->
+  <section id="reservas" class="py-20 sm:py-28 bg-creme-soft">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-12 items-center">
+      <!-- Texto + imagem -->
+      <div>
+        <p class="text-terracota font-medium tracking-widest uppercase text-xs mb-3">Prenota un Tavolo</p>
+        <h2 class="font-serif text-4xl sm:text-5xl font-bold text-vinho mb-5 leading-tight">Reserve a sua mesa</h2>
+        <p class="text-oliva/80 leading-relaxed mb-8">Garanta o seu lugar para uma noite especial. Preencha o formulário e receba a confirmação na hora. Para grupos acima de 10 pessoas, fale conosco pelo telefone.</p>
+        <img src="https://picsum.photos/seed/winetable/700/420" alt="Mesa posta com vinho e velas" class="rounded-2xl w-full h-56 sm:h-64 object-cover shadow-lg" />
+      </div>
+
+      <!-- Formulário -->
+      <div class="bg-creme rounded-2xl shadow-xl p-6 sm:p-8 border border-vinho/10">
+        <form id="formReserva" novalidate class="space-y-5">
+          <div>
+            <label for="r-nome" class="block text-sm font-medium mb-1.5">Nome completo</label>
+            <input id="r-nome" name="nome" type="text" placeholder="Ex.: Maria Oliveira"
+              class="w-full rounded-lg border border-oliva/20 bg-white px-4 py-2.5 text-sm focus:border-terracota focus:ring-2 focus:ring-terracota/30 outline-none transition" />
+            <p class="erro hidden text-xs text-vinho mt-1"></p>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label for="r-data" class="block text-sm font-medium mb-1.5">Data</label>
+              <input id="r-data" name="data" type="date"
+                class="w-full rounded-lg border border-oliva/20 bg-white px-4 py-2.5 text-sm focus:border-terracota focus:ring-2 focus:ring-terracota/30 outline-none transition" />
+              <p class="erro hidden text-xs text-vinho mt-1"></p>
+            </div>
+            <div>
+              <label for="r-hora" class="block text-sm font-medium mb-1.5">Horário</label>
+              <input id="r-hora" name="hora" type="time" min="11:00" max="23:00"
+                class="w-full rounded-lg border border-oliva/20 bg-white px-4 py-2.5 text-sm focus:border-terracota focus:ring-2 focus:ring-terracota/30 outline-none transition" />
+              <p class="erro hidden text-xs text-vinho mt-1"></p>
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label for="r-pessoas" class="block text-sm font-medium mb-1.5">Nº de pessoas</label>
+              <select id="r-pessoas" name="pessoas"
+                class="w-full rounded-lg border border-oliva/20 bg-white px-4 py-2.5 text-sm focus:border-terracota focus:ring-2 focus:ring-terracota/30 outline-none transition">
+                <option value="">Selecione</option>
+                <option>1</option><option>2</option><option>3</option><option>4</option>
+                <option>5</option><option>6</option><option>7</option><option>8</option>
+                <option>9</option><option>10</option>
+              </select>
+              <p class="erro hidden text-xs text-vinho mt-1"></p>
+            </div>
+            <div>
+              <label for="r-tel" class="block text-sm font-medium mb-1.5">Telefone</label>
+              <input id="r-tel" name="telefone" type="tel" placeholder="(11) 99999-9999"
+                class="w-full rounded-lg border border-oliva/20 bg-white px-4 py-2.5 text-sm focus:border-terracota focus:ring-2 focus:ring-terracota/30 outline-none transition" />
+              <p class="erro hidden text-xs text-vinho mt-1"></p>
+            </div>
+          </div>
+
+          <button type="submit" class="w-full inline-flex items-center justify-center gap-2 bg-vinho hover:bg-vinho-dark text-creme font-semibold py-3 rounded-lg transition-colors shadow-sm">
+            <i data-lucide="calendar-check" class="w-5 h-5"></i> Confirmar reserva
+          </button>
+
+          <!-- Mensagem de confirmação -->
+          <div id="reservaOk" class="hidden items-start gap-3 bg-oliva/10 border border-oliva/30 text-oliva-dark rounded-lg p-4 text-sm">
+            <i data-lucide="party-popper" class="w-5 h-5 shrink-0 text-oliva"></i>
+            <p id="reservaOkTexto"></p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================== AVALIAÇÕES ====================== -->
+  <section class="py-20 sm:py-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <p class="text-terracota font-medium tracking-widest uppercase text-xs mb-3">Recensioni</p>
+        <h2 class="font-serif text-4xl sm:text-5xl font-bold text-vinho mb-4">O que dizem nossos clientes</h2>
+        <div class="flex items-center justify-center gap-1 text-dourado">
+          <i data-lucide="star" class="w-5 h-5 fill-dourado"></i>
+          <i data-lucide="star" class="w-5 h-5 fill-dourado"></i>
+          <i data-lucide="star" class="w-5 h-5 fill-dourado"></i>
+          <i data-lucide="star" class="w-5 h-5 fill-dourado"></i>
+          <i data-lucide="star" class="w-5 h-5 fill-dourado"></i>
+          <span class="text-oliva/70 text-sm ml-2">4,9 de 5 · baseado em 2.300+ avaliações</span>
+        </div>
+      </div>
+
+      <div id="gradeAvaliacoes" class="grid md:grid-cols-3 gap-6">
+        <!-- Avaliações geradas via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================== LOCALIZAÇÃO E CONTATO ====================== -->
+  <section id="contato" class="py-20 sm:py-28 bg-oliva-dark text-creme">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <p class="text-dourado font-medium tracking-widest uppercase text-xs mb-3">Dove Siamo</p>
+        <h2 class="font-serif text-4xl sm:text-5xl font-bold mb-4">Onde nos encontrar</h2>
+        <p class="text-creme/70">Venha nos visitar ou peça delivery. Estamos te esperando com a mesa posta.</p>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-10 items-stretch">
+        <!-- Mapa -->
+        <div class="rounded-2xl overflow-hidden shadow-xl min-h-[340px]">
+          <iframe
+            title="Mapa da localização da Trattoria Bella"
+            src="https://www.google.com/maps?q=Rua+Augusta+S%C3%A3o+Paulo&output=embed"
+            class="w-full h-full min-h-[340px] border-0"
+            loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+
+        <!-- Infos -->
+        <div class="grid sm:grid-cols-2 gap-5">
+          <div class="bg-oliva rounded-2xl p-6">
+            <i data-lucide="map-pin" class="w-6 h-6 text-dourado mb-3"></i>
+            <h3 class="font-serif text-xl font-semibold mb-2">Endereço</h3>
+            <p class="text-creme/75 text-sm leading-relaxed">Rua Augusta, 1420 — Consolação<br />São Paulo · SP · 01304-001</p>
+          </div>
+          <div class="bg-oliva rounded-2xl p-6">
+            <i data-lucide="phone" class="w-6 h-6 text-dourado mb-3"></i>
+            <h3 class="font-serif text-xl font-semibold mb-2">Contato</h3>
+            <p class="text-creme/75 text-sm leading-relaxed">(11) 3456-7890<br />contato@trattoriabella.com.br</p>
+          </div>
+          <div class="bg-oliva rounded-2xl p-6">
+            <i data-lucide="clock" class="w-6 h-6 text-dourado mb-3"></i>
+            <h3 class="font-serif text-xl font-semibold mb-2">Horários</h3>
+            <p class="text-creme/75 text-sm leading-relaxed">Ter a Dom: 11h30 — 23h30<br />Segunda: fechado</p>
+          </div>
+          <div class="bg-oliva rounded-2xl p-6">
+            <i data-lucide="bike" class="w-6 h-6 text-dourado mb-3"></i>
+            <h3 class="font-serif text-xl font-semibold mb-2">Delivery</h3>
+            <p class="text-creme/75 text-sm leading-relaxed">Todos os dias<br />18h — 23h · ~40 min</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================== RODAPÉ ====================== -->
+  <footer class="bg-vinho-dark text-creme/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-14">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
+        <!-- Marca -->
+        <div>
+          <div class="flex items-center gap-2 mb-4">
+            <span class="grid place-items-center w-9 h-9 rounded-full bg-terracota text-creme font-serif font-bold text-lg">B</span>
+            <span class="font-serif text-xl font-bold text-creme">Trattoria <span class="text-terracota-light">Bella</span></span>
+          </div>
+          <p class="text-sm leading-relaxed text-creme/70">Cozinha italiana artesanal desde 1988. Sabor, tradição e o calor de uma casa de família.</p>
+        </div>
+
+        <!-- Links -->
+        <div>
+          <h4 class="font-serif text-lg text-creme font-semibold mb-4">Navegação</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#cardapio" class="hover:text-terracota-light transition-colors">Cardápio</a></li>
+            <li><a href="#sobre" class="hover:text-terracota-light transition-colors">Nossa história</a></li>
+            <li><a href="#reservas" class="hover:text-terracota-light transition-colors">Reservas</a></li>
+            <li><a href="#contato" class="hover:text-terracota-light transition-colors">Contato</a></li>
+          </ul>
+        </div>
+
+        <!-- Horários -->
+        <div>
+          <h4 class="font-serif text-lg text-creme font-semibold mb-4">Horários</h4>
+          <ul class="space-y-2 text-sm text-creme/70">
+            <li class="flex justify-between gap-4"><span>Ter — Sex</span><span>11h30 — 23h</span></li>
+            <li class="flex justify-between gap-4"><span>Sáb — Dom</span><span>11h30 — 23h30</span></li>
+            <li class="flex justify-between gap-4"><span>Segunda</span><span class="text-terracota-light">Fechado</span></li>
+          </ul>
+        </div>
+
+        <!-- Redes sociais -->
+        <div>
+          <h4 class="font-serif text-lg text-creme font-semibold mb-4">Siga-nos</h4>
+          <div class="flex gap-3">
+            <a href="#" aria-label="Instagram" class="grid place-items-center w-10 h-10 rounded-full bg-creme/10 hover:bg-terracota transition-colors"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+            <a href="#" aria-label="Facebook" class="grid place-items-center w-10 h-10 rounded-full bg-creme/10 hover:bg-terracota transition-colors"><i data-lucide="facebook" class="w-5 h-5"></i></a>
+            <a href="#" aria-label="WhatsApp" class="grid place-items-center w-10 h-10 rounded-full bg-creme/10 hover:bg-terracota transition-colors"><i data-lucide="message-circle" class="w-5 h-5"></i></a>
+          </div>
+          <a href="#cardapio" class="inline-flex items-center gap-2 mt-5 bg-terracota hover:bg-terracota-light text-white text-sm font-semibold px-4 py-2.5 rounded-full transition-colors">
+            <i data-lucide="bike" class="w-4 h-4"></i> Pedir Delivery
+          </a>
+        </div>
+      </div>
+
+      <!-- Linha demo -->
+      <div class="border-t border-creme/15 mt-12 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
+        <p class="text-creme/60 text-center sm:text-left">
+          Site demonstrativo · Modelo disponível para personalização
+        </p>
+        <div class="flex items-center gap-4">
+          <span class="inline-flex items-center gap-1.5 bg-creme/10 text-creme/80 text-xs font-semibold px-2.5 py-1 rounded-full border border-creme/20">
+            <i data-lucide="flask-conical" class="w-3.5 h-3.5"></i> DEMO
+          </span>
+          <a href="../index.html" class="inline-flex items-center gap-1.5 hover:text-terracota-light transition-colors">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i> Voltar ao portfólio
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ====================== SACOLA / DRAWER ====================== -->
+  <div id="overlaySacola" onclick="fecharSacola()" class="fixed inset-0 bg-black/50 z-50 opacity-0 pointer-events-none transition-opacity"></div>
+
+  <aside id="sacola" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-creme shadow-2xl translate-x-full transition-transform duration-300 flex flex-col" aria-label="Sacola de pedido">
+    <!-- Cabeçalho -->
+    <div class="flex items-center justify-between px-6 py-5 border-b border-vinho/10">
+      <h3 class="font-serif text-2xl font-bold text-vinho flex items-center gap-2">
+        <i data-lucide="shopping-bag" class="w-6 h-6"></i> Sua sacola
+      </h3>
+      <button onclick="fecharSacola()" class="grid place-items-center w-9 h-9 rounded-full hover:bg-vinho/10" aria-label="Fechar sacola">
+        <i data-lucide="x" class="w-5 h-5 text-vinho"></i>
+      </button>
+    </div>
+
+    <!-- Itens -->
+    <div id="itensSacola" class="flex-1 overflow-y-auto no-scrollbar px-6 py-4 space-y-4">
+      <!-- Itens gerados via JS -->
+    </div>
+
+    <!-- Sacola vazia -->
+    <div id="sacolaVazia" class="flex-1 flex flex-col items-center justify-center text-center px-8 text-oliva/60">
+      <i data-lucide="utensils" class="w-12 h-12 mb-4 text-vinho/30"></i>
+      <p class="font-medium">Sua sacola está vazia</p>
+      <p class="text-sm mt-1">Adicione pratos deliciosos do nosso cardápio!</p>
+    </div>
+
+    <!-- Total e checkout -->
+    <div class="border-t border-vinho/10 px-6 py-5 bg-creme-soft">
+      <div class="flex justify-between text-sm text-oliva/70 mb-1">
+        <span>Subtotal</span><span id="subtotalSacola">R$ 0,00</span>
+      </div>
+      <div class="flex justify-between text-sm text-oliva/70 mb-3">
+        <span>Taxa de entrega</span><span id="taxaSacola">R$ 0,00</span>
+      </div>
+      <div class="flex justify-between font-bold text-lg text-vinho mb-4">
+        <span>Total</span><span id="totalSacola">R$ 0,00</span>
+      </div>
+      <button id="btnFinalizar" onclick="finalizarPedido()" disabled
+        class="w-full inline-flex items-center justify-center gap-2 bg-vinho hover:bg-vinho-dark disabled:opacity-40 disabled:cursor-not-allowed text-creme font-semibold py-3 rounded-lg transition-colors">
+        <i data-lucide="check-circle-2" class="w-5 h-5"></i> Finalizar pedido
+      </button>
+    </div>
+  </aside>
+
+  <!-- ====================== MODAL DE PEDIDO CONFIRMADO ====================== -->
+  <div id="modalPedido" class="fixed inset-0 z-[60] hidden items-center justify-center p-4">
+    <div onclick="fecharModalPedido()" class="absolute inset-0 bg-black/60"></div>
+    <div class="relative bg-creme rounded-2xl shadow-2xl max-w-sm w-full p-8 text-center animate-fadeUp">
+      <div class="mx-auto w-16 h-16 grid place-items-center rounded-full bg-oliva/15 mb-5">
+        <i data-lucide="check" class="w-8 h-8 text-oliva"></i>
+      </div>
+      <h3 class="font-serif text-2xl font-bold text-vinho mb-2">Pedido confirmado!</h3>
+      <p class="text-oliva/80 text-sm mb-1">Obrigado pelo seu pedido. <em>Grazie mille!</em></p>
+      <p id="modalPedidoResumo" class="text-oliva/70 text-sm mb-6"></p>
+      <div class="bg-creme-soft rounded-lg py-3 px-4 text-sm text-oliva-dark mb-6 flex items-center justify-center gap-2">
+        <i data-lucide="bike" class="w-4 h-4 text-terracota"></i> Entrega estimada: <strong>~40 minutos</strong>
+      </div>
+      <button onclick="fecharModalPedido()" class="w-full bg-vinho hover:bg-vinho-dark text-creme font-semibold py-3 rounded-lg transition-colors">
+        Fechar
+      </button>
+    </div>
+  </div>
+
+  <!-- ====================== TOAST ====================== -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[70] bg-oliva-dark text-creme text-sm font-medium px-5 py-3 rounded-full shadow-xl flex items-center gap-2 opacity-0 translate-y-4 pointer-events-none transition-all">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-dourado"></i>
+    <span id="toastTexto"></span>
+  </div>
+
+  <!-- ====================== JAVASCRIPT ====================== -->
+  <script>
+    /* =========================================================
+       DADOS DO CARDÁPIO
+       ========================================================= */
+    const CARDAPIO = {
+      entradas: [
+        { id: 'e1', nome: 'Bruschetta al Pomodoro', desc: 'Pão italiano tostado, tomate fresco, manjericão e azeite extravirgem.', preco: 28.90, seed: 'bruschetta' },
+        { id: 'e2', nome: 'Antipasto della Casa', desc: 'Seleção de frios, queijos, azeitonas e legumes grelhados.', preco: 54.90, seed: 'antipasto' },
+        { id: 'e3', nome: 'Arancini Siciliani', desc: 'Bolinhos crocantes de risoto recheados com ragù e mozzarella.', preco: 36.90, seed: 'arancini' },
+        { id: 'e4', nome: 'Caprese di Bufala', desc: 'Mozzarella de búfala, tomate, manjericão e redução balsâmica.', preco: 42.90, seed: 'caprese' },
+      ],
+      massas: [
+        { id: 'm1', nome: 'Spaghetti alla Carbonara', desc: 'Massa fresca, guanciale, ovos, pecorino e pimenta-do-reino.', preco: 58.90, seed: 'carbonara' },
+        { id: 'm2', nome: 'Tagliatelle al Ragù', desc: 'Tagliatelle artesanal com ragù bolonhês cozido por 4 horas.', preco: 62.90, seed: 'tagliatelle' },
+        { id: 'm3', nome: 'Lasagna della Nonna', desc: 'Camadas de massa, molho bolonhesa, bechamel e parmesão gratinado.', preco: 64.90, seed: 'lasagna' },
+        { id: 'm4', nome: 'Ravioli di Ricotta', desc: 'Ravioli recheado com ricota e espinafre ao molho de manteiga e sálvia.', preco: 59.90, seed: 'ravioli' },
+        { id: 'm5', nome: 'Gnocchi al Pesto', desc: 'Nhoque de batata artesanal com pesto genovês e pinoli.', preco: 56.90, seed: 'gnocchi' },
+        { id: 'm6', nome: 'Fettuccine Alfredo', desc: 'Fettuccine ao creme de parmesão aveludado com toque de noz-moscada.', preco: 57.90, seed: 'fettuccine' },
+      ],
+      pizzas: [
+        { id: 'p1', nome: 'Pizza Margherita', desc: 'Molho de tomate San Marzano, mozzarella de búfala e manjericão.', preco: 49.90, seed: 'pizza' },
+        { id: 'p2', nome: 'Pizza Quattro Formaggi', desc: 'Mozzarella, gorgonzola, parmesão e provolone.', preco: 58.90, seed: 'cheesepizza' },
+        { id: 'p3', nome: 'Pizza Diavola', desc: 'Molho de tomate, mozzarella e salame picante calabrês.', preco: 56.90, seed: 'pepperoni' },
+        { id: 'p4', nome: 'Pizza Prosciutto e Funghi', desc: 'Presunto cru, cogumelos frescos, mozzarella e orégano.', preco: 62.90, seed: 'prosciutto' },
+      ],
+      sobremesas: [
+        { id: 's1', nome: 'Tiramisù della Nonna', desc: 'Biscoito champagne, café espresso, mascarpone e cacau.', preco: 32.90, seed: 'tiramisu' },
+        { id: 's2', nome: 'Panna Cotta ai Frutti', desc: 'Creme aveludado de baunilha com calda de frutas vermelhas.', preco: 28.90, seed: 'pannacotta' },
+        { id: 's3', nome: 'Cannoli Siciliani', desc: 'Casquinha crocante recheada com creme de ricota e gotas de chocolate.', preco: 30.90, seed: 'cannoli' },
+        { id: 's4', nome: 'Gelato Artesanal', desc: 'Três bolas de sorvete italiano: pistache, stracciatella e limão.', preco: 26.90, seed: 'gelato' },
+      ],
+      bebidas: [
+        { id: 'b1', nome: 'Vinho Chianti (taça)', desc: 'Vinho tinto toscano, encorpado e elegante.', preco: 34.90, seed: 'wine' },
+        { id: 'b2', nome: 'Aperol Spritz', desc: 'Aperol, prosecco, água com gás e laranja.', preco: 32.90, seed: 'spritz' },
+        { id: 'b3', nome: 'Limonata Italiana', desc: 'Limão siciliano, água com gás e hortelã.', preco: 16.90, seed: 'lemonade' },
+        { id: 'b4', nome: 'Espresso', desc: 'Café espresso italiano encorpado.', preco: 9.90, seed: 'espresso' },
+      ],
+    };
+
+    const CATEGORIAS = [
+      { chave: 'entradas',   rotulo: 'Entradas',   icone: 'salad' },
+      { chave: 'massas',     rotulo: 'Massas',     icone: 'wheat' },
+      { chave: 'pizzas',     rotulo: 'Pizzas',     icone: 'pizza' },
+      { chave: 'sobremesas', rotulo: 'Sobremesas', icone: 'ice-cream-cone' },
+      { chave: 'bebidas',    rotulo: 'Bebidas',    icone: 'wine' },
+    ];
+
+    const TAXA_ENTREGA = 8.90;
+
+    /* Estado do carrinho: { id: { item, qtd } } */
+    const carrinho = {};
+    let categoriaAtual = 'massas';
+
+    /* Helper de formatação em R$ */
+    const brl = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+    /* Busca um item em qualquer categoria pelo id */
+    function acharItem(id) {
+      for (const cat in CARDAPIO) {
+        const found = CARDAPIO[cat].find(i => i.id === id);
+        if (found) return found;
+      }
+      return null;
+    }
+
+    /* =========================================================
+       RENDERIZAÇÃO DAS ABAS E DO CARDÁPIO
+       ========================================================= */
+    function renderAbas() {
+      const wrap = document.getElementById('abasCardapio');
+      wrap.innerHTML = CATEGORIAS.map(c => `
+        <button role="tab" data-cat="${c.chave}" onclick="trocarCategoria('${c.chave}')"
+          aria-selected="${c.chave === categoriaAtual}"
+          class="aba inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full text-sm font-semibold border transition-colors
+          ${c.chave === categoriaAtual
+            ? 'bg-vinho text-creme border-vinho'
+            : 'bg-transparent text-vinho border-vinho/25 hover:bg-vinho/10'}">
+          <i data-lucide="${c.icone}" class="w-4 h-4"></i> ${c.rotulo}
+        </button>`).join('');
+      lucide.createIcons();
+    }
+
+    function renderCardapio() {
+      const grade = document.getElementById('gradeCardapio');
+      const itens = CARDAPIO[categoriaAtual];
+      grade.innerHTML = itens.map((item, idx) => `
+        <article class="menu-card bg-white rounded-2xl overflow-hidden border border-vinho/10 flex flex-col animate-fadeUp" style="animation-delay:${idx * 60}ms">
+          <div class="relative h-44 overflow-hidden">
+            <img src="https://picsum.photos/seed/${item.seed}/400/300" alt="${item.nome}" class="w-full h-full object-cover" />
+          </div>
+          <div class="p-5 flex flex-col flex-1">
+            <h3 class="font-serif text-xl font-semibold text-vinho mb-1.5">${item.nome}</h3>
+            <p class="text-sm text-oliva/70 leading-relaxed flex-1">${item.desc}</p>
+            <div class="flex items-center justify-between mt-4">
+              <span class="font-bold text-lg text-terracota">${brl(item.preco)}</span>
+              <button onclick="adicionarItem('${item.id}')"
+                class="inline-flex items-center gap-1.5 bg-vinho hover:bg-vinho-dark text-creme text-sm font-semibold px-4 py-2 rounded-full transition-colors active:scale-95">
+                <i data-lucide="plus" class="w-4 h-4"></i> Adicionar
+              </button>
+            </div>
+          </div>
+        </article>`).join('');
+      lucide.createIcons();
+    }
+
+    function trocarCategoria(chave) {
+      categoriaAtual = chave;
+      renderAbas();
+      renderCardapio();
+    }
+
+    /* =========================================================
+       LÓGICA DO CARRINHO / SACOLA
+       ========================================================= */
+    function adicionarItem(id) {
+      const item = acharItem(id);
+      if (!item) return;
+      if (carrinho[id]) carrinho[id].qtd++;
+      else carrinho[id] = { item, qtd: 1 };
+      atualizarSacola();
+      mostrarToast(`${item.nome} adicionado à sacola`);
+      // microinteração no contador
+      const c = document.getElementById('contadorSacola');
+      c.classList.remove('scale-0'); c.classList.add('scale-110');
+      setTimeout(() => c.classList.remove('scale-110'), 150);
+    }
+
+    function alterarQtd(id, delta) {
+      if (!carrinho[id]) return;
+      carrinho[id].qtd += delta;
+      if (carrinho[id].qtd <= 0) delete carrinho[id];
+      atualizarSacola();
+    }
+
+    function removerItem(id) {
+      delete carrinho[id];
+      atualizarSacola();
+    }
+
+    function atualizarSacola() {
+      const ids = Object.keys(carrinho);
+      const totalItens = ids.reduce((s, id) => s + carrinho[id].qtd, 0);
+      const subtotal = ids.reduce((s, id) => s + carrinho[id].item.preco * carrinho[id].qtd, 0);
+
+      // Contador no header
+      const contador = document.getElementById('contadorSacola');
+      contador.textContent = totalItens;
+      contador.classList.toggle('scale-0', totalItens === 0);
+
+      // Lista de itens / vazio
+      const listaEl = document.getElementById('itensSacola');
+      const vazioEl = document.getElementById('sacolaVazia');
+      if (totalItens === 0) {
+        listaEl.classList.add('hidden');
+        vazioEl.classList.remove('hidden');
+      } else {
+        listaEl.classList.remove('hidden');
+        vazioEl.classList.add('hidden');
+        listaEl.innerHTML = ids.map(id => {
+          const { item, qtd } = carrinho[id];
+          return `
+            <div class="flex gap-3 items-center">
+              <img src="https://picsum.photos/seed/${item.seed}/80/80" alt="${item.nome}" class="w-16 h-16 rounded-lg object-cover shrink-0" />
+              <div class="flex-1 min-w-0">
+                <p class="font-medium text-sm text-vinho truncate">${item.nome}</p>
+                <p class="text-xs text-oliva/60">${brl(item.preco)}</p>
+                <div class="flex items-center gap-2 mt-1.5">
+                  <button onclick="alterarQtd('${id}',-1)" class="grid place-items-center w-6 h-6 rounded-full bg-vinho/10 hover:bg-vinho/20 text-vinho" aria-label="Diminuir">
+                    <i data-lucide="minus" class="w-3.5 h-3.5"></i>
+                  </button>
+                  <span class="text-sm font-semibold w-5 text-center">${qtd}</span>
+                  <button onclick="alterarQtd('${id}',1)" class="grid place-items-center w-6 h-6 rounded-full bg-vinho/10 hover:bg-vinho/20 text-vinho" aria-label="Aumentar">
+                    <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                  </button>
+                </div>
+              </div>
+              <div class="text-right shrink-0">
+                <p class="font-semibold text-sm text-terracota">${brl(item.preco * qtd)}</p>
+                <button onclick="removerItem('${id}')" class="text-xs text-oliva/50 hover:text-vinho mt-1 inline-flex items-center gap-1" aria-label="Remover item">
+                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+            </div>`;
+        }).join('');
+      }
+
+      // Totais
+      const taxa = totalItens > 0 ? TAXA_ENTREGA : 0;
+      document.getElementById('subtotalSacola').textContent = brl(subtotal);
+      document.getElementById('taxaSacola').textContent = brl(taxa);
+      document.getElementById('totalSacola').textContent = brl(subtotal + taxa);
+      document.getElementById('btnFinalizar').disabled = totalItens === 0;
+
+      lucide.createIcons();
+    }
+
+    /* Abrir / fechar drawer */
+    function abrirSacola() {
+      document.getElementById('sacola').classList.remove('translate-x-full');
+      const ov = document.getElementById('overlaySacola');
+      ov.classList.remove('opacity-0', 'pointer-events-none');
+      document.body.style.overflow = 'hidden';
+    }
+    function fecharSacola() {
+      document.getElementById('sacola').classList.add('translate-x-full');
+      const ov = document.getElementById('overlaySacola');
+      ov.classList.add('opacity-0', 'pointer-events-none');
+      document.body.style.overflow = '';
+    }
+
+    /* =========================================================
+       FINALIZAR PEDIDO -> MODAL
+       ========================================================= */
+    function finalizarPedido() {
+      const ids = Object.keys(carrinho);
+      if (ids.length === 0) return;
+      const totalItens = ids.reduce((s, id) => s + carrinho[id].qtd, 0);
+      const subtotal = ids.reduce((s, id) => s + carrinho[id].item.preco * carrinho[id].qtd, 0);
+      const total = subtotal + TAXA_ENTREGA;
+
+      document.getElementById('modalPedidoResumo').innerHTML =
+        `${totalItens} ${totalItens === 1 ? 'item' : 'itens'} · Total <strong>${brl(total)}</strong>`;
+
+      fecharSacola();
+      const modal = document.getElementById('modalPedido');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+
+      // Limpa o carrinho após confirmar
+      Object.keys(carrinho).forEach(id => delete carrinho[id]);
+      atualizarSacola();
+    }
+    function fecharModalPedido() {
+      const modal = document.getElementById('modalPedido');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    /* =========================================================
+       TOAST
+       ========================================================= */
+    let toastTimer;
+    function mostrarToast(texto) {
+      const t = document.getElementById('toast');
+      document.getElementById('toastTexto').textContent = texto;
+      t.classList.remove('opacity-0', 'translate-y-4');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.add('opacity-0', 'translate-y-4'), 2200);
+    }
+
+    /* =========================================================
+       AVALIAÇÕES
+       ========================================================= */
+    const AVALIACOES = [
+      { nome: 'Carla Mendes', texto: 'A melhor lasanha que já comi fora da Itália! Ambiente acolhedor e atendimento impecável. Virou nosso programa de domingo.', seed: 'avatar1' },
+      { nome: 'Rodrigo Salles', texto: 'Pizza no forno a lenha simplesmente perfeita, massa leve e crocante. O tiramisù é obrigatório. Recomendo demais!', seed: 'avatar2' },
+      { nome: 'Juliana Prado', texto: 'Pedi delivery e chegou quentinho, super bem embalado. O ravioli de ricota estava divino. Já é meu restaurante italiano favorito.', seed: 'avatar3' },
+    ];
+    function renderAvaliacoes() {
+      document.getElementById('gradeAvaliacoes').innerHTML = AVALIACOES.map(a => `
+        <article class="bg-white rounded-2xl p-6 border border-vinho/10 shadow-sm">
+          <div class="flex gap-0.5 text-dourado mb-4">
+            ${'<i data-lucide="star" class="w-4 h-4 fill-dourado"></i>'.repeat(5)}
+          </div>
+          <p class="text-oliva/80 text-sm leading-relaxed mb-5">"${a.texto}"</p>
+          <div class="flex items-center gap-3">
+            <img src="https://picsum.photos/seed/${a.seed}/80/80" alt="${a.nome}" class="w-11 h-11 rounded-full object-cover" />
+            <div>
+              <p class="font-semibold text-sm text-vinho">${a.nome}</p>
+              <p class="text-xs text-oliva/60">Cliente verificado</p>
+            </div>
+          </div>
+        </article>`).join('');
+      lucide.createIcons();
+    }
+
+    /* =========================================================
+       FORMULÁRIO DE RESERVA (validação JS)
+       ========================================================= */
+    function setErro(input, msg) {
+      const p = input.parentElement.querySelector('.erro');
+      if (msg) {
+        input.classList.add('border-vinho', 'ring-2', 'ring-vinho/20');
+        p.textContent = msg; p.classList.remove('hidden');
+      } else {
+        input.classList.remove('border-vinho', 'ring-2', 'ring-vinho/20');
+        p.classList.add('hidden');
+      }
+    }
+
+    document.getElementById('formReserva').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const nome = document.getElementById('r-nome');
+      const data = document.getElementById('r-data');
+      const hora = document.getElementById('r-hora');
+      const pessoas = document.getElementById('r-pessoas');
+      const tel = document.getElementById('r-tel');
+      let ok = true;
+
+      // Nome
+      if (nome.value.trim().length < 3) { setErro(nome, 'Informe seu nome completo.'); ok = false; }
+      else setErro(nome, '');
+
+      // Data (não pode ser no passado)
+      if (!data.value) { setErro(data, 'Selecione a data.'); ok = false; }
+      else {
+        const hoje = new Date(); hoje.setHours(0,0,0,0);
+        const sel = new Date(data.value + 'T00:00:00');
+        if (sel < hoje) { setErro(data, 'A data não pode ser no passado.'); ok = false; }
+        else setErro(data, '');
+      }
+
+      // Hora
+      if (!hora.value) { setErro(hora, 'Selecione o horário.'); ok = false; }
+      else setErro(hora, '');
+
+      // Pessoas
+      if (!pessoas.value) { setErro(pessoas, 'Selecione o nº de pessoas.'); ok = false; }
+      else setErro(pessoas, '');
+
+      // Telefone (mínimo 10 dígitos)
+      const digitos = tel.value.replace(/\D/g, '');
+      if (digitos.length < 10) { setErro(tel, 'Informe um telefone válido com DDD.'); ok = false; }
+      else setErro(tel, '');
+
+      if (!ok) return;
+
+      // Confirmação simulada
+      const dataFmt = new Date(data.value + 'T00:00:00').toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' });
+      const box = document.getElementById('reservaOk');
+      document.getElementById('reservaOkTexto').innerHTML =
+        `<strong>Reserva confirmada, ${nome.value.trim().split(' ')[0]}!</strong> Mesa para ${pessoas.value} ${pessoas.value === '1' ? 'pessoa' : 'pessoas'} em ${dataFmt} às ${hora.value}. Enviamos os detalhes para o seu telefone. Ci vediamo!`;
+      box.classList.remove('hidden');
+      box.classList.add('flex');
+      lucide.createIcons();
+      box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      this.reset();
+    });
+
+    /* =========================================================
+       MENU MOBILE
+       ========================================================= */
+    function toggleMenuMobile() {
+      document.getElementById('menuMobile').classList.toggle('hidden');
+    }
+
+    /* Fecha drawer/modal com a tecla Esc */
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { fecharSacola(); fecharModalPedido(); }
+    });
+
+    /* =========================================================
+       INICIALIZAÇÃO
+       ========================================================= */
+    document.addEventListener('DOMContentLoaded', () => {
+      renderAbas();
+      renderCardapio();
+      renderAvaliacoes();
+      atualizarSacola();
+      lucide.createIcons();
+      // Define data mínima do campo de reserva como hoje
+      const hoje = new Date().toISOString().split('T')[0];
+      document.getElementById('r-data').min = hoje;
+    });
+  </script>
+</body>
+</html>

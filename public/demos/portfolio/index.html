@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Helena Marques · Designer & Diretora de Arte</title>
+  <meta name="description" content="Portfólio de Helena Marques — Designer e Diretora de Arte. Branding, web design, ilustração e direção criativa para marcas que querem se destacar." />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Google Fonts: Syne (display) + Inter (corpo) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Configuração inline do Tailwind: cor de acento, fontes e tema dark via classe -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            // Acento vibrante: lima elétrica
+            accent: {
+              DEFAULT: '#CCFF00',
+              soft: '#e6ff80'
+            },
+            ink: '#0a0a0b',     // fundo escuro profundo
+            surface: '#141416'  // superfícies escuras
+          },
+          fontFamily: {
+            display: ['Syne', 'sans-serif'],
+            sans: ['Inter', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* ===== Estilos base e utilitários personalizados ===== */
+    html { -webkit-font-smoothing: antialiased; }
+    body { font-family: 'Inter', sans-serif; }
+
+    /* Texto com tracking apertado para títulos de impacto */
+    .font-display { letter-spacing: -0.03em; }
+
+    /* Animações de entrada (acionadas por IntersectionObserver) */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.8s cubic-bezier(0.16,1,0.3,1), transform 0.8s cubic-bezier(0.16,1,0.3,1);
+      will-change: opacity, transform;
+    }
+    .reveal.in-view { opacity: 1; transform: none; }
+
+    /* Respeita preferência de redução de movimento */
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1 !important; transform: none !important; transition: none; }
+      html { scroll-behavior: auto; }
+    }
+
+    /* Cursor personalizado (blob que segue o mouse) */
+    #cursor-blob {
+      position: fixed;
+      top: 0; left: 0;
+      width: 420px; height: 420px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(204,255,0,0.18), rgba(204,255,0,0) 60%);
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      z-index: 0;
+      transition: opacity 0.4s ease;
+      filter: blur(8px);
+    }
+
+    /* Sublinhado animado nos links de navegação */
+    .nav-link { position: relative; }
+    .nav-link::after {
+      content: '';
+      position: absolute; left: 0; bottom: -4px;
+      width: 100%; height: 2px;
+      background: #CCFF00;
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.35s cubic-bezier(0.16,1,0.3,1);
+    }
+    .nav-link:hover::after { transform: scaleX(1); transform-origin: left; }
+
+    /* Barra de rolagem discreta */
+    ::-webkit-scrollbar { width: 10px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #2a2a2e; border-radius: 99px; }
+    .dark ::-webkit-scrollbar-thumb { background: #2a2a2e; }
+
+    /* Esconde o cursor blob em telas touch / claras opcional */
+    @media (hover: none) { #cursor-blob { display: none; } }
+
+    /* Marquee de clientes */
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+    .marquee-track { animation: marquee 28s linear infinite; }
+    .marquee:hover .marquee-track { animation-play-state: paused; }
+  </style>
+</head>
+
+<!-- bg/text mudam conforme tema. Tema escuro é o padrão. -->
+<body class="bg-white text-ink dark:bg-ink dark:text-neutral-100 antialiased overflow-x-hidden selection:bg-accent selection:text-ink">
+
+  <!-- Blob que segue o cursor (decorativo) -->
+  <div id="cursor-blob" aria-hidden="true"></div>
+
+  <!-- ======================= HEADER / NAV ======================= -->
+  <header id="top" class="fixed top-0 inset-x-0 z-50 transition-all duration-300">
+    <div id="nav-bar" class="mx-auto max-w-7xl px-5 sm:px-8 py-4 flex items-center justify-between transition-all duration-300">
+      <!-- Logo -->
+      <a href="#top" class="font-display text-lg font-extrabold tracking-tight flex items-center gap-2">
+        <span class="inline-block w-2.5 h-2.5 rounded-full bg-accent"></span>
+        HELENA<span class="text-accent">.</span>
+      </a>
+
+      <!-- Navegação desktop -->
+      <nav class="hidden md:flex items-center gap-9 text-sm font-medium">
+        <a href="#trabalhos" class="nav-link">Trabalhos</a>
+        <a href="#sobre" class="nav-link">Sobre</a>
+        <a href="#servicos" class="nav-link">Serviços</a>
+        <a href="#contato" class="nav-link">Contato</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <!-- Toggle de tema -->
+        <button id="theme-toggle" aria-label="Alternar tema claro e escuro"
+          class="grid place-items-center w-10 h-10 rounded-full border border-neutral-300 dark:border-neutral-700 hover:border-accent hover:text-accent transition-colors">
+          <i data-lucide="sun" class="w-5 h-5 hidden dark:block"></i>
+          <i data-lucide="moon" class="w-5 h-5 block dark:hidden"></i>
+        </button>
+
+        <!-- CTA -->
+        <a href="#contato" class="hidden sm:inline-flex items-center gap-2 text-sm font-semibold bg-ink text-white dark:bg-accent dark:text-ink px-5 py-2.5 rounded-full hover:scale-105 transition-transform">
+          Vamos conversar
+        </a>
+
+        <!-- Botão menu mobile -->
+        <button id="menu-btn" aria-label="Abrir menu" class="md:hidden grid place-items-center w-10 h-10 rounded-full border border-neutral-300 dark:border-neutral-700">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu mobile -->
+    <div id="mobile-menu" class="md:hidden hidden bg-white dark:bg-surface border-t border-neutral-200 dark:border-neutral-800">
+      <nav class="px-6 py-5 flex flex-col gap-4 text-base font-medium">
+        <a href="#trabalhos" class="mobile-link">Trabalhos</a>
+        <a href="#sobre" class="mobile-link">Sobre</a>
+        <a href="#servicos" class="mobile-link">Serviços</a>
+        <a href="#contato" class="mobile-link">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ======================= HERO ======================= -->
+  <section class="relative pt-40 pb-24 sm:pt-52 sm:pb-32 px-5 sm:px-8 overflow-hidden">
+    <div class="mx-auto max-w-7xl relative z-10">
+      <p class="reveal flex items-center gap-3 text-sm font-medium text-neutral-500 dark:text-neutral-400 mb-8">
+        <span class="inline-block w-8 h-px bg-accent"></span>
+        Designer & Diretora de Arte · São Paulo, BR
+      </p>
+
+      <h1 class="font-display font-extrabold leading-[0.95] text-[11vw] sm:text-[10vw] lg:text-[8.5rem] break-words hyphens-none">
+        <span class="reveal block">Desenho marcas</span>
+        <span class="reveal block">que as pessoas
+          <span class="text-accent">lembram</span>.
+        </span>
+      </h1>
+
+      <div class="mt-12 flex flex-col md:flex-row md:items-end justify-between gap-8">
+        <p class="reveal max-w-xl text-lg sm:text-xl text-neutral-600 dark:text-neutral-300 leading-relaxed">
+          Sou a <strong class="font-semibold text-ink dark:text-white">Helena Marques</strong>.
+          Há 9 anos transformo ideias em identidades visuais, experiências digitais e narrativas que conectam marcas a pessoas de verdade.
+        </p>
+        <div class="reveal flex items-center gap-4">
+          <a href="#trabalhos" class="inline-flex items-center gap-2 bg-accent text-ink font-semibold px-7 py-4 rounded-full hover:gap-4 transition-all">
+            Ver trabalhos <i data-lucide="arrow-down-right" class="w-5 h-5"></i>
+          </a>
+          <a href="#contato" class="inline-flex items-center gap-2 font-semibold px-2 py-4 hover:text-accent transition-colors">
+            Contato
+          </a>
+        </div>
+      </div>
+
+      <!-- Métricas -->
+      <div class="reveal mt-20 grid grid-cols-2 sm:grid-cols-4 gap-8 border-t border-neutral-200 dark:border-neutral-800 pt-10">
+        <div>
+          <p class="font-display text-4xl sm:text-5xl font-bold">+120</p>
+          <p class="text-sm text-neutral-500 dark:text-neutral-400 mt-1">Projetos entregues</p>
+        </div>
+        <div>
+          <p class="font-display text-4xl sm:text-5xl font-bold">9</p>
+          <p class="text-sm text-neutral-500 dark:text-neutral-400 mt-1">Anos de mercado</p>
+        </div>
+        <div>
+          <p class="font-display text-4xl sm:text-5xl font-bold">14</p>
+          <p class="text-sm text-neutral-500 dark:text-neutral-400 mt-1">Prêmios de design</p>
+        </div>
+        <div>
+          <p class="font-display text-4xl sm:text-5xl font-bold">38</p>
+          <p class="text-sm text-neutral-500 dark:text-neutral-400 mt-1">Marcas atendidas</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= TRABALHOS / GALERIA ======================= -->
+  <section id="trabalhos" class="px-5 sm:px-8 py-20 sm:py-28 relative z-10">
+    <div class="mx-auto max-w-7xl">
+      <div class="reveal flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12">
+        <div>
+          <p class="text-sm font-medium text-accent mb-3">Portfólio selecionado</p>
+          <h2 class="font-display text-4xl sm:text-6xl font-bold">Trabalhos recentes</h2>
+        </div>
+        <p class="max-w-sm text-neutral-500 dark:text-neutral-400">Uma seleção de projetos entre branding, produtos digitais e direção criativa.</p>
+      </div>
+
+      <!-- Filtros -->
+      <div id="filters" class="reveal flex flex-wrap gap-3 mb-10" role="tablist" aria-label="Filtrar projetos por categoria">
+        <button class="filter-btn is-active px-5 py-2 rounded-full text-sm font-medium border border-ink dark:border-white bg-ink text-white dark:bg-white dark:text-ink transition-all" data-filter="all">Todos</button>
+        <button class="filter-btn px-5 py-2 rounded-full text-sm font-medium border border-neutral-300 dark:border-neutral-700 hover:border-accent transition-all" data-filter="branding">Branding</button>
+        <button class="filter-btn px-5 py-2 rounded-full text-sm font-medium border border-neutral-300 dark:border-neutral-700 hover:border-accent transition-all" data-filter="web">Web</button>
+        <button class="filter-btn px-5 py-2 rounded-full text-sm font-medium border border-neutral-300 dark:border-neutral-700 hover:border-accent transition-all" data-filter="ilustracao">Ilustração</button>
+        <button class="filter-btn px-5 py-2 rounded-full text-sm font-medium border border-neutral-300 dark:border-neutral-700 hover:border-accent transition-all" data-filter="editorial">Editorial</button>
+      </div>
+
+      <!-- Grid bento/masonry -->
+      <div id="gallery" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 auto-rows-[260px]">
+        <!-- Os cards são gerados via JS a partir do array de projetos -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= SOBRE ======================= -->
+  <section id="sobre" class="px-5 sm:px-8 py-20 sm:py-28 bg-neutral-50 dark:bg-surface relative z-10">
+    <div class="mx-auto max-w-7xl grid lg:grid-cols-2 gap-14 items-center">
+      <!-- Foto -->
+      <div class="reveal relative">
+        <img src="https://picsum.photos/seed/helenastudio/900/1100" alt="Retrato de Helena Marques em seu estúdio"
+          class="w-full rounded-3xl object-cover aspect-[4/5] grayscale hover:grayscale-0 transition-all duration-700" />
+        <div class="absolute -bottom-6 -right-2 sm:right-6 bg-accent text-ink rounded-2xl px-6 py-4 shadow-xl">
+          <p class="font-display text-2xl font-bold leading-none">Olá!</p>
+          <p class="text-sm font-medium mt-1">Prazer, sou a Helena.</p>
+        </div>
+      </div>
+
+      <!-- Bio + skills -->
+      <div>
+        <p class="reveal text-sm font-medium text-accent mb-3">Sobre mim</p>
+        <h2 class="reveal font-display text-4xl sm:text-5xl font-bold mb-6 leading-tight">
+          Design com intenção, estratégia e um pouco de ousadia.
+        </h2>
+        <div class="reveal space-y-4 text-neutral-600 dark:text-neutral-300 leading-relaxed">
+          <p>Comecei desenhando cartazes para festivais independentes e nunca mais parei. Hoje lidero projetos de identidade visual para startups, marcas de moda e instituições culturais que buscam algo além do óbvio.</p>
+          <p>Acredito que bom design é aquele que resolve um problema e ainda emociona. Meu processo une pesquisa, conceito forte e um cuidado obsessivo com cada detalhe — da tipografia ao espaçamento.</p>
+        </div>
+
+        <!-- Skills -->
+        <div class="reveal mt-10 space-y-5" id="skills">
+          <div>
+            <div class="flex justify-between text-sm font-medium mb-2"><span>Identidade Visual & Branding</span><span class="text-accent">96%</span></div>
+            <div class="h-2 rounded-full bg-neutral-200 dark:bg-neutral-800 overflow-hidden"><span class="skill-bar block h-full bg-accent rounded-full w-0 transition-[width] duration-1000 ease-out" data-width="96%"></span></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-sm font-medium mb-2"><span>UI / UX & Web Design</span><span class="text-accent">88%</span></div>
+            <div class="h-2 rounded-full bg-neutral-200 dark:bg-neutral-800 overflow-hidden"><span class="skill-bar block h-full bg-accent rounded-full w-0 transition-[width] duration-1000 ease-out" data-width="88%"></span></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-sm font-medium mb-2"><span>Direção de Arte</span><span class="text-accent">92%</span></div>
+            <div class="h-2 rounded-full bg-neutral-200 dark:bg-neutral-800 overflow-hidden"><span class="skill-bar block h-full bg-accent rounded-full w-0 transition-[width] duration-1000 ease-out" data-width="92%"></span></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-sm font-medium mb-2"><span>Ilustração & Motion</span><span class="text-accent">79%</span></div>
+            <div class="h-2 rounded-full bg-neutral-200 dark:bg-neutral-800 overflow-hidden"><span class="skill-bar block h-full bg-accent rounded-full w-0 transition-[width] duration-1000 ease-out" data-width="79%"></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= SERVIÇOS ======================= -->
+  <section id="servicos" class="px-5 sm:px-8 py-20 sm:py-28 relative z-10">
+    <div class="mx-auto max-w-7xl">
+      <div class="reveal mb-14 max-w-2xl">
+        <p class="text-sm font-medium text-accent mb-3">O que eu faço</p>
+        <h2 class="font-display text-4xl sm:text-6xl font-bold">Serviços</h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- Card de serviço -->
+        <article class="reveal group p-7 rounded-3xl border border-neutral-200 dark:border-neutral-800 hover:border-accent hover:-translate-y-1.5 transition-all duration-300 bg-white dark:bg-surface">
+          <div class="w-12 h-12 grid place-items-center rounded-xl bg-accent/15 text-accent mb-6 group-hover:bg-accent group-hover:text-ink transition-colors">
+            <i data-lucide="palette" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-display text-xl font-bold mb-2">Branding & Identidade</h3>
+          <p class="text-sm text-neutral-500 dark:text-neutral-400 leading-relaxed">Logos, sistemas visuais, paletas e manuais de marca que dão personalidade e consistência ao seu negócio.</p>
+        </article>
+
+        <article class="reveal group p-7 rounded-3xl border border-neutral-200 dark:border-neutral-800 hover:border-accent hover:-translate-y-1.5 transition-all duration-300 bg-white dark:bg-surface">
+          <div class="w-12 h-12 grid place-items-center rounded-xl bg-accent/15 text-accent mb-6 group-hover:bg-accent group-hover:text-ink transition-colors">
+            <i data-lucide="layout" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-display text-xl font-bold mb-2">Web & Produto Digital</h3>
+          <p class="text-sm text-neutral-500 dark:text-neutral-400 leading-relaxed">Sites, landing pages e interfaces pensadas na experiência: bonitas, rápidas e fáceis de usar.</p>
+        </article>
+
+        <article class="reveal group p-7 rounded-3xl border border-neutral-200 dark:border-neutral-800 hover:border-accent hover:-translate-y-1.5 transition-all duration-300 bg-white dark:bg-surface">
+          <div class="w-12 h-12 grid place-items-center rounded-xl bg-accent/15 text-accent mb-6 group-hover:bg-accent group-hover:text-ink transition-colors">
+            <i data-lucide="pen-tool" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-display text-xl font-bold mb-2">Direção de Arte</h3>
+          <p class="text-sm text-neutral-500 dark:text-neutral-400 leading-relaxed">Conceito visual para campanhas, ensaios e conteúdos — alinhando estética e estratégia da marca.</p>
+        </article>
+
+        <article class="reveal group p-7 rounded-3xl border border-neutral-200 dark:border-neutral-800 hover:border-accent hover:-translate-y-1.5 transition-all duration-300 bg-white dark:bg-surface">
+          <div class="w-12 h-12 grid place-items-center rounded-xl bg-accent/15 text-accent mb-6 group-hover:bg-accent group-hover:text-ink transition-colors">
+            <i data-lucide="sparkles" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-display text-xl font-bold mb-2">Ilustração & Motion</h3>
+          <p class="text-sm text-neutral-500 dark:text-neutral-400 leading-relaxed">Ilustrações autorais e animações que dão alma a marcas, embalagens e peças de comunicação.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= CLIENTES / MARQUEE ======================= -->
+  <section class="py-14 border-y border-neutral-200 dark:border-neutral-800 relative z-10 overflow-hidden">
+    <p class="reveal text-center text-sm font-medium text-neutral-500 dark:text-neutral-400 mb-8">Marcas com quem já trabalhei</p>
+    <div class="marquee relative">
+      <div class="marquee-track flex gap-16 w-max items-center text-2xl sm:text-3xl font-display font-bold text-neutral-400 dark:text-neutral-600">
+        <!-- Conjunto duplicado para loop contínuo -->
+        <span>Lумina</span><span>Verão&amp;Co</span><span>NÓRDICO</span><span>Hortelã</span><span>Studio Maré</span><span>Pólen</span><span>Aurora Lab</span><span>Botânica</span>
+        <span aria-hidden="true">Lумina</span><span aria-hidden="true">Verão&amp;Co</span><span aria-hidden="true">NÓRDICO</span><span aria-hidden="true">Hortelã</span><span aria-hidden="true">Studio Maré</span><span aria-hidden="true">Pólen</span><span aria-hidden="true">Aurora Lab</span><span aria-hidden="true">Botânica</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= DEPOIMENTOS ======================= -->
+  <section class="px-5 sm:px-8 py-20 sm:py-28 relative z-10">
+    <div class="mx-auto max-w-7xl">
+      <div class="reveal mb-14 max-w-2xl">
+        <p class="text-sm font-medium text-accent mb-3">Depoimentos</p>
+        <h2 class="font-display text-4xl sm:text-6xl font-bold">O que dizem por aí</h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-5">
+        <figure class="reveal p-8 rounded-3xl bg-neutral-50 dark:bg-surface border border-neutral-200 dark:border-neutral-800">
+          <div class="flex text-accent mb-5" aria-label="5 de 5 estrelas">
+            <i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i>
+          </div>
+          <blockquote class="text-lg leading-relaxed mb-6">"A Helena entendeu nossa marca melhor do que nós mesmos. O rebranding mudou a forma como o mercado nos enxerga."</blockquote>
+          <figcaption class="flex items-center gap-3">
+            <img src="https://picsum.photos/seed/depo1/80/80" alt="" class="w-11 h-11 rounded-full object-cover" />
+            <div><p class="font-semibold text-sm">Carla Bernardes</p><p class="text-xs text-neutral-500 dark:text-neutral-400">CEO, Lumina Cosméticos</p></div>
+          </figcaption>
+        </figure>
+
+        <figure class="reveal p-8 rounded-3xl bg-accent text-ink">
+          <div class="flex mb-5" aria-label="5 de 5 estrelas">
+            <i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i>
+          </div>
+          <blockquote class="text-lg leading-relaxed mb-6">"Profissionalismo absurdo. Cada entrega vinha pensada nos mínimos detalhes. Recomendo de olhos fechados."</blockquote>
+          <figcaption class="flex items-center gap-3">
+            <img src="https://picsum.photos/seed/depo2/80/80" alt="" class="w-11 h-11 rounded-full object-cover" />
+            <div><p class="font-semibold text-sm">Rafael Tavares</p><p class="text-xs opacity-70">Fundador, Aurora Lab</p></div>
+          </figcaption>
+        </figure>
+
+        <figure class="reveal p-8 rounded-3xl bg-neutral-50 dark:bg-surface border border-neutral-200 dark:border-neutral-800">
+          <div class="flex text-accent mb-5" aria-label="5 de 5 estrelas">
+            <i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i>
+          </div>
+          <blockquote class="text-lg leading-relaxed mb-6">"Trabalhar com a Helena foi leve e inspirador. Ela traduz conceitos complexos em visuais simples e memoráveis."</blockquote>
+          <figcaption class="flex items-center gap-3">
+            <img src="https://picsum.photos/seed/depo3/80/80" alt="" class="w-11 h-11 rounded-full object-cover" />
+            <div><p class="font-semibold text-sm">Marina Lopes</p><p class="text-xs text-neutral-500 dark:text-neutral-400">Diretora, Studio Maré</p></div>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= CONTATO ======================= -->
+  <section id="contato" class="px-5 sm:px-8 py-20 sm:py-28 bg-neutral-50 dark:bg-surface relative z-10">
+    <div class="mx-auto max-w-5xl">
+      <div class="reveal text-center mb-12">
+        <p class="text-sm font-medium text-accent mb-3">Contato</p>
+        <h2 class="font-display text-4xl sm:text-6xl font-bold mb-4">Vamos criar algo juntos?</h2>
+        <p class="text-neutral-500 dark:text-neutral-400 max-w-xl mx-auto">Conte sobre seu projeto. Respondo em até 1 dia útil — sem compromisso.</p>
+      </div>
+
+      <!-- Formulário com validação JS (não envia de verdade) -->
+      <form id="contact-form" novalidate class="reveal grid sm:grid-cols-2 gap-5">
+        <div class="flex flex-col gap-2">
+          <label for="nome" class="text-sm font-medium">Nome</label>
+          <input id="nome" name="nome" type="text" placeholder="Seu nome"
+            class="px-4 py-3 rounded-xl bg-white dark:bg-ink border border-neutral-300 dark:border-neutral-700 focus:border-accent focus:ring-2 focus:ring-accent/30 outline-none transition" />
+          <p class="error-msg hidden text-xs text-red-500">Por favor, informe seu nome.</p>
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <label for="email" class="text-sm font-medium">E-mail</label>
+          <input id="email" name="email" type="email" placeholder="voce@email.com"
+            class="px-4 py-3 rounded-xl bg-white dark:bg-ink border border-neutral-300 dark:border-neutral-700 focus:border-accent focus:ring-2 focus:ring-accent/30 outline-none transition" />
+          <p class="error-msg hidden text-xs text-red-500">Informe um e-mail válido.</p>
+        </div>
+
+        <div class="flex flex-col gap-2 sm:col-span-2">
+          <label for="assunto" class="text-sm font-medium">Tipo de projeto</label>
+          <select id="assunto" name="assunto"
+            class="px-4 py-3 rounded-xl bg-white dark:bg-ink border border-neutral-300 dark:border-neutral-700 focus:border-accent focus:ring-2 focus:ring-accent/30 outline-none transition">
+            <option value="">Selecione uma opção</option>
+            <option>Branding / Identidade Visual</option>
+            <option>Web / Produto Digital</option>
+            <option>Direção de Arte</option>
+            <option>Ilustração / Motion</option>
+            <option>Outro</option>
+          </select>
+          <p class="error-msg hidden text-xs text-red-500">Selecione um tipo de projeto.</p>
+        </div>
+
+        <div class="flex flex-col gap-2 sm:col-span-2">
+          <label for="mensagem" class="text-sm font-medium">Mensagem</label>
+          <textarea id="mensagem" name="mensagem" rows="5" placeholder="Me conte um pouco sobre a ideia..."
+            class="px-4 py-3 rounded-xl bg-white dark:bg-ink border border-neutral-300 dark:border-neutral-700 focus:border-accent focus:ring-2 focus:ring-accent/30 outline-none transition resize-none"></textarea>
+          <p class="error-msg hidden text-xs text-red-500">Escreva uma mensagem (mín. 10 caracteres).</p>
+        </div>
+
+        <div class="sm:col-span-2 flex flex-col sm:flex-row items-center gap-4">
+          <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-ink text-white dark:bg-accent dark:text-ink font-semibold px-8 py-4 rounded-full hover:scale-[1.03] transition-transform">
+            Enviar mensagem <i data-lucide="send" class="w-4 h-4"></i>
+          </button>
+          <!-- Mensagem de sucesso -->
+          <p id="success-msg" class="hidden items-center gap-2 text-sm font-medium text-green-600 dark:text-accent">
+            <i data-lucide="check-circle" class="w-5 h-5"></i>
+            Mensagem enviada! Em breve entro em contato. (demonstração)
+          </p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ======================= RODAPÉ ======================= -->
+  <footer class="px-5 sm:px-8 pt-16 pb-10 relative z-10">
+    <div class="mx-auto max-w-7xl">
+      <div class="flex flex-col md:flex-row justify-between gap-10 border-b border-neutral-200 dark:border-neutral-800 pb-12">
+        <div class="max-w-sm">
+          <a href="#top" class="font-display text-2xl font-extrabold flex items-center gap-2 mb-4">
+            <span class="inline-block w-2.5 h-2.5 rounded-full bg-accent"></span> HELENA<span class="text-accent">.</span>
+          </a>
+          <p class="text-neutral-500 dark:text-neutral-400">Designer & Diretora de Arte. Criando marcas inesquecíveis desde 2017.</p>
+        </div>
+
+        <div class="flex flex-col gap-3">
+          <p class="font-semibold mb-1">Contato</p>
+          <a href="mailto:ola@helenamarques.design" class="text-neutral-500 dark:text-neutral-400 hover:text-accent transition">ola@helenamarques.design</a>
+          <a href="#" class="text-neutral-500 dark:text-neutral-400 hover:text-accent transition">+55 11 99999-0000</a>
+          <p class="text-neutral-500 dark:text-neutral-400">São Paulo · Brasil</p>
+        </div>
+
+        <!-- Redes sociais -->
+        <div>
+          <p class="font-semibold mb-4">Redes sociais</p>
+          <div class="flex gap-3">
+            <a href="#" aria-label="Instagram" class="grid place-items-center w-11 h-11 rounded-full border border-neutral-300 dark:border-neutral-700 hover:bg-accent hover:text-ink hover:border-accent transition"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+            <a href="#" aria-label="Behance" class="grid place-items-center w-11 h-11 rounded-full border border-neutral-300 dark:border-neutral-700 hover:bg-accent hover:text-ink hover:border-accent transition"><i data-lucide="dribbble" class="w-5 h-5"></i></a>
+            <a href="#" aria-label="LinkedIn" class="grid place-items-center w-11 h-11 rounded-full border border-neutral-300 dark:border-neutral-700 hover:bg-accent hover:text-ink hover:border-accent transition"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
+            <a href="#" aria-label="X" class="grid place-items-center w-11 h-11 rounded-full border border-neutral-300 dark:border-neutral-700 hover:bg-accent hover:text-ink hover:border-accent transition"><i data-lucide="twitter" class="w-5 h-5"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-neutral-500 dark:text-neutral-400">
+        <p>© 2026 Helena Marques. Site demonstrativo · Modelo disponível para personalização.</p>
+        <a href="../index.html" class="inline-flex items-center gap-2 hover:text-accent transition">← Voltar ao portfólio</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Badge DEMO discreto -->
+  <div class="fixed bottom-4 left-4 z-40 text-[10px] font-bold tracking-widest bg-ink/80 text-accent dark:bg-white/10 backdrop-blur px-3 py-1.5 rounded-full border border-white/10 pointer-events-none">
+    DEMO
+  </div>
+
+  <!-- ======================= MODAL DE PROJETO ======================= -->
+  <div id="modal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 sm:p-6">
+    <!-- Fundo -->
+    <div id="modal-backdrop" class="absolute inset-0 bg-ink/80 backdrop-blur-sm opacity-0 transition-opacity duration-300"></div>
+
+    <!-- Conteúdo -->
+    <div id="modal-content" role="dialog" aria-modal="true" aria-labelledby="modal-title"
+      class="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto bg-white dark:bg-surface rounded-3xl shadow-2xl scale-95 opacity-0 transition-all duration-300">
+      <button id="modal-close" aria-label="Fechar"
+        class="sticky top-4 left-full -translate-x-16 z-10 grid place-items-center w-11 h-11 rounded-full bg-ink text-white dark:bg-accent dark:text-ink hover:scale-110 transition">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <div class="-mt-16">
+        <img id="modal-img" src="" alt="" class="w-full aspect-[16/9] object-cover" />
+        <div class="p-6 sm:p-10">
+          <span id="modal-cat" class="inline-block text-xs font-semibold tracking-widest uppercase text-accent mb-3"></span>
+          <h3 id="modal-title" class="font-display text-3xl sm:text-4xl font-bold mb-5"></h3>
+          <p id="modal-desc" class="text-neutral-600 dark:text-neutral-300 leading-relaxed mb-8"></p>
+          <div class="grid sm:grid-cols-3 gap-6 border-t border-neutral-200 dark:border-neutral-800 pt-8">
+            <div><p class="text-xs uppercase tracking-wide text-neutral-400 mb-1">Cliente</p><p id="modal-client" class="font-semibold"></p></div>
+            <div><p class="text-xs uppercase tracking-wide text-neutral-400 mb-1">Ano</p><p id="modal-year" class="font-semibold"></p></div>
+            <div><p class="text-xs uppercase tracking-wide text-neutral-400 mb-1">Serviços</p><p id="modal-services" class="font-semibold"></p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================= SCRIPTS ======================= -->
+  <script>
+  (function () {
+    'use strict';
+
+    /* ---------- Dados dos projetos ---------- */
+    const projects = [
+      { id:1, title:'Lumina Cosméticos', cat:'branding', catLabel:'Branding', span:'lg:col-span-2 lg:row-span-2', seed:'lumina', client:'Lumina Cosméticos', year:'2025', services:'Branding, Embalagem, Guia de Marca',
+        desc:'Rebranding completo de uma marca de cosméticos naturais. Criamos um sistema visual luminoso e orgânico, com tipografia exclusiva e uma paleta que transmite frescor e sofisticação.' },
+      { id:2, title:'Aurora Lab', cat:'web', catLabel:'Web', span:'', seed:'aurora', client:'Aurora Lab', year:'2025', services:'UI/UX, Web Design, Design System',
+        desc:'Plataforma digital para uma startup de biotecnologia. Interface limpa, escura e futurista, com foco em clareza de dados e uma experiência de navegação fluida.' },
+      { id:3, title:'Coleção Botânica', cat:'ilustracao', catLabel:'Ilustração', span:'', seed:'botanica', client:'Botânica Editora', year:'2024', services:'Ilustração, Direção de Arte',
+        desc:'Série de ilustrações autorais para uma coleção de livros sobre plantas brasileiras. Traços delicados e cores terrosas que celebram a flora nacional.' },
+      { id:4, title:'Studio Maré', cat:'branding', catLabel:'Branding', span:'', seed:'mare', client:'Studio Maré Arquitetura', year:'2024', services:'Branding, Papelaria',
+        desc:'Identidade visual para um escritório de arquitetura litorânea. Conceito inspirado no movimento das marés, com logotipo fluido e materiais elegantes.' },
+      { id:5, title:'Revista PÓLEN', cat:'editorial', catLabel:'Editorial', span:'lg:col-span-2', seed:'polen', client:'PÓLEN Cultural', year:'2023', services:'Editorial, Direção de Arte, Tipografia',
+        desc:'Projeto editorial de uma revista cultural independente. Diagramação ousada, grid expressivo e uso marcante de tipografia para guiar a leitura.' },
+      { id:6, title:'Hortelã App', cat:'web', catLabel:'Web', span:'', seed:'hortela', client:'Hortelã Saúde', year:'2023', services:'UI/UX, Mobile, Prototipagem',
+        desc:'App de bem-estar e alimentação saudável. Design acolhedor, microinterações divertidas e uma jornada pensada para criar hábitos positivos.' },
+      { id:7, title:'Festival Verão&Co', cat:'ilustracao', catLabel:'Ilustração', span:'', seed:'verao', client:'Verão&Co', year:'2024', services:'Ilustração, Cartaz, Identidade de Evento',
+        desc:'Identidade visual e cartazes para um festival de música de verão. Cores vibrantes, formas geométricas e uma energia que pulsa em cada peça.' },
+      { id:8, title:'Caderno NÓRDICO', cat:'editorial', catLabel:'Editorial', span:'', seed:'nordico', client:'Studio Nórdico', year:'2022', services:'Editorial, Branding',
+        desc:'Caderno-manifesto de um estúdio de design minimalista. Muito whitespace, tipografia de impacto e acabamento premium em cada detalhe.' }
+    ];
+
+    /* ---------- Renderiza a galeria ---------- */
+    const gallery = document.getElementById('gallery');
+    function renderGallery() {
+      gallery.innerHTML = projects.map(p => `
+        <button data-id="${p.id}" data-cat="${p.cat}"
+          class="project-card group relative overflow-hidden rounded-3xl ${p.span} text-left focus:outline-none focus:ring-4 focus:ring-accent/40"
+          aria-label="Abrir detalhes do projeto ${p.title}">
+          <img src="https://picsum.photos/seed/${p.seed}/900/900" alt="${p.title}"
+            class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
+          <span class="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/10 to-transparent opacity-60 group-hover:opacity-90 transition-opacity"></span>
+          <span class="absolute inset-x-0 bottom-0 p-6 translate-y-3 group-hover:translate-y-0 transition-transform duration-500">
+            <span class="block text-xs font-semibold tracking-widest uppercase text-accent mb-1">${p.catLabel}</span>
+            <span class="block font-display text-2xl font-bold text-white">${p.title}</span>
+          </span>
+          <span class="absolute top-5 right-5 w-10 h-10 grid place-items-center rounded-full bg-accent text-ink opacity-0 group-hover:opacity-100 group-hover:rotate-0 -rotate-45 transition-all duration-500">
+            <i data-lucide="arrow-up-right" class="w-5 h-5"></i>
+          </span>
+        </button>`).join('');
+      if (window.lucide) lucide.createIcons();
+      attachCardEvents();
+    }
+
+    /* ---------- Filtro de categorias ---------- */
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const f = btn.dataset.filter;
+        // estado visual dos botões
+        filterBtns.forEach(b => {
+          b.classList.remove('is-active','bg-ink','text-white','dark:bg-white','dark:text-ink','border-ink','dark:border-white');
+          b.classList.add('border-neutral-300','dark:border-neutral-700');
+        });
+        btn.classList.add('is-active','bg-ink','text-white','dark:bg-white','dark:text-ink','border-ink','dark:border-white');
+        btn.classList.remove('border-neutral-300','dark:border-neutral-700');
+        // filtra os cards
+        document.querySelectorAll('.project-card').forEach(card => {
+          const show = f === 'all' || card.dataset.cat === f;
+          card.style.display = show ? '' : 'none';
+        });
+      });
+    });
+
+    /* ---------- Modal de projeto ---------- */
+    const modal = document.getElementById('modal');
+    const modalContent = document.getElementById('modal-content');
+    const modalBackdrop = document.getElementById('modal-backdrop');
+    let lastFocused = null;
+
+    function openModal(p) {
+      lastFocused = document.activeElement;
+      document.getElementById('modal-img').src = `https://picsum.photos/seed/${p.seed}/1200/675`;
+      document.getElementById('modal-img').alt = p.title;
+      document.getElementById('modal-cat').textContent = p.catLabel;
+      document.getElementById('modal-title').textContent = p.title;
+      document.getElementById('modal-desc').textContent = p.desc;
+      document.getElementById('modal-client').textContent = p.client;
+      document.getElementById('modal-year').textContent = p.year;
+      document.getElementById('modal-services').textContent = p.services;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      requestAnimationFrame(() => {
+        modalBackdrop.classList.add('opacity-100');
+        modalContent.classList.remove('scale-95','opacity-0');
+        modalContent.classList.add('scale-100','opacity-100');
+      });
+      document.getElementById('modal-close').focus();
+    }
+
+    function closeModal() {
+      modalBackdrop.classList.remove('opacity-100');
+      modalContent.classList.add('scale-95','opacity-0');
+      modalContent.classList.remove('scale-100','opacity-100');
+      setTimeout(() => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.body.style.overflow = '';
+        if (lastFocused) lastFocused.focus();
+      }, 280);
+    }
+
+    function attachCardEvents() {
+      document.querySelectorAll('.project-card').forEach(card => {
+        card.addEventListener('click', () => {
+          const p = projects.find(x => x.id === Number(card.dataset.id));
+          if (p) openModal(p);
+        });
+      });
+    }
+
+    document.getElementById('modal-close').addEventListener('click', closeModal);
+    modalBackdrop.addEventListener('click', closeModal);
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal();
+    });
+
+    /* ---------- Toggle de tema (salva preferência) ---------- */
+    const themeToggle = document.getElementById('theme-toggle');
+    const root = document.documentElement;
+    // Aplica preferência salva (ou mantém dark como padrão)
+    (function initTheme() {
+      const saved = localStorage.getItem('theme');
+      if (saved === 'light') root.classList.remove('dark');
+      else root.classList.add('dark');
+    })();
+    themeToggle.addEventListener('click', () => {
+      root.classList.toggle('dark');
+      localStorage.setItem('theme', root.classList.contains('dark') ? 'dark' : 'light');
+    });
+
+    /* ---------- Menu mobile ---------- */
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    document.querySelectorAll('.mobile-link').forEach(l =>
+      l.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+
+    /* ---------- Header com fundo ao rolar ---------- */
+    const navBar = document.getElementById('nav-bar');
+    function onScroll() {
+      if (window.scrollY > 30) {
+        navBar.classList.add('backdrop-blur-md','bg-white/70','dark:bg-ink/70','shadow-sm','rounded-b-2xl');
+      } else {
+        navBar.classList.remove('backdrop-blur-md','bg-white/70','dark:bg-ink/70','shadow-sm','rounded-b-2xl');
+      }
+    }
+    window.addEventListener('scroll', onScroll); onScroll();
+
+    /* ---------- Validação do formulário ---------- */
+    const form = document.getElementById('contact-form');
+    const successMsg = document.getElementById('success-msg');
+
+    function showError(field, show) {
+      const wrap = field.closest('div');
+      const err = wrap.querySelector('.error-msg');
+      if (err) err.classList.toggle('hidden', !show);
+      field.classList.toggle('border-red-500', show);
+    }
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const nome = document.getElementById('nome');
+      const email = document.getElementById('email');
+      const assunto = document.getElementById('assunto');
+      const mensagem = document.getElementById('mensagem');
+      let valid = true;
+
+      const okNome = nome.value.trim().length >= 2; showError(nome, !okNome); if(!okNome) valid=false;
+      const okEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim()); showError(email, !okEmail); if(!okEmail) valid=false;
+      const okAssunto = assunto.value !== ''; showError(assunto, !okAssunto); if(!okAssunto) valid=false;
+      const okMsg = mensagem.value.trim().length >= 10; showError(mensagem, !okMsg); if(!okMsg) valid=false;
+
+      if (valid) {
+        form.reset();
+        successMsg.classList.remove('hidden');
+        successMsg.classList.add('flex');
+        if (window.lucide) lucide.createIcons();
+        setTimeout(() => { successMsg.classList.add('hidden'); successMsg.classList.remove('flex'); }, 6000);
+      }
+    });
+
+    /* ---------- Animações de entrada (IntersectionObserver) ---------- */
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          // anima barras de skill quando a seção entra
+          entry.target.querySelectorAll && entry.target.querySelectorAll('.skill-bar').forEach(b => b.style.width = b.dataset.width);
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    /* ---------- Cursor blob ---------- */
+    const blob = document.getElementById('cursor-blob');
+    let bx = window.innerWidth/2, by = window.innerHeight/2, tx = bx, ty = by;
+    window.addEventListener('mousemove', e => { tx = e.clientX; ty = e.clientY; });
+    (function animateBlob() {
+      bx += (tx - bx) * 0.12; by += (ty - by) * 0.12;
+      blob.style.transform = `translate(${bx}px, ${by}px) translate(-50%, -50%)`;
+      requestAnimationFrame(animateBlob);
+    })();
+
+    /* ---------- Init ---------- */
+    renderGallery();
+    if (window.lucide) lucide.createIcons();
+  })();
+  </script>
+</body>
+</html>

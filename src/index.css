@@ -1,0 +1,194 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-[color:var(--bg)] text-[color:var(--fg)] font-body antialiased;
+  }
+
+  /* fundo profundo com gradientes sutis + grão fino */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(139, 92, 246, 0.18), transparent 60%),
+      radial-gradient(ellipse 50% 40% at 110% 0%, rgba(14, 165, 233, 0.10), transparent 55%),
+      radial-gradient(ellipse 50% 50% at 0% 100%, rgba(236, 72, 153, 0.08), transparent 60%);
+  }
+
+  /* textura de grão extremamente leve */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.02;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3Ce feTurbulence type='fractalNoise' baseFrequency='0.3' numOctaves='1' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* máscara sutil para suavizar elementos sobre o fundo */
+  body::after {
+    mask-image: radial-gradient(ellipse at 50% 0%, black, transparent);
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-sans font-semibold leading-tight tracking-tight;
+  }
+
+  ::selection {
+    @apply bg-primary/20 text-primary;
+  }
+
+  /* foco visível consistente (teclado) — acessibilidade + acabamento */
+  :where(a, button, [role='button'], [tabindex]):focus-visible {
+    outline: none;
+    @apply ring-2 ring-primary ring-offset-2;
+  }
+
+  /* links sutis */
+  a {
+    @apply transition-colors hover:text-primary underline underline-offset-4 hover:underline;
+  }
+
+  /* badges de destaque */
+  .badge {
+    @apply inline-flex items-center rounded-full px-2.5 py-1 text-xs font-medium transition-colors;
+  }
+  .badge-primary {
+    @apply badge bg-primary/10 text-primary border border-primary/20;
+  }
+  .badge-secondary {
+    @apply badge bg-secondary/10 text-secondary border border-secondary/20;
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-primary via-secondary to-primary bg-clip-text text-transparent;
+    background-size: 200% auto;
+    animation: shimmer 7s linear infinite;
+    padding-right: 0.06em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+
+  .text-glow {
+    text-shadow: 0 0 32px rgba(139, 92, 246, 0.35);
+  }
+
+  .hairline {
+    @apply h-px w-full bg-gradient-to-r from-transparent via-white/10 to-transparent;
+  }
+
+  .chip {
+    @apply inline-flex items-center rounded-full border border-white/15 bg-white/[0.02] px-3 py-1 text-xs font-medium text-slate-400 transition-colors duration-200;
+  }
+  .chip:hover {
+    @apply border-primary/40 text-primary;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition-all duration-200 ease-out;
+  }
+
+  .btn-primary {
+    @apply btn relative isolate overflow-hidden bg-primary text-white shadow-glow hover:-translate-y-0.5 active:translate-y-0;
+    transition: background-position 0.45s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    background-image: linear-gradient(120deg, #a78bfa, #f472b6 42%, #ec4899);
+    background-size: 160% 160%;
+    background-position: 0% 50%;
+  }
+  .btn-primary:hover {
+    background-position: 100% 50%;
+    transform: translateY(-2px);
+    box-shadow: 0 0 0 1px rgba(139, 92, 246, 0.3), 0 12px 30px rgba(139, 92, 246, 0.3);
+  }
+  /* reflexo sutil no botão */
+  .btn-primary::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.2), transparent 70%);
+    transform: translateX(-130%) skewX(-12deg);
+    transition: transform 0.7s ease;
+  }
+  .btn-primary:hover::before {
+    transform: translateX(130%) skewX(-12deg);
+  }
+
+  .btn-ghost {
+    @apply btn border border-white/20 bg-white/[0.02] text-slate-300 hover:-translate-y-0.5 hover:border-primary/30 hover:bg-white/[0.04] active:translate-y-0;
+  }
+
+  .card-surface {
+    @apply rounded-2xl border border-white/10 bg-[color:var(--card)] transition-colors duration-300;
+  }
+  .group-hover .card-surface,
+  .card-surface:hover {
+    @apply border-white/15;
+  }
+
+  /* efeito de anel de foco no hover dos cards */
+  .ring-gradient {
+    position: relative;
+  }
+  .ring-gradient::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.6), rgba(14, 165, 233, 0.4), transparent 60%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+  }
+  .group-hover .ring-gradient::after,
+  .ring-gradient:hover::after {
+    opacity: 1;
+  }
+
+  /* estado active dos botões */
+  .btn:active {
+    @apply scale-95;
+  }
+}
+
+/* acessibilidade / desempenho: respeita quem prefere menos movimento */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: var(--primary); }

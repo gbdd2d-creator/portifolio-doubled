@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>LAR IDEAL Imóveis · Imóveis de alto padrão</title>
+<meta name="description" content="LAR IDEAL Imóveis — compra, venda e locação de imóveis de alto padrão. Encontre seu lar ideal com confiança e exclusividade." />
+
+<!-- Tailwind CSS via CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- Lucide Icons -->
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+<!-- Configuração inline do Tailwind (paleta premium: azul-marinho/grafite + dourado + off-white) -->
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          navy:   { DEFAULT: '#0e1c2e', 800: '#142639', 700: '#1c344c', 600: '#274460' },
+          gold:   { DEFAULT: '#c8a45c', light: '#dcc189', dark: '#a8853e' },
+          cream:  '#f7f4ee',
+          ink:    '#0b121a',
+        },
+        fontFamily: {
+          serif: ['Fraunces', 'serif'],
+          sans:  ['Inter', 'sans-serif'],
+        },
+        boxShadow: {
+          soft: '0 10px 40px -12px rgba(14,28,46,0.18)',
+          card: '0 8px 30px -10px rgba(14,28,46,0.22)',
+        },
+        keyframes: {
+          fadeUp: { '0%': { opacity: 0, transform: 'translateY(18px)' }, '100%': { opacity: 1, transform: 'translateY(0)' } },
+          scaleIn: { '0%': { opacity: 0, transform: 'scale(.96)' }, '100%': { opacity: 1, transform: 'scale(1)' } },
+        },
+        animation: {
+          fadeUp: 'fadeUp .6s ease both',
+          scaleIn: 'scaleIn .25s ease both',
+        }
+      }
+    }
+  }
+</script>
+
+<style>
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', sans-serif; }
+  h1,h2,h3,.font-serif { font-family: 'Fraunces', serif; }
+
+  /* Scrollbar discreta */
+  ::-webkit-scrollbar { width: 10px; }
+  ::-webkit-scrollbar-thumb { background: #c8a45c66; border-radius: 8px; }
+
+  /* Esconde scrollbar de listas internas mantendo o scroll */
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+  /* Animação de entrada escalonada para cards */
+  .reveal { opacity: 0; }
+  .reveal.in { animation: fadeUp .6s ease both; }
+
+  /* Underline animado da navegação */
+  .nav-link { position: relative; }
+  .nav-link::after {
+    content:''; position:absolute; left:0; bottom:-4px; height:2px; width:0;
+    background:#c8a45c; transition: width .3s ease;
+  }
+  .nav-link:hover::after { width:100%; }
+</style>
+</head>
+
+<body class="bg-cream text-ink antialiased selection:bg-gold/30">
+
+<!-- ===================== HEADER ===================== -->
+<header id="topo" class="sticky top-0 z-40 bg-navy/95 backdrop-blur supports-[backdrop-filter]:bg-navy/85 text-white border-b border-white/5">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-20">
+
+      <!-- Logo -->
+      <a href="#topo" class="flex items-center gap-3 group" aria-label="LAR IDEAL Imóveis - início">
+        <span class="grid place-items-center h-11 w-11 rounded-lg bg-gradient-to-br from-gold to-gold-dark text-navy shadow-soft">
+          <i data-lucide="home" class="w-6 h-6"></i>
+        </span>
+        <span class="leading-none">
+          <span class="block font-serif text-xl font-600 tracking-wide">LAR IDEAL</span>
+          <span class="block text-[11px] tracking-[0.35em] text-gold-light uppercase">Imóveis</span>
+        </span>
+      </a>
+
+      <!-- Navegação desktop -->
+      <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-white/80" aria-label="Navegação principal">
+        <a href="#imoveis" class="nav-link hover:text-white transition" data-op="comprar">Comprar</a>
+        <a href="#imoveis" class="nav-link hover:text-white transition" data-op="alugar">Alugar</a>
+        <a href="#lancamentos" class="nav-link hover:text-white transition">Lançamentos</a>
+        <a href="#sobre" class="nav-link hover:text-white transition">Sobre</a>
+        <a href="#contato" class="nav-link hover:text-white transition">Contato</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="#anuncie" class="hidden sm:inline-flex items-center gap-2 rounded-full bg-gold px-5 py-2.5 text-sm font-600 text-navy hover:bg-gold-light transition shadow-soft">
+          <i data-lucide="plus-circle" class="w-4 h-4"></i> Anuncie seu imóvel
+        </a>
+        <!-- Botão menu mobile -->
+        <button id="btnMenu" class="lg:hidden grid place-items-center h-10 w-10 rounded-lg bg-white/10 hover:bg-white/20 transition" aria-label="Abrir menu" aria-expanded="false">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Menu mobile -->
+  <div id="mobileMenu" class="lg:hidden hidden border-t border-white/10 bg-navy-800">
+    <nav class="px-4 py-4 flex flex-col gap-1 text-sm" aria-label="Navegação móvel">
+      <a href="#imoveis" class="px-3 py-3 rounded-lg hover:bg-white/5">Comprar</a>
+      <a href="#imoveis" class="px-3 py-3 rounded-lg hover:bg-white/5">Alugar</a>
+      <a href="#lancamentos" class="px-3 py-3 rounded-lg hover:bg-white/5">Lançamentos</a>
+      <a href="#sobre" class="px-3 py-3 rounded-lg hover:bg-white/5">Sobre</a>
+      <a href="#contato" class="px-3 py-3 rounded-lg hover:bg-white/5">Contato</a>
+      <a href="#anuncie" class="mt-2 px-3 py-3 rounded-lg bg-gold text-navy font-600 text-center">Anuncie seu imóvel</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ===================== HERO + BUSCA ===================== -->
+<section class="relative">
+  <!-- Imagem de fundo -->
+  <div class="absolute inset-0">
+    <img src="https://picsum.photos/seed/villa/1920/1080" alt="Residência de alto padrão" class="w-full h-full object-cover" />
+    <div class="absolute inset-0 bg-gradient-to-b from-navy/85 via-navy/70 to-navy/90"></div>
+  </div>
+
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-28 lg:pt-28 lg:pb-36 text-white">
+    <p class="animate-fadeUp inline-flex items-center gap-2 text-gold-light text-sm tracking-[0.25em] uppercase mb-5">
+      <span class="h-px w-8 bg-gold"></span> Imóveis selecionados de alto padrão
+    </p>
+    <h1 class="animate-fadeUp font-serif text-4xl sm:text-5xl lg:text-6xl font-600 max-w-3xl leading-[1.05]">
+      Encontre o lar que combina com a sua história.
+    </h1>
+    <p class="animate-fadeUp mt-5 max-w-xl text-white/80 text-lg">
+      Uma curadoria exclusiva de residências, apartamentos e coberturas para comprar ou alugar nas melhores regiões.
+    </p>
+
+    <!-- BARRA DE BUSCA -->
+    <form id="searchBar" class="mt-10 bg-white/95 backdrop-blur text-ink rounded-2xl shadow-card p-3 sm:p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 animate-scaleIn">
+      <!-- Operação -->
+      <div class="flex flex-col">
+        <label for="fOperacao" class="text-[11px] font-600 uppercase tracking-wide text-navy-600 px-1 mb-1">Operação</label>
+        <select id="fOperacao" class="rounded-xl border border-gray-200 bg-cream/50 px-3 py-3 text-sm focus:ring-2 focus:ring-gold focus:border-gold outline-none">
+          <option value="">Todas</option>
+          <option value="venda">Comprar</option>
+          <option value="aluguel">Alugar</option>
+        </select>
+      </div>
+      <!-- Tipo -->
+      <div class="flex flex-col">
+        <label for="fTipo" class="text-[11px] font-600 uppercase tracking-wide text-navy-600 px-1 mb-1">Tipo de imóvel</label>
+        <select id="fTipo" class="rounded-xl border border-gray-200 bg-cream/50 px-3 py-3 text-sm focus:ring-2 focus:ring-gold focus:border-gold outline-none">
+          <option value="">Todos</option>
+          <option value="Apartamento">Apartamento</option>
+          <option value="Casa">Casa</option>
+          <option value="Cobertura">Cobertura</option>
+          <option value="Studio">Studio</option>
+        </select>
+      </div>
+      <!-- Local -->
+      <div class="flex flex-col">
+        <label for="fLocal" class="text-[11px] font-600 uppercase tracking-wide text-navy-600 px-1 mb-1">Cidade / Bairro</label>
+        <input id="fLocal" type="text" placeholder="Ex.: Jardins, Moema..." class="rounded-xl border border-gray-200 bg-cream/50 px-3 py-3 text-sm focus:ring-2 focus:ring-gold focus:border-gold outline-none" />
+      </div>
+      <!-- Faixa de preço -->
+      <div class="flex flex-col">
+        <label for="fPreco" class="text-[11px] font-600 uppercase tracking-wide text-navy-600 px-1 mb-1">Faixa de preço</label>
+        <select id="fPreco" class="rounded-xl border border-gray-200 bg-cream/50 px-3 py-3 text-sm focus:ring-2 focus:ring-gold focus:border-gold outline-none">
+          <option value="">Qualquer</option>
+          <option value="0-5000">Até R$ 5 mil (aluguel)</option>
+          <option value="5000-15000">R$ 5 mil – 15 mil (aluguel)</option>
+          <option value="0-800000">Até R$ 800 mil</option>
+          <option value="800000-2000000">R$ 800 mil – 2 mi</option>
+          <option value="2000000-99999999">Acima de R$ 2 mi</option>
+        </select>
+      </div>
+      <!-- Botão -->
+      <div class="flex items-end">
+        <button type="submit" class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-navy px-4 py-3 text-sm font-600 text-white hover:bg-navy-700 transition shadow-soft">
+          <i data-lucide="search" class="w-4 h-4"></i> Buscar
+        </button>
+      </div>
+    </form>
+
+    <!-- Indicadores -->
+    <div class="mt-12 grid grid-cols-3 max-w-lg gap-6 text-center sm:text-left">
+      <div><p class="font-serif text-3xl text-gold">1.200+</p><p class="text-xs text-white/70 mt-1">Imóveis no portfólio</p></div>
+      <div><p class="font-serif text-3xl text-gold">18 anos</p><p class="text-xs text-white/70 mt-1">De mercado</p></div>
+      <div><p class="font-serif text-3xl text-gold">98%</p><p class="text-xs text-white/70 mt-1">Clientes satisfeitos</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== LISTAGEM + FILTROS ===================== -->
+<section id="imoveis" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
+  <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-8">
+    <div>
+      <p class="text-gold-dark text-sm tracking-[0.25em] uppercase mb-2">Portfólio</p>
+      <h2 class="font-serif text-3xl sm:text-4xl font-600 text-navy">Imóveis disponíveis</h2>
+      <p class="text-gray-500 mt-2">Use a busca e os filtros para encontrar o imóvel ideal.</p>
+    </div>
+    <p id="contadorResultados" class="text-sm font-500 text-navy-600 bg-white rounded-full px-4 py-2 shadow-soft self-start">—</p>
+  </div>
+
+  <!-- Filtros adicionais -->
+  <div class="flex flex-wrap items-center gap-3 mb-8">
+    <div class="flex items-center gap-2 bg-white rounded-full px-4 py-2 shadow-soft">
+      <i data-lucide="bed-double" class="w-4 h-4 text-gold-dark"></i>
+      <label for="fQuartos" class="text-xs text-gray-500">Quartos</label>
+      <select id="fQuartos" class="text-sm bg-transparent outline-none font-500 text-navy">
+        <option value="">Todos</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option>
+      </select>
+    </div>
+    <div class="flex items-center gap-2 bg-white rounded-full px-4 py-2 shadow-soft">
+      <i data-lucide="car" class="w-4 h-4 text-gold-dark"></i>
+      <label for="fVagas" class="text-xs text-gray-500">Vagas</label>
+      <select id="fVagas" class="text-sm bg-transparent outline-none font-500 text-navy">
+        <option value="">Todas</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option>
+      </select>
+    </div>
+    <div class="flex items-center gap-2 bg-white rounded-full px-4 py-2 shadow-soft">
+      <i data-lucide="bath" class="w-4 h-4 text-gold-dark"></i>
+      <label for="fBanheiros" class="text-xs text-gray-500">Banheiros</label>
+      <select id="fBanheiros" class="text-sm bg-transparent outline-none font-500 text-navy">
+        <option value="">Todos</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option>
+      </select>
+    </div>
+    <label class="flex items-center gap-2 bg-white rounded-full px-4 py-2 shadow-soft cursor-pointer select-none">
+      <input id="fFavoritos" type="checkbox" class="accent-gold w-4 h-4" />
+      <span class="text-sm font-500 text-navy flex items-center gap-1"><i data-lucide="heart" class="w-4 h-4 text-rose-500"></i> Só favoritos</span>
+    </label>
+    <button id="btnLimpar" class="ml-auto inline-flex items-center gap-2 text-sm font-500 text-navy-600 hover:text-navy transition">
+      <i data-lucide="rotate-ccw" class="w-4 h-4"></i> Limpar filtros
+    </button>
+  </div>
+
+  <!-- Grade de cards (preenchida via JS) -->
+  <div id="gridImoveis" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+  <!-- Estado vazio -->
+  <div id="vazio" class="hidden text-center py-20">
+    <div class="inline-grid place-items-center h-16 w-16 rounded-full bg-navy/5 text-navy mb-4"><i data-lucide="search-x" class="w-8 h-8"></i></div>
+    <p class="font-serif text-2xl text-navy">Nenhum imóvel encontrado</p>
+    <p class="text-gray-500 mt-2">Tente ajustar os filtros ou limpar a busca.</p>
+  </div>
+</section>
+
+<!-- ===================== LANÇAMENTOS / BAIRROS EM DESTAQUE ===================== -->
+<section id="lancamentos" class="bg-navy text-white py-16 lg:py-24">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <p class="text-gold-light text-sm tracking-[0.25em] uppercase mb-2">Regiões em destaque</p>
+      <h2 class="font-serif text-3xl sm:text-4xl font-600">Bairros que valorizam o seu investimento</h2>
+      <p class="text-white/70 mt-3">Selecione uma região e explore as oportunidades exclusivas da Lar Ideal.</p>
+    </div>
+
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+      <!-- Cards de bairros (clicáveis: preenchem a busca por local) -->
+      <button class="bairro-card group relative overflow-hidden rounded-2xl h-56 text-left" data-bairro="Jardins">
+        <img src="https://picsum.photos/seed/interior/600/700" alt="Jardins" class="absolute inset-0 w-full h-full object-cover transition duration-700 group-hover:scale-110" />
+        <span class="absolute inset-0 bg-gradient-to-t from-navy/90 via-navy/20 to-transparent"></span>
+        <span class="absolute bottom-0 p-5"><span class="block font-serif text-xl font-600">Jardins</span><span class="text-xs text-white/70">32 imóveis</span></span>
+      </button>
+      <button class="bairro-card group relative overflow-hidden rounded-2xl h-56 text-left" data-bairro="Moema">
+        <img src="https://picsum.photos/seed/apartment/600/700" alt="Moema" class="absolute inset-0 w-full h-full object-cover transition duration-700 group-hover:scale-110" />
+        <span class="absolute inset-0 bg-gradient-to-t from-navy/90 via-navy/20 to-transparent"></span>
+        <span class="absolute bottom-0 p-5"><span class="block font-serif text-xl font-600">Moema</span><span class="text-xs text-white/70">27 imóveis</span></span>
+      </button>
+      <button class="bairro-card group relative overflow-hidden rounded-2xl h-56 text-left" data-bairro="Alphaville">
+        <img src="https://picsum.photos/seed/house/600/700" alt="Alphaville" class="absolute inset-0 w-full h-full object-cover transition duration-700 group-hover:scale-110" />
+        <span class="absolute inset-0 bg-gradient-to-t from-navy/90 via-navy/20 to-transparent"></span>
+        <span class="absolute bottom-0 p-5"><span class="block font-serif text-xl font-600">Alphaville</span><span class="text-xs text-white/70">21 imóveis</span></span>
+      </button>
+      <button class="bairro-card group relative overflow-hidden rounded-2xl h-56 text-left" data-bairro="Vila Nova">
+        <img src="https://picsum.photos/seed/kitchen/600/700" alt="Vila Nova Conceição" class="absolute inset-0 w-full h-full object-cover transition duration-700 group-hover:scale-110" />
+        <span class="absolute inset-0 bg-gradient-to-t from-navy/90 via-navy/20 to-transparent"></span>
+        <span class="absolute bottom-0 p-5"><span class="block font-serif text-xl font-600">Vila Nova</span><span class="text-xs text-white/70">15 imóveis</span></span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== POR QUE A LAR IDEAL ===================== -->
+<section id="sobre" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
+  <div class="grid lg:grid-cols-2 gap-12 items-center">
+    <div>
+      <p class="text-gold-dark text-sm tracking-[0.25em] uppercase mb-2">Por que escolher</p>
+      <h2 class="font-serif text-3xl sm:text-4xl font-600 text-navy">Uma experiência imobiliária à altura do seu padrão</h2>
+      <p class="text-gray-600 mt-4">Há 18 anos a Lar Ideal conecta pessoas a imóveis extraordinários, com transparência, curadoria e atendimento dedicado do primeiro contato à entrega das chaves.</p>
+
+      <div class="mt-8 grid sm:grid-cols-2 gap-5">
+        <div class="flex gap-4">
+          <span class="grid place-items-center h-11 w-11 shrink-0 rounded-xl bg-gold/15 text-gold-dark"><i data-lucide="badge-check" class="w-5 h-5"></i></span>
+          <div><h3 class="font-600 text-navy">Curadoria exclusiva</h3><p class="text-sm text-gray-500 mt-1">Cada imóvel é visitado e avaliado pela nossa equipe antes de entrar no portfólio.</p></div>
+        </div>
+        <div class="flex gap-4">
+          <span class="grid place-items-center h-11 w-11 shrink-0 rounded-xl bg-gold/15 text-gold-dark"><i data-lucide="handshake" class="w-5 h-5"></i></span>
+          <div><h3 class="font-600 text-navy">Corretores dedicados</h3><p class="text-sm text-gray-500 mt-1">Um especialista acompanha você em toda a jornada de compra ou locação.</p></div>
+        </div>
+        <div class="flex gap-4">
+          <span class="grid place-items-center h-11 w-11 shrink-0 rounded-xl bg-gold/15 text-gold-dark"><i data-lucide="shield-check" class="w-5 h-5"></i></span>
+          <div><h3 class="font-600 text-navy">Segurança jurídica</h3><p class="text-sm text-gray-500 mt-1">Documentação analisada por equipe jurídica própria em todas as etapas.</p></div>
+        </div>
+        <div class="flex gap-4">
+          <span class="grid place-items-center h-11 w-11 shrink-0 rounded-xl bg-gold/15 text-gold-dark"><i data-lucide="trending-up" class="w-5 h-5"></i></span>
+          <div><h3 class="font-600 text-navy">Avaliação inteligente</h3><p class="text-sm text-gray-500 mt-1">Precificação baseada em dados reais de mercado para o melhor negócio.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="relative">
+      <img src="https://picsum.photos/seed/interior/800/900" alt="Interior sofisticado" class="rounded-3xl shadow-card w-full object-cover" />
+      <div class="absolute -bottom-6 -left-2 sm:-left-6 bg-white rounded-2xl shadow-card p-5 max-w-[230px]">
+        <p class="font-serif text-3xl text-navy">R$ 4,2 bi</p>
+        <p class="text-xs text-gray-500 mt-1">em transações realizadas com segurança e satisfação.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== DEPOIMENTOS ===================== -->
+<section class="bg-cream py-16 lg:py-24 border-y border-navy/5">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <p class="text-gold-dark text-sm tracking-[0.25em] uppercase mb-2">Depoimentos</p>
+      <h2 class="font-serif text-3xl sm:text-4xl font-600 text-navy">Histórias de quem encontrou o lar ideal</h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6">
+      <!-- Depoimento -->
+      <figure class="bg-white rounded-2xl p-7 shadow-soft flex flex-col">
+        <div class="flex gap-1 text-gold mb-4" aria-label="5 estrelas">
+          <i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i>
+        </div>
+        <blockquote class="text-gray-600 flex-1">"Atendimento impecável do começo ao fim. Encontramos nossa casa em Alphaville em menos de um mês, com toda a segurança que precisávamos."</blockquote>
+        <figcaption class="mt-6 flex items-center gap-3">
+          <img src="https://picsum.photos/seed/villa/100/100" alt="" class="h-11 w-11 rounded-full object-cover" />
+          <span><span class="block font-600 text-navy text-sm">Mariana Lopes</span><span class="text-xs text-gray-400">Comprou em Alphaville</span></span>
+        </figcaption>
+      </figure>
+      <figure class="bg-white rounded-2xl p-7 shadow-soft flex flex-col">
+        <div class="flex gap-1 text-gold mb-4" aria-label="5 estrelas">
+          <i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i>
+        </div>
+        <blockquote class="text-gray-600 flex-1">"Profissionalismo e transparência em cada etapa. A consultoria jurídica fez toda a diferença na hora de fechar o contrato de locação."</blockquote>
+        <figcaption class="mt-6 flex items-center gap-3">
+          <img src="https://picsum.photos/seed/apartment/100/100" alt="" class="h-11 w-11 rounded-full object-cover" />
+          <span><span class="block font-600 text-navy text-sm">Rafael Andrade</span><span class="text-xs text-gray-400">Alugou em Moema</span></span>
+        </figcaption>
+      </figure>
+      <figure class="bg-white rounded-2xl p-7 shadow-soft flex flex-col">
+        <div class="flex gap-1 text-gold mb-4" aria-label="5 estrelas">
+          <i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i>
+        </div>
+        <blockquote class="text-gray-600 flex-1">"Vendemos nosso apartamento pelo valor justo e em tempo recorde. A avaliação inteligente da Lar Ideal foi certeira."</blockquote>
+        <figcaption class="mt-6 flex items-center gap-3">
+          <img src="https://picsum.photos/seed/kitchen/100/100" alt="" class="h-11 w-11 rounded-full object-cover" />
+          <span><span class="block font-600 text-navy text-sm">Camila Ferreira</span><span class="text-xs text-gray-400">Vendeu nos Jardins</span></span>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ANUNCIE / CONTATO ===================== -->
+<section id="anuncie" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
+  <div class="grid lg:grid-cols-2 gap-10 lg:gap-16 items-stretch">
+
+    <!-- Texto -->
+    <div id="contato" class="flex flex-col justify-center">
+      <p class="text-gold-dark text-sm tracking-[0.25em] uppercase mb-2">Anuncie com a gente</p>
+      <h2 class="font-serif text-3xl sm:text-4xl font-600 text-navy">Tem um imóvel para vender ou alugar?</h2>
+      <p class="text-gray-600 mt-4">Cadastre seu imóvel e tenha acesso à nossa carteira de clientes qualificados, fotografia profissional e divulgação premium. Entraremos em contato em até 24h.</p>
+
+      <ul class="mt-8 space-y-4">
+        <li class="flex items-center gap-3 text-navy"><i data-lucide="phone" class="w-5 h-5 text-gold-dark"></i> (11) 4002-8922</li>
+        <li class="flex items-center gap-3 text-navy"><i data-lucide="mail" class="w-5 h-5 text-gold-dark"></i> contato@larideal.com.br</li>
+        <li class="flex items-center gap-3 text-navy"><i data-lucide="map-pin" class="w-5 h-5 text-gold-dark"></i> Av. Brigadeiro Faria Lima, 1500 — São Paulo/SP</li>
+      </ul>
+    </div>
+
+    <!-- Formulário -->
+    <form id="formAnuncie" class="bg-white rounded-3xl shadow-card p-6 sm:p-8 space-y-5" novalidate>
+      <div class="grid sm:grid-cols-2 gap-5">
+        <div>
+          <label for="aNome" class="block text-sm font-500 text-navy mb-1.5">Nome completo *</label>
+          <input id="aNome" name="nome" type="text" class="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm focus:ring-2 focus:ring-gold focus:border-gold outline-none" placeholder="Seu nome" />
+          <p class="erro hidden text-xs text-rose-500 mt-1"></p>
+        </div>
+        <div>
+          <label for="aTel" class="block text-sm font-500 text-navy mb-1.5">Telefone *</label>
+          <input id="aTel" name="telefone" type="tel" class="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm focus:ring-2 focus:ring-gold focus:border-gold outline-none" placeholder="(11) 90000-0000" />
+          <p class="erro hidden text-xs text-rose-500 mt-1"></p>
+        </div>
+      </div>
+      <div>
+        <label for="aEmail" class="block text-sm font-500 text-navy mb-1.5">E-mail *</label>
+        <input id="aEmail" name="email" type="email" class="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm focus:ring-2 focus:ring-gold focus:border-gold outline-none" placeholder="voce@email.com" />
+        <p class="erro hidden text-xs text-rose-500 mt-1"></p>
+      </div>
+      <div class="grid sm:grid-cols-2 gap-5">
+        <div>
+          <label for="aTipo" class="block text-sm font-500 text-navy mb-1.5">Tipo de imóvel *</label>
+          <select id="aTipo" name="tipo" class="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm focus:ring-2 focus:ring-gold focus:border-gold outline-none">
+            <option value="">Selecione</option><option>Apartamento</option><option>Casa</option><option>Cobertura</option><option>Studio</option><option>Comercial</option>
+          </select>
+          <p class="erro hidden text-xs text-rose-500 mt-1"></p>
+        </div>
+        <div>
+          <label for="aOperacao" class="block text-sm font-500 text-navy mb-1.5">Operação *</label>
+          <select id="aOperacao" name="operacao" class="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm focus:ring-2 focus:ring-gold focus:border-gold outline-none">
+            <option value="">Selecione</option><option>Vender</option><option>Alugar</option>
+          </select>
+          <p class="erro hidden text-xs text-rose-500 mt-1"></p>
+        </div>
+      </div>
+      <div>
+        <label for="aMsg" class="block text-sm font-500 text-navy mb-1.5">Mensagem</label>
+        <textarea id="aMsg" name="mensagem" rows="3" class="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm focus:ring-2 focus:ring-gold focus:border-gold outline-none resize-none" placeholder="Conte um pouco sobre o seu imóvel..."></textarea>
+      </div>
+      <button type="submit" class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-gold px-6 py-3.5 text-sm font-600 text-navy hover:bg-gold-light transition shadow-soft">
+        <i data-lucide="send" class="w-4 h-4"></i> Enviar cadastro
+      </button>
+      <!-- Mensagem de confirmação -->
+      <p id="anuncieOk" class="hidden items-center gap-2 text-sm text-emerald-600 bg-emerald-50 rounded-xl px-4 py-3">
+        <i data-lucide="check-circle-2" class="w-4 h-4"></i> Cadastro enviado! Nossa equipe entrará em contato em breve.
+      </p>
+    </form>
+  </div>
+</section>
+
+<!-- ===================== RODAPÉ ===================== -->
+<footer class="bg-ink text-white/70">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+    <div class="grid md:grid-cols-4 gap-10">
+      <div class="md:col-span-1">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="grid place-items-center h-10 w-10 rounded-lg bg-gradient-to-br from-gold to-gold-dark text-navy"><i data-lucide="home" class="w-5 h-5"></i></span>
+          <span class="font-serif text-lg text-white">LAR IDEAL</span>
+        </div>
+        <p class="text-sm">Imóveis selecionados de alto padrão para comprar e alugar.</p>
+        <p class="text-xs mt-4 text-white/40">CRECI-SP 12.345-J</p>
+        <div class="flex gap-3 mt-5">
+          <a href="#" aria-label="Instagram" class="grid place-items-center h-9 w-9 rounded-full bg-white/10 hover:bg-gold hover:text-navy transition"><i data-lucide="instagram" class="w-4 h-4"></i></a>
+          <a href="#" aria-label="Facebook" class="grid place-items-center h-9 w-9 rounded-full bg-white/10 hover:bg-gold hover:text-navy transition"><i data-lucide="facebook" class="w-4 h-4"></i></a>
+          <a href="#" aria-label="LinkedIn" class="grid place-items-center h-9 w-9 rounded-full bg-white/10 hover:bg-gold hover:text-navy transition"><i data-lucide="linkedin" class="w-4 h-4"></i></a>
+          <a href="#" aria-label="WhatsApp" class="grid place-items-center h-9 w-9 rounded-full bg-white/10 hover:bg-gold hover:text-navy transition"><i data-lucide="message-circle" class="w-4 h-4"></i></a>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="text-white font-600 mb-4 text-sm">Imóveis</h3>
+        <ul class="space-y-2 text-sm">
+          <li><a href="#imoveis" class="hover:text-gold transition">Comprar</a></li>
+          <li><a href="#imoveis" class="hover:text-gold transition">Alugar</a></li>
+          <li><a href="#lancamentos" class="hover:text-gold transition">Lançamentos</a></li>
+          <li><a href="#anuncie" class="hover:text-gold transition">Anuncie seu imóvel</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="text-white font-600 mb-4 text-sm">Empresa</h3>
+        <ul class="space-y-2 text-sm">
+          <li><a href="#sobre" class="hover:text-gold transition">Sobre nós</a></li>
+          <li><a href="#" class="hover:text-gold transition">Trabalhe conosco</a></li>
+          <li><a href="#" class="hover:text-gold transition">Política de privacidade</a></li>
+          <li><a href="#contato" class="hover:text-gold transition">Contato</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="text-white font-600 mb-4 text-sm">Contato</h3>
+        <ul class="space-y-2 text-sm">
+          <li class="flex items-center gap-2"><i data-lucide="phone" class="w-4 h-4 text-gold"></i> (11) 4002-8922</li>
+          <li class="flex items-center gap-2"><i data-lucide="mail" class="w-4 h-4 text-gold"></i> contato@larideal.com.br</li>
+          <li class="flex items-start gap-2"><i data-lucide="map-pin" class="w-4 h-4 text-gold mt-0.5"></i> Av. Faria Lima, 1500 — SP</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="border-t border-white/10 mt-12 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+      <p>© 2026 LAR IDEAL Imóveis · Site demonstrativo · Modelo disponível para personalização</p>
+      <a href="../index.html" class="inline-flex items-center gap-1.5 hover:text-gold transition">← Voltar ao portfólio</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Badge DEMO discreto -->
+<div class="fixed bottom-4 left-4 z-30 select-none">
+  <span class="inline-flex items-center gap-1.5 rounded-full bg-navy/90 text-gold-light text-[11px] font-600 tracking-widest uppercase px-3 py-1.5 shadow-soft backdrop-blur">
+    <i data-lucide="badge" class="w-3.5 h-3.5"></i> Demo
+  </span>
+</div>
+
+<!-- ===================== MODAL DE DETALHES ===================== -->
+<div id="modal" class="fixed inset-0 z-50 hidden">
+  <div id="modalBackdrop" class="absolute inset-0 bg-ink/70 backdrop-blur-sm"></div>
+  <div class="absolute inset-0 overflow-y-auto p-4 sm:p-6 lg:p-10 flex items-start sm:items-center justify-center">
+    <div class="relative bg-white w-full max-w-4xl rounded-3xl shadow-card overflow-hidden animate-scaleIn">
+      <!-- Botão fechar -->
+      <button id="modalClose" class="absolute top-4 right-4 z-10 grid place-items-center h-10 w-10 rounded-full bg-white/90 text-navy hover:bg-white shadow-soft transition" aria-label="Fechar">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div class="grid lg:grid-cols-2">
+        <!-- Galeria -->
+        <div class="bg-navy">
+          <img id="galeriaPrincipal" src="" alt="Foto do imóvel" class="w-full h-64 lg:h-80 object-cover" />
+          <div id="galeriaThumbs" class="flex gap-2 p-3 overflow-x-auto no-scrollbar"></div>
+        </div>
+
+        <!-- Conteúdo -->
+        <div class="p-6 lg:p-8 max-h-[80vh] lg:max-h-none overflow-y-auto no-scrollbar">
+          <div class="flex items-center gap-2 mb-3">
+            <span id="mTag" class="text-[11px] font-600 uppercase tracking-wide px-2.5 py-1 rounded-full"></span>
+            <span id="mTipo" class="text-xs text-gray-400"></span>
+          </div>
+          <h3 id="mTitulo" class="font-serif text-2xl font-600 text-navy"></h3>
+          <p id="mLocal" class="text-sm text-gray-500 flex items-center gap-1 mt-1"></p>
+          <p id="mPreco" class="font-serif text-3xl text-navy mt-4"></p>
+
+          <!-- Características -->
+          <div id="mCaracteristicas" class="grid grid-cols-4 gap-3 mt-6 text-center"></div>
+
+          <p id="mDescricao" class="text-sm text-gray-600 leading-relaxed mt-6"></p>
+
+          <!-- Comodidades -->
+          <ul id="mComodidades" class="grid grid-cols-2 gap-2 mt-5 text-sm text-navy"></ul>
+
+          <!-- Form agendar visita -->
+          <form id="formVisita" class="mt-7 border-t border-gray-100 pt-6 space-y-3">
+            <h4 class="font-600 text-navy flex items-center gap-2"><i data-lucide="calendar-check" class="w-4 h-4 text-gold-dark"></i> Agendar visita / Falar com corretor</h4>
+            <div class="grid sm:grid-cols-2 gap-3">
+              <input id="vNome" type="text" placeholder="Seu nome" class="w-full rounded-xl border border-gray-200 px-4 py-2.5 text-sm focus:ring-2 focus:ring-gold focus:border-gold outline-none" />
+              <input id="vTel" type="tel" placeholder="Seu telefone" class="w-full rounded-xl border border-gray-200 px-4 py-2.5 text-sm focus:ring-2 focus:ring-gold focus:border-gold outline-none" />
+            </div>
+            <button type="submit" class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-navy px-5 py-3 text-sm font-600 text-white hover:bg-navy-700 transition">
+              <i data-lucide="calendar-plus" class="w-4 h-4"></i> Solicitar agendamento
+            </button>
+            <p id="visitaOk" class="hidden items-center gap-2 text-sm text-emerald-600 bg-emerald-50 rounded-xl px-4 py-2.5">
+              <i data-lucide="check-circle-2" class="w-4 h-4"></i> Visita solicitada! Um corretor entrará em contato.
+            </p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== JAVASCRIPT ===================== -->
+<script>
+/* =========================================================
+   DADOS DOS IMÓVEIS (mock realista)
+   ========================================================= */
+const IMOVEIS = [
+  { id:1, titulo:'Cobertura Duplex com vista panorâmica', tipo:'Cobertura', operacao:'venda', bairro:'Jardins', cidade:'São Paulo', preco:4850000, area:320, quartos:4, banheiros:5, vagas:4, seed:'villa',
+    descricao:'Cobertura duplex impecável nos Jardins, com terraço gourmet, piscina privativa e vista deslumbrante da cidade. Acabamento de altíssimo padrão e plantas amplas e iluminadas.',
+    comodidades:['Piscina privativa','Terraço gourmet','Ar-condicionado','Closet','Lareira','Portaria 24h'] },
+  { id:2, titulo:'Apartamento moderno e arejado', tipo:'Apartamento', operacao:'venda', bairro:'Moema', cidade:'São Paulo', preco:1290000, area:98, quartos:3, banheiros:2, vagas:2, seed:'apartment',
+    descricao:'Apartamento reformado em Moema, próximo ao Parque Ibirapuera. Sala ampliada, varanda integrada e cozinha planejada. Condomínio com lazer completo.',
+    comodidades:['Varanda gourmet','Academia','Piscina','Salão de festas','Pet place','Portaria 24h'] },
+  { id:3, titulo:'Casa térrea em condomínio fechado', tipo:'Casa', operacao:'venda', bairro:'Alphaville', cidade:'Barueri', preco:2750000, area:280, quartos:4, banheiros:4, vagas:4, seed:'house',
+    descricao:'Casa térrea em condomínio de alto padrão em Alphaville, com jardim, piscina aquecida e espaço gourmet. Segurança 24h e ampla área de lazer comum.',
+    comodidades:['Piscina aquecida','Jardim privativo','Espaço gourmet','Segurança 24h','Quadra','Closet'] },
+  { id:4, titulo:'Studio compacto e funcional', tipo:'Studio', operacao:'aluguel', bairro:'Vila Nova', cidade:'São Paulo', preco:4200, area:38, quartos:1, banheiros:1, vagas:1, seed:'interior',
+    descricao:'Studio moderno na Vila Nova Conceição, mobiliado e pronto para morar. Localização privilegiada, perto de restaurantes e do metrô.',
+    comodidades:['Mobiliado','Academia','Lavanderia','Coworking','Portaria 24h','Pet friendly'] },
+  { id:5, titulo:'Apartamento garden com quintal', tipo:'Apartamento', operacao:'aluguel', bairro:'Moema', cidade:'São Paulo', preco:9800, area:140, quartos:3, banheiros:3, vagas:2, seed:'kitchen',
+    descricao:'Garden espaçoso em Moema, com quintal privativo, churrasqueira e suíte master ampla. Ideal para famílias que buscam conforto e área externa.',
+    comodidades:['Quintal privativo','Churrasqueira','Suíte master','Academia','Piscina','2 vagas'] },
+  { id:6, titulo:'Casa contemporânea com piscina', tipo:'Casa', operacao:'venda', bairro:'Vila Nova', cidade:'São Paulo', preco:6200000, area:410, quartos:5, banheiros:6, vagas:5, seed:'villa',
+    descricao:'Residência contemporânea de design assinado, com pé-direito duplo, automação completa, piscina com raia e adega climatizada. Um verdadeiro refúgio urbano.',
+    comodidades:['Automação','Adega climatizada','Piscina com raia','Home theater','Elevador','Closet'] },
+  { id:7, titulo:'Apartamento aconchegante reformado', tipo:'Apartamento', operacao:'venda', bairro:'Jardins', cidade:'São Paulo', preco:980000, area:76, quartos:2, banheiros:2, vagas:1, seed:'apartment',
+    descricao:'Apartamento charmoso nos Jardins, totalmente reformado, com piso em madeira e armários planejados. A poucos passos da Oscar Freire.',
+    comodidades:['Armários planejados','Piso em madeira','Portaria 24h','Sacada','Reformado','Aceita pet'] },
+  { id:8, titulo:'Cobertura linear com terraço', tipo:'Cobertura', operacao:'aluguel', bairro:'Alphaville', cidade:'Barueri', preco:14500, area:260, quartos:4, banheiros:4, vagas:3, seed:'house',
+    descricao:'Cobertura linear em Alphaville com amplo terraço, spa privativo e vista para área verde. Lazer completo e localização tranquila.',
+    comodidades:['Spa privativo','Terraço','Vista verde','Academia','Piscina','3 vagas'] },
+  { id:9, titulo:'Studio integrado em prédio novo', tipo:'Studio', operacao:'venda', bairro:'Vila Nova', cidade:'São Paulo', preco:720000, area:42, quartos:1, banheiros:1, vagas:1, seed:'interior',
+    descricao:'Studio em empreendimento novo, com conceito integrado e amplas janelas. Excelente opção para morar ou investir em locação.',
+    comodidades:['Empreendimento novo','Coworking','Rooftop','Academia','Bicicletário','Portaria 24h'] },
+  { id:10, titulo:'Casa de campo próxima à cidade', tipo:'Casa', operacao:'aluguel', bairro:'Alphaville', cidade:'Barueri', preco:11900, area:350, quartos:4, banheiros:3, vagas:4, seed:'kitchen',
+    descricao:'Casa ampla com jardim arborizado, pomar e varanda envidraçada. Tranquilidade do campo com a conveniência da cidade ao lado.',
+    comodidades:['Jardim arborizado','Pomar','Varanda envidraçada','Churrasqueira','4 vagas','Pet friendly'] },
+];
+
+// Conjunto de favoritos (em memória)
+const favoritos = new Set();
+
+/* =========================================================
+   UTILIDADES
+   ========================================================= */
+const $ = (sel, ctx = document) => ctx.querySelector(sel);
+const $$ = (sel, ctx = document) => [...ctx.querySelectorAll(sel)];
+
+// Formata preço conforme operação
+function formatarPreco(im) {
+  const valor = im.preco.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
+  return im.operacao === 'aluguel' ? `${valor}<span class="text-base font-400 text-gray-400">/mês</span>` : valor;
+}
+
+// Gera várias imagens para a galeria
+function galeria(im) {
+  const seeds = [im.seed, 'interior', 'kitchen', 'apartment'];
+  return seeds.map((s, i) => `https://picsum.photos/seed/${s}${im.id}${i}/900/600`);
+}
+
+/* =========================================================
+   RENDERIZAÇÃO DOS CARDS
+   ========================================================= */
+const grid = $('#gridImoveis');
+const vazio = $('#vazio');
+const contador = $('#contadorResultados');
+
+function criarCard(im) {
+  const fav = favoritos.has(im.id);
+  const tagCor = im.operacao === 'venda' ? 'bg-navy text-white' : 'bg-gold text-navy';
+  const tagTxt = im.operacao === 'venda' ? 'Venda' : 'Aluguel';
+
+  const el = document.createElement('article');
+  el.className = 'reveal group bg-white rounded-2xl overflow-hidden shadow-soft hover:shadow-card transition-all duration-300 flex flex-col';
+  el.innerHTML = `
+    <div class="relative overflow-hidden">
+      <img src="https://picsum.photos/seed/${im.seed}${im.id}/600/420" alt="${im.titulo}" loading="lazy"
+           class="w-full h-56 object-cover transition duration-700 group-hover:scale-105" />
+      <span class="absolute top-3 left-3 text-[11px] font-600 uppercase tracking-wide px-3 py-1 rounded-full ${tagCor} shadow-soft">${tagTxt}</span>
+      <button class="btn-fav absolute top-3 right-3 grid place-items-center h-9 w-9 rounded-full bg-white/90 hover:bg-white shadow-soft transition"
+              data-id="${im.id}" aria-label="Favoritar" aria-pressed="${fav}">
+        <i data-lucide="heart" class="w-5 h-5 ${fav ? 'fill-rose-500 text-rose-500' : 'text-navy'}"></i>
+      </button>
+    </div>
+    <div class="p-5 flex flex-col flex-1">
+      <p class="text-xs text-gold-dark font-600 uppercase tracking-wide">${im.tipo}</p>
+      <h3 class="font-serif text-lg font-600 text-navy mt-1 leading-snug">${im.titulo}</h3>
+      <p class="text-sm text-gray-500 flex items-center gap-1 mt-1">
+        <i data-lucide="map-pin" class="w-4 h-4"></i> ${im.bairro}, ${im.cidade}
+      </p>
+      <div class="flex items-center gap-4 text-sm text-navy-600 mt-4 pb-4 border-b border-gray-100">
+        <span class="flex items-center gap-1.5" title="Área"><i data-lucide="ruler" class="w-4 h-4 text-gray-400"></i> ${im.area} m²</span>
+        <span class="flex items-center gap-1.5" title="Quartos"><i data-lucide="bed-double" class="w-4 h-4 text-gray-400"></i> ${im.quartos}</span>
+        <span class="flex items-center gap-1.5" title="Banheiros"><i data-lucide="bath" class="w-4 h-4 text-gray-400"></i> ${im.banheiros}</span>
+        <span class="flex items-center gap-1.5" title="Vagas"><i data-lucide="car" class="w-4 h-4 text-gray-400"></i> ${im.vagas}</span>
+      </div>
+      <div class="flex items-center justify-between mt-4 mt-auto pt-4">
+        <p class="font-serif text-xl text-navy">${formatarPreco(im)}</p>
+        <button class="btn-detalhes inline-flex items-center gap-1.5 text-sm font-600 text-navy hover:text-gold-dark transition" data-id="${im.id}">
+          Ver detalhes <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>`;
+  return el;
+}
+
+/* =========================================================
+   FILTRAGEM
+   ========================================================= */
+function obterFiltros() {
+  const [pMin, pMax] = ($('#fPreco').value || '').split('-').map(Number);
+  return {
+    operacao: $('#fOperacao').value,
+    tipo: $('#fTipo').value,
+    local: $('#fLocal').value.trim().toLowerCase(),
+    precoMin: isNaN(pMin) ? null : pMin,
+    precoMax: isNaN(pMax) ? null : pMax,
+    quartos: Number($('#fQuartos').value) || 0,
+    vagas: Number($('#fVagas').value) || 0,
+    banheiros: Number($('#fBanheiros').value) || 0,
+    soFavoritos: $('#fFavoritos').checked,
+  };
+}
+
+function aplicarFiltros() {
+  const f = obterFiltros();
+  const resultado = IMOVEIS.filter(im => {
+    if (f.operacao && im.operacao !== f.operacao) return false;
+    if (f.tipo && im.tipo !== f.tipo) return false;
+    if (f.local && !(`${im.bairro} ${im.cidade}`.toLowerCase().includes(f.local))) return false;
+    if (f.precoMin !== null && im.preco < f.precoMin) return false;
+    if (f.precoMax !== null && im.preco > f.precoMax) return false;
+    if (f.quartos && im.quartos < f.quartos) return false;
+    if (f.vagas && im.vagas < f.vagas) return false;
+    if (f.banheiros && im.banheiros < f.banheiros) return false;
+    if (f.soFavoritos && !favoritos.has(im.id)) return false;
+    return true;
+  });
+
+  renderizar(resultado);
+}
+
+function renderizar(lista) {
+  grid.innerHTML = '';
+  if (lista.length === 0) {
+    vazio.classList.remove('hidden');
+  } else {
+    vazio.classList.add('hidden');
+    lista.forEach((im, i) => {
+      const card = criarCard(im);
+      grid.appendChild(card);
+      // animação escalonada
+      setTimeout(() => card.classList.add('in'), i * 60);
+    });
+  }
+  contador.textContent = `${lista.length} ${lista.length === 1 ? 'imóvel encontrado' : 'imóveis encontrados'}`;
+  lucide.createIcons(); // re-renderiza ícones recém inseridos
+}
+
+/* =========================================================
+   FAVORITAR (toggle)
+   ========================================================= */
+grid.addEventListener('click', (e) => {
+  const favBtn = e.target.closest('.btn-fav');
+  const detBtn = e.target.closest('.btn-detalhes');
+
+  if (favBtn) {
+    const id = Number(favBtn.dataset.id);
+    const icon = favBtn.querySelector('i');
+    if (favoritos.has(id)) {
+      favoritos.delete(id);
+      icon.classList.remove('fill-rose-500', 'text-rose-500');
+      icon.classList.add('text-navy');
+      favBtn.setAttribute('aria-pressed', 'false');
+    } else {
+      favoritos.add(id);
+      icon.classList.add('fill-rose-500', 'text-rose-500');
+      icon.classList.remove('text-navy');
+      favBtn.setAttribute('aria-pressed', 'true');
+      // microinteração de "pop"
+      favBtn.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.25)' }, { transform: 'scale(1)' }], { duration: 280 });
+    }
+    // se filtro "só favoritos" estiver ativo, reaplica
+    if ($('#fFavoritos').checked) aplicarFiltros();
+  }
+
+  if (detBtn) abrirModal(Number(detBtn.dataset.id));
+});
+
+/* =========================================================
+   MODAL DE DETALHES + GALERIA
+   ========================================================= */
+const modal = $('#modal');
+
+function abrirModal(id) {
+  const im = IMOVEIS.find(i => i.id === id);
+  if (!im) return;
+
+  // textos
+  const tagVenda = im.operacao === 'venda';
+  $('#mTag').textContent = tagVenda ? 'Venda' : 'Aluguel';
+  $('#mTag').className = `text-[11px] font-600 uppercase tracking-wide px-2.5 py-1 rounded-full ${tagVenda ? 'bg-navy text-white' : 'bg-gold text-navy'}`;
+  $('#mTipo').textContent = im.tipo;
+  $('#mTitulo').textContent = im.titulo;
+  $('#mLocal').innerHTML = `<i data-lucide="map-pin" class="w-4 h-4"></i> ${im.bairro}, ${im.cidade}`;
+  $('#mPreco').innerHTML = formatarPreco(im);
+
+  // características
+  $('#mCaracteristicas').innerHTML = [
+    ['ruler', `${im.area} m²`, 'Área'],
+    ['bed-double', im.quartos, 'Quartos'],
+    ['bath', im.banheiros, 'Banheiros'],
+    ['car', im.vagas, 'Vagas'],
+  ].map(([ic, val, label]) => `
+    <div class="bg-cream rounded-xl py-3">
+      <i data-lucide="${ic}" class="w-5 h-5 text-gold-dark mx-auto"></i>
+      <p class="font-600 text-navy mt-1 text-sm">${val}</p>
+      <p class="text-[11px] text-gray-400">${label}</p>
+    </div>`).join('');
+
+  $('#mDescricao').textContent = im.descricao;
+
+  // comodidades
+  $('#mComodidades').innerHTML = im.comodidades.map(c => `
+    <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500"></i> ${c}</li>`).join('');
+
+  // galeria
+  const imgs = galeria(im);
+  const principal = $('#galeriaPrincipal');
+  principal.src = imgs[0];
+  $('#galeriaThumbs').innerHTML = imgs.map((src, i) => `
+    <button class="thumb shrink-0 rounded-lg overflow-hidden ring-2 transition ${i === 0 ? 'ring-gold' : 'ring-transparent'}" data-src="${src}">
+      <img src="${src}" alt="Foto ${i + 1}" class="h-16 w-20 object-cover" />
+    </button>`).join('');
+
+  // reset form de visita
+  $('#formVisita').reset();
+  $('#visitaOk').classList.add('hidden');
+  $('#visitaOk').classList.remove('flex');
+
+  // mostrar
+  modal.classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
+  lucide.createIcons();
+}
+
+function fecharModal() {
+  modal.classList.add('hidden');
+  document.body.style.overflow = '';
+}
+
+// troca de foto na galeria
+$('#galeriaThumbs').addEventListener('click', (e) => {
+  const t = e.target.closest('.thumb');
+  if (!t) return;
+  $('#galeriaPrincipal').src = t.dataset.src;
+  $$('.thumb').forEach(b => b.classList.replace('ring-gold', 'ring-transparent'));
+  t.classList.replace('ring-transparent', 'ring-gold');
+});
+
+$('#modalClose').addEventListener('click', fecharModal);
+$('#modalBackdrop').addEventListener('click', fecharModal);
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') fecharModal(); });
+
+// form agendar visita (simulado)
+$('#formVisita').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const ok = $('#visitaOk');
+  ok.classList.remove('hidden');
+  ok.classList.add('flex');
+  e.target.querySelector('button[type=submit]').disabled = true;
+});
+
+/* =========================================================
+   BUSCA E FILTROS — eventos
+   ========================================================= */
+$('#searchBar').addEventListener('submit', (e) => { e.preventDefault(); aplicarFiltros(); document.getElementById('imoveis').scrollIntoView({ behavior: 'smooth' }); });
+
+// filtros adicionais aplicam ao mudar
+['fQuartos', 'fVagas', 'fBanheiros', 'fFavoritos'].forEach(id => $('#' + id).addEventListener('change', aplicarFiltros));
+// busca também reage em tempo real nos selects principais
+['fOperacao', 'fTipo', 'fPreco'].forEach(id => $('#' + id).addEventListener('change', aplicarFiltros));
+$('#fLocal').addEventListener('input', aplicarFiltros);
+
+// nav "Comprar / Alugar" define a operação
+$$('nav a[data-op]').forEach(a => a.addEventListener('click', () => {
+  $('#fOperacao').value = a.dataset.op;
+  aplicarFiltros();
+}));
+
+// limpar filtros
+$('#btnLimpar').addEventListener('click', () => {
+  ['fOperacao', 'fTipo', 'fPreco', 'fQuartos', 'fVagas', 'fBanheiros'].forEach(id => $('#' + id).value = '');
+  $('#fLocal').value = '';
+  $('#fFavoritos').checked = false;
+  aplicarFiltros();
+});
+
+// cards de bairro filtram por local
+$$('.bairro-card').forEach(b => b.addEventListener('click', () => {
+  $('#fLocal').value = b.dataset.bairro;
+  aplicarFiltros();
+  document.getElementById('imoveis').scrollIntoView({ behavior: 'smooth' });
+}));
+
+/* =========================================================
+   FORMULÁRIO "ANUNCIE" — validação JS
+   ========================================================= */
+const formAnuncie = $('#formAnuncie');
+formAnuncie.addEventListener('submit', (e) => {
+  e.preventDefault();
+  let valido = true;
+
+  // limpa erros
+  $$('.erro', formAnuncie).forEach(p => { p.classList.add('hidden'); p.textContent = ''; });
+  $$('input, select', formAnuncie).forEach(c => c.classList.remove('border-rose-400'));
+
+  const mostrarErro = (campo, msg) => {
+    valido = false;
+    campo.classList.add('border-rose-400');
+    const p = campo.parentElement.querySelector('.erro');
+    if (p) { p.textContent = msg; p.classList.remove('hidden'); }
+  };
+
+  const nome = $('#aNome'), tel = $('#aTel'), email = $('#aEmail'), tipo = $('#aTipo'), op = $('#aOperacao');
+
+  if (nome.value.trim().length < 3) mostrarErro(nome, 'Informe seu nome completo.');
+  if (!/[0-9]{8,}/.test(tel.value.replace(/\D/g, ''))) mostrarErro(tel, 'Informe um telefone válido.');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value)) mostrarErro(email, 'Informe um e-mail válido.');
+  if (!tipo.value) mostrarErro(tipo, 'Selecione o tipo.');
+  if (!op.value) mostrarErro(op, 'Selecione a operação.');
+
+  if (!valido) return;
+
+  const ok = $('#anuncieOk');
+  ok.classList.remove('hidden');
+  ok.classList.add('flex');
+  formAnuncie.reset();
+  ok.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  setTimeout(() => { ok.classList.add('hidden'); ok.classList.remove('flex'); }, 6000);
+});
+
+/* =========================================================
+   MENU MOBILE
+   ========================================================= */
+const btnMenu = $('#btnMenu'), mobileMenu = $('#mobileMenu');
+btnMenu.addEventListener('click', () => {
+  const aberto = mobileMenu.classList.toggle('hidden');
+  btnMenu.setAttribute('aria-expanded', String(!aberto));
+});
+$$('#mobileMenu a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+
+/* =========================================================
+   INICIALIZAÇÃO
+   ========================================================= */
+lucide.createIcons();
+renderizar(IMOVEIS);
+</script>
+</body>
+</html>

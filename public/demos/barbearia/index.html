@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NAVALHA & CIA · Barbearia Clássica Moderna</title>
+  <meta name="description" content="NAVALHA & CIA — barbearia clássica moderna. Cortes, barba e cuidados masculinos premium. Agende seu horário online." />
+
+  <!-- Tailwind CSS (CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons (CDN) -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Google Fonts: Bebas Neue + Oswald (títulos) / Inter (texto) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Configuração inline do Tailwind: paleta dark premium + tipografia -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink:    '#0b0b0d',   // preto profundo
+            graphite:'#141417',  // grafite painéis
+            steel:  '#1d1d22',   // grafite claro
+            gold:   '#c8972e',   // dourado/âmbar
+            'gold-soft':'#e0b94f',
+            copper: '#b87333',   // cobre acento
+          },
+          fontFamily: {
+            display: ['"Bebas Neue"', 'sans-serif'],
+            head:    ['"Oswald"', 'sans-serif'],
+            body:    ['"Inter"', 'sans-serif'],
+          },
+          keyframes: {
+            'fade-up': {
+              '0%':   { opacity: '0', transform: 'translateY(24px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+            'pop': {
+              '0%':   { transform: 'scale(.96)', opacity: '0' },
+              '100%': { transform: 'scale(1)', opacity: '1' },
+            },
+          },
+          animation: {
+            'fade-up': 'fade-up .7s ease forwards',
+            'pop': 'pop .25s ease forwards',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Fundo texturizado sutil (ruído + vinheta) para reforçar o premium */
+    body {
+      background-color: #0b0b0d;
+      background-image:
+        radial-gradient(1200px 600px at 80% -10%, rgba(200,151,46,0.10), transparent 60%),
+        radial-gradient(900px 500px at -10% 110%, rgba(184,115,51,0.08), transparent 60%);
+    }
+    /* Linha decorativa dourada usada em títulos de seção */
+    .rule::after {
+      content: "";
+      display: block;
+      width: 64px; height: 3px;
+      margin-top: .75rem;
+      background: linear-gradient(90deg, #c8972e, #e0b94f);
+      border-radius: 99px;
+    }
+    .rule.center::after { margin-left: auto; margin-right: auto; }
+
+    /* Scrollbar discreta dark */
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-track { background: #0b0b0d; }
+    ::-webkit-scrollbar-thumb { background: #2a2a30; border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: #c8972e; }
+
+    /* Slot de horário selecionado */
+    .slot.is-selected {
+      background: linear-gradient(180deg, #e0b94f, #c8972e);
+      color: #0b0b0d;
+      border-color: #c8972e;
+      font-weight: 700;
+    }
+    /* Acessibilidade: foco visível */
+    :focus-visible { outline: 2px solid #e0b94f; outline-offset: 2px; }
+  </style>
+</head>
+
+<body class="font-body text-zinc-200 antialiased selection:bg-gold selection:text-ink">
+
+  <!-- =================== HEADER =================== -->
+  <header id="topo" class="fixed top-0 inset-x-0 z-50 transition-all duration-300">
+    <div id="navbar" class="border-b border-white/5 bg-ink/70 backdrop-blur-md transition-all duration-300">
+      <nav class="max-w-7xl mx-auto px-5 sm:px-8 flex items-center justify-between h-16 md:h-20">
+        <!-- Logo -->
+        <a href="#topo" class="flex items-center gap-2.5 group" aria-label="NAVALHA e CIA - início">
+          <span class="grid place-items-center w-10 h-10 rounded-md bg-gradient-to-br from-gold to-copper text-ink shadow-lg shadow-gold/20 group-hover:scale-105 transition">
+            <i data-lucide="scissors" class="w-5 h-5"></i>
+          </span>
+          <span class="leading-none">
+            <span class="block font-display text-2xl tracking-wider text-white">NAVALHA<span class="text-gold">&amp;</span>CIA</span>
+            <span class="block text-[10px] tracking-[0.35em] text-zinc-400 -mt-0.5">BARBEARIA</span>
+          </span>
+        </a>
+
+        <!-- Nav desktop -->
+        <ul class="hidden md:flex items-center gap-8 font-head text-sm tracking-wide uppercase text-zinc-300">
+          <li><a class="hover:text-gold transition" href="#inicio">Início</a></li>
+          <li><a class="hover:text-gold transition" href="#servicos">Serviços</a></li>
+          <li><a class="hover:text-gold transition" href="#galeria">Galeria</a></li>
+          <li><a class="hover:text-gold transition" href="#equipe">Equipe</a></li>
+          <li><a class="hover:text-gold transition" href="#contato">Contato</a></li>
+        </ul>
+
+        <div class="flex items-center gap-3">
+          <a href="#agendamento" class="hidden sm:inline-flex items-center gap-2 rounded-md bg-gradient-to-r from-gold-soft to-gold px-4 py-2.5 font-head text-sm uppercase tracking-wide text-ink font-semibold shadow-lg shadow-gold/20 hover:shadow-gold/40 hover:-translate-y-0.5 transition">
+            <i data-lucide="calendar-check" class="w-4 h-4"></i> Agendar horário
+          </a>
+          <!-- Botão menu mobile -->
+          <button id="menuBtn" class="md:hidden grid place-items-center w-10 h-10 rounded-md border border-white/10 text-zinc-200" aria-label="Abrir menu" aria-expanded="false">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </nav>
+    </div>
+
+    <!-- Menu mobile -->
+    <div id="mobileMenu" class="md:hidden hidden bg-ink/95 backdrop-blur-md border-b border-white/5">
+      <ul class="px-5 py-4 space-y-1 font-head uppercase tracking-wide text-zinc-200">
+        <li><a class="block py-2.5 hover:text-gold" href="#inicio">Início</a></li>
+        <li><a class="block py-2.5 hover:text-gold" href="#servicos">Serviços</a></li>
+        <li><a class="block py-2.5 hover:text-gold" href="#galeria">Galeria</a></li>
+        <li><a class="block py-2.5 hover:text-gold" href="#equipe">Equipe</a></li>
+        <li><a class="block py-2.5 hover:text-gold" href="#planos">Planos</a></li>
+        <li><a class="block py-2.5 hover:text-gold" href="#contato">Contato</a></li>
+        <li class="pt-2">
+          <a href="#agendamento" class="block text-center rounded-md bg-gradient-to-r from-gold-soft to-gold px-4 py-3 text-ink font-semibold">Agendar horário</a>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- =================== HERO =================== -->
+  <section id="inicio" class="relative min-h-[100svh] flex items-center pt-16 md:pt-20 overflow-hidden">
+    <!-- Imagem de fundo -->
+    <div class="absolute inset-0 -z-10">
+      <img src="https://picsum.photos/seed/barber/1920/1280" alt="Ambiente da barbearia NAVALHA & CIA" class="w-full h-full object-cover" />
+      <div class="absolute inset-0 bg-gradient-to-r from-ink via-ink/85 to-ink/40"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-ink via-transparent to-ink/60"></div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 w-full">
+      <div class="max-w-2xl">
+        <p class="inline-flex items-center gap-2 rounded-full border border-gold/30 bg-gold/10 px-4 py-1.5 text-xs font-head uppercase tracking-[0.25em] text-gold-soft animate-fade-up">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Tradição &amp; estilo desde 2012
+        </p>
+
+        <h1 class="mt-6 font-display text-6xl sm:text-7xl lg:text-8xl leading-[0.92] text-white animate-fade-up" style="animation-delay:.08s">
+          O corte certo<br>
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-gold-soft to-copper">define o homem.</span>
+        </h1>
+
+        <p class="mt-6 text-lg text-zinc-300 max-w-xl animate-fade-up" style="animation-delay:.16s">
+          Na <strong class="text-white">NAVALHA &amp; CIA</strong> unimos a barbearia clássica à precisão moderna. Navalha quente, atendimento premium e o ambiente perfeito para o seu momento.
+        </p>
+
+        <div class="mt-8 flex flex-wrap gap-4 animate-fade-up" style="animation-delay:.24s">
+          <a href="#agendamento" class="inline-flex items-center gap-2 rounded-md bg-gradient-to-r from-gold-soft to-gold px-6 py-3.5 font-head uppercase tracking-wide text-ink font-semibold shadow-lg shadow-gold/25 hover:-translate-y-0.5 transition">
+            <i data-lucide="calendar-check" class="w-5 h-5"></i> Agendar horário
+          </a>
+          <a href="#servicos" class="inline-flex items-center gap-2 rounded-md border border-white/15 px-6 py-3.5 font-head uppercase tracking-wide text-zinc-100 hover:border-gold hover:text-gold transition">
+            Ver serviços <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+        </div>
+
+        <!-- Mini stats -->
+        <dl class="mt-12 grid grid-cols-3 gap-6 max-w-lg animate-fade-up" style="animation-delay:.32s">
+          <div>
+            <dt class="font-display text-4xl text-gold">12+</dt>
+            <dd class="text-xs uppercase tracking-widest text-zinc-400">Anos de história</dd>
+          </div>
+          <div>
+            <dt class="font-display text-4xl text-gold">8K+</dt>
+            <dd class="text-xs uppercase tracking-widest text-zinc-400">Clientes fiéis</dd>
+          </div>
+          <div>
+            <dt class="font-display text-4xl text-gold">4.9<span class="text-xl">★</span></dt>
+            <dd class="text-xs uppercase tracking-widest text-zinc-400">Avaliação média</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+
+    <!-- Indicador de rolagem -->
+    <a href="#servicos" class="absolute bottom-6 left-1/2 -translate-x-1/2 text-zinc-400 hover:text-gold transition animate-bounce" aria-label="Rolar para serviços">
+      <i data-lucide="chevron-down" class="w-7 h-7"></i>
+    </a>
+  </section>
+
+  <!-- =================== FAIXA DE DESTAQUE =================== -->
+  <div class="border-y border-white/5 bg-graphite">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-2 md:grid-cols-4 divide-x divide-white/5">
+      <div class="flex items-center gap-3 py-5 px-2 md:px-6">
+        <i data-lucide="award" class="w-6 h-6 text-gold shrink-0"></i>
+        <span class="text-sm text-zinc-300">Barbeiros premiados</span>
+      </div>
+      <div class="flex items-center gap-3 py-5 px-2 md:px-6">
+        <i data-lucide="clock" class="w-6 h-6 text-gold shrink-0"></i>
+        <span class="text-sm text-zinc-300">Sem fila, com horário marcado</span>
+      </div>
+      <div class="flex items-center gap-3 py-5 px-2 md:px-6">
+        <i data-lucide="coffee" class="w-6 h-6 text-gold shrink-0"></i>
+        <span class="text-sm text-zinc-300">Cerveja &amp; café cortesia</span>
+      </div>
+      <div class="flex items-center gap-3 py-5 px-2 md:px-6">
+        <i data-lucide="map-pin" class="w-6 h-6 text-gold shrink-0"></i>
+        <span class="text-sm text-zinc-300">Fácil acesso no centro</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================== SERVIÇOS =================== -->
+  <section id="servicos" class="py-20 md:py-28">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="max-w-2xl">
+        <span class="font-head text-sm uppercase tracking-[0.3em] text-gold">Nossos serviços</span>
+        <h2 class="rule mt-2 font-display text-5xl md:text-6xl text-white">Cuidado de mestre</h2>
+        <p class="mt-4 text-zinc-400">Cada serviço é executado com técnica, produtos premium e o tempo que o seu visual merece. Preços transparentes, sem surpresas.</p>
+      </div>
+
+      <!-- Cards de serviço (preenchidos via JS) -->
+      <div id="servicosGrid" class="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </div>
+  </section>
+
+  <!-- =================== AGENDAMENTO =================== -->
+  <section id="agendamento" class="py-20 md:py-28 bg-graphite border-y border-white/5">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="text-center max-w-2xl mx-auto">
+        <span class="font-head text-sm uppercase tracking-[0.3em] text-gold">Reserve agora</span>
+        <h2 class="rule center mt-2 font-display text-5xl md:text-6xl text-white">Agende seu horário</h2>
+        <p class="mt-4 text-zinc-400">Escolha o serviço, o profissional, a data e o horário. Leva menos de um minuto.</p>
+      </div>
+
+      <div class="mt-12 grid lg:grid-cols-[1.3fr_1fr] gap-8 items-start">
+        <!-- Formulário -->
+        <form id="formAgenda" class="bg-ink/60 border border-white/10 rounded-2xl p-6 md:p-8 space-y-7" novalidate>
+          <!-- 1. Serviço -->
+          <div>
+            <label class="flex items-center gap-2 font-head uppercase tracking-wide text-sm text-zinc-200 mb-3">
+              <span class="grid place-items-center w-6 h-6 rounded-full bg-gold text-ink text-xs font-bold">1</span> Serviço
+            </label>
+            <div id="agServicos" class="grid sm:grid-cols-2 gap-3"></div>
+          </div>
+
+          <!-- 2. Profissional -->
+          <div>
+            <label class="flex items-center gap-2 font-head uppercase tracking-wide text-sm text-zinc-200 mb-3">
+              <span class="grid place-items-center w-6 h-6 rounded-full bg-gold text-ink text-xs font-bold">2</span> Profissional
+            </label>
+            <div id="agProfissionais" class="flex flex-wrap gap-3"></div>
+          </div>
+
+          <!-- 3. Data + 4. Horário -->
+          <div class="grid sm:grid-cols-2 gap-6">
+            <div>
+              <label for="agData" class="flex items-center gap-2 font-head uppercase tracking-wide text-sm text-zinc-200 mb-3">
+                <span class="grid place-items-center w-6 h-6 rounded-full bg-gold text-ink text-xs font-bold">3</span> Data
+              </label>
+              <input type="date" id="agData" class="w-full rounded-lg bg-steel border border-white/10 px-4 py-3 text-zinc-100 focus:border-gold outline-none [color-scheme:dark]" />
+            </div>
+            <div>
+              <span class="flex items-center gap-2 font-head uppercase tracking-wide text-sm text-zinc-200 mb-3">
+                <span class="grid place-items-center w-6 h-6 rounded-full bg-gold text-ink text-xs font-bold">4</span> Horário
+              </span>
+              <p id="slotsHint" class="text-xs text-zinc-500">Selecione uma data para ver os horários.</p>
+            </div>
+          </div>
+
+          <!-- Grade de horários -->
+          <div id="slotsGrid" class="grid grid-cols-3 sm:grid-cols-4 gap-2.5"></div>
+
+          <!-- 5. Dados pessoais -->
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label for="agNome" class="block font-head uppercase tracking-wide text-sm text-zinc-200 mb-2">Seu nome</label>
+              <input type="text" id="agNome" placeholder="Ex.: João Silva" class="w-full rounded-lg bg-steel border border-white/10 px-4 py-3 text-zinc-100 placeholder-zinc-500 focus:border-gold outline-none" />
+            </div>
+            <div>
+              <label for="agTel" class="block font-head uppercase tracking-wide text-sm text-zinc-200 mb-2">Telefone / WhatsApp</label>
+              <input type="tel" id="agTel" placeholder="(11) 99999-0000" class="w-full rounded-lg bg-steel border border-white/10 px-4 py-3 text-zinc-100 placeholder-zinc-500 focus:border-gold outline-none" />
+            </div>
+          </div>
+
+          <!-- Erro -->
+          <p id="agErro" class="hidden text-sm text-red-400 flex items-center gap-2"><i data-lucide="alert-circle" class="w-4 h-4"></i><span></span></p>
+
+          <button type="submit" class="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-gold-soft to-gold px-6 py-4 font-head uppercase tracking-wide text-ink font-bold shadow-lg shadow-gold/25 hover:-translate-y-0.5 transition">
+            <i data-lucide="check-circle-2" class="w-5 h-5"></i> Confirmar agendamento
+          </button>
+        </form>
+
+        <!-- Resumo dinâmico -->
+        <aside class="bg-ink/60 border border-white/10 rounded-2xl p-6 md:p-8 lg:sticky lg:top-28">
+          <h3 class="font-head uppercase tracking-wide text-zinc-200 flex items-center gap-2">
+            <i data-lucide="receipt-text" class="w-5 h-5 text-gold"></i> Resumo do agendamento
+          </h3>
+          <dl class="mt-5 space-y-3 text-sm">
+            <div class="flex justify-between gap-4 border-b border-white/5 pb-3">
+              <dt class="text-zinc-400">Serviço</dt><dd id="resServico" class="text-right text-zinc-100 font-medium">—</dd>
+            </div>
+            <div class="flex justify-between gap-4 border-b border-white/5 pb-3">
+              <dt class="text-zinc-400">Profissional</dt><dd id="resProf" class="text-right text-zinc-100 font-medium">—</dd>
+            </div>
+            <div class="flex justify-between gap-4 border-b border-white/5 pb-3">
+              <dt class="text-zinc-400">Data</dt><dd id="resData" class="text-right text-zinc-100 font-medium">—</dd>
+            </div>
+            <div class="flex justify-between gap-4 border-b border-white/5 pb-3">
+              <dt class="text-zinc-400">Horário</dt><dd id="resHora" class="text-right text-zinc-100 font-medium">—</dd>
+            </div>
+            <div class="flex justify-between gap-4 border-b border-white/5 pb-3">
+              <dt class="text-zinc-400">Duração</dt><dd id="resDur" class="text-right text-zinc-100 font-medium">—</dd>
+            </div>
+            <div class="flex justify-between gap-4 pt-1">
+              <dt class="font-head uppercase tracking-wide text-zinc-200">Total</dt>
+              <dd id="resTotal" class="text-right font-display text-3xl text-gold">R$ 0</dd>
+            </div>
+          </dl>
+          <p class="mt-5 text-xs text-zinc-500 flex items-start gap-2">
+            <i data-lucide="info" class="w-4 h-4 shrink-0 mt-0.5"></i>
+            Pagamento na barbearia. Você pode remarcar até 2h antes do horário.
+          </p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================== GALERIA =================== -->
+  <section id="galeria" class="py-20 md:py-28">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="max-w-2xl">
+        <span class="font-head text-sm uppercase tracking-[0.3em] text-gold">Portfólio</span>
+        <h2 class="rule mt-2 font-display text-5xl md:text-6xl text-white">Galeria de cortes</h2>
+        <p class="mt-4 text-zinc-400">Clique em qualquer foto para ampliar. Inspirações para o seu próximo visual.</p>
+      </div>
+
+      <!-- Grid (preenchido via JS) -->
+      <div id="galeriaGrid" class="mt-12 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-4"></div>
+    </div>
+  </section>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="fixed inset-0 z-[60] hidden items-center justify-center bg-ink/95 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-label="Imagem ampliada">
+    <button id="lbClose" class="absolute top-5 right-5 grid place-items-center w-11 h-11 rounded-full border border-white/15 text-zinc-200 hover:text-gold hover:border-gold transition" aria-label="Fechar">
+      <i data-lucide="x" class="w-6 h-6"></i>
+    </button>
+    <button id="lbPrev" class="absolute left-3 sm:left-6 grid place-items-center w-11 h-11 rounded-full border border-white/15 text-zinc-200 hover:text-gold hover:border-gold transition" aria-label="Anterior">
+      <i data-lucide="chevron-left" class="w-6 h-6"></i>
+    </button>
+    <button id="lbNext" class="absolute right-3 sm:right-6 grid place-items-center w-11 h-11 rounded-full border border-white/15 text-zinc-200 hover:text-gold hover:border-gold transition" aria-label="Próxima">
+      <i data-lucide="chevron-right" class="w-6 h-6"></i>
+    </button>
+    <figure class="max-w-4xl w-full">
+      <img id="lbImg" src="" alt="" class="w-full max-h-[80vh] object-contain rounded-lg shadow-2xl animate-pop" />
+      <figcaption id="lbCap" class="mt-3 text-center text-sm text-zinc-400"></figcaption>
+    </figure>
+  </div>
+
+  <!-- =================== EQUIPE =================== -->
+  <section id="equipe" class="py-20 md:py-28 bg-graphite border-y border-white/5">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="max-w-2xl">
+        <span class="font-head text-sm uppercase tracking-[0.3em] text-gold">Quem cuida de você</span>
+        <h2 class="rule mt-2 font-display text-5xl md:text-6xl text-white">Nossos barbeiros</h2>
+        <p class="mt-4 text-zinc-400">Profissionais experientes, cada um com sua especialidade. Escolha o seu favorito ao agendar.</p>
+      </div>
+
+      <div id="equipeGrid" class="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+    </div>
+  </section>
+
+  <!-- =================== PLANOS / ASSINATURA =================== -->
+  <section id="planos" class="py-20 md:py-28">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="text-center max-w-2xl mx-auto">
+        <span class="font-head text-sm uppercase tracking-[0.3em] text-gold">Clube NAVALHA</span>
+        <h2 class="rule center mt-2 font-display text-5xl md:text-6xl text-white">Planos mensais</h2>
+        <p class="mt-4 text-zinc-400">Mantenha o visual sempre em dia e economize. Cancele quando quiser.</p>
+      </div>
+
+      <div class="mt-12 grid md:grid-cols-3 gap-6 items-stretch">
+        <!-- Plano Essencial -->
+        <div class="rounded-2xl border border-white/10 bg-ink/60 p-7 flex flex-col">
+          <h3 class="font-head uppercase tracking-wide text-xl text-white">Essencial</h3>
+          <p class="mt-1 text-sm text-zinc-400">Para quem só quer o corte em dia.</p>
+          <p class="mt-5 font-display text-5xl text-white">R$ 89<span class="text-base text-zinc-400 font-body">/mês</span></p>
+          <ul class="mt-6 space-y-3 text-sm text-zinc-300 flex-1">
+            <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-gold shrink-0"></i> 2 cortes por mês</li>
+            <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-gold shrink-0"></i> Agendamento prioritário</li>
+            <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-gold shrink-0"></i> Bebida cortesia</li>
+          </ul>
+          <a href="#agendamento" class="mt-7 text-center rounded-lg border border-white/15 px-5 py-3 font-head uppercase tracking-wide text-zinc-100 hover:border-gold hover:text-gold transition">Assinar</a>
+        </div>
+
+        <!-- Plano Premium (destaque) -->
+        <div class="relative rounded-2xl border-2 border-gold bg-gradient-to-b from-steel to-ink p-7 flex flex-col shadow-2xl shadow-gold/10 md:-translate-y-3">
+          <span class="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-gradient-to-r from-gold-soft to-gold px-4 py-1 text-xs font-head uppercase tracking-widest text-ink font-bold">Mais popular</span>
+          <h3 class="font-head uppercase tracking-wide text-xl text-gold">Premium</h3>
+          <p class="mt-1 text-sm text-zinc-400">Corte + barba sempre impecáveis.</p>
+          <p class="mt-5 font-display text-5xl text-white">R$ 149<span class="text-base text-zinc-400 font-body">/mês</span></p>
+          <ul class="mt-6 space-y-3 text-sm text-zinc-200 flex-1">
+            <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-gold shrink-0"></i> Cortes ilimitados</li>
+            <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-gold shrink-0"></i> 2 barbas por mês</li>
+            <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-gold shrink-0"></i> 10% off em produtos</li>
+            <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-gold shrink-0"></i> Agendamento prioritário</li>
+          </ul>
+          <a href="#agendamento" class="mt-7 text-center rounded-lg bg-gradient-to-r from-gold-soft to-gold px-5 py-3 font-head uppercase tracking-wide text-ink font-bold hover:-translate-y-0.5 transition">Assinar agora</a>
+        </div>
+
+        <!-- Plano Black -->
+        <div class="rounded-2xl border border-white/10 bg-ink/60 p-7 flex flex-col">
+          <h3 class="font-head uppercase tracking-wide text-xl text-white">Black</h3>
+          <p class="mt-1 text-sm text-zinc-400">Experiência completa, sem limites.</p>
+          <p class="mt-5 font-display text-5xl text-white">R$ 229<span class="text-base text-zinc-400 font-body">/mês</span></p>
+          <ul class="mt-6 space-y-3 text-sm text-zinc-300 flex-1">
+            <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-gold shrink-0"></i> Tudo do Premium</li>
+            <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-gold shrink-0"></i> Pigmentação inclusa</li>
+            <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-gold shrink-0"></i> Hidratação capilar</li>
+            <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-gold shrink-0"></i> Kit de produtos exclusivo</li>
+          </ul>
+          <a href="#agendamento" class="mt-7 text-center rounded-lg border border-white/15 px-5 py-3 font-head uppercase tracking-wide text-zinc-100 hover:border-gold hover:text-gold transition">Assinar</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================== DEPOIMENTOS =================== -->
+  <section class="py-20 md:py-28 bg-graphite border-y border-white/5">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="text-center max-w-2xl mx-auto">
+        <span class="font-head text-sm uppercase tracking-[0.3em] text-gold">Quem confia, recomenda</span>
+        <h2 class="rule center mt-2 font-display text-5xl md:text-6xl text-white">Depoimentos</h2>
+      </div>
+      <div id="depoimentosGrid" class="mt-12 grid md:grid-cols-3 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- =================== CONTATO / LOCALIZAÇÃO =================== -->
+  <section id="contato" class="py-20 md:py-28">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="grid lg:grid-cols-2 gap-10 items-start">
+        <!-- Info -->
+        <div>
+          <span class="font-head text-sm uppercase tracking-[0.3em] text-gold">Venha nos visitar</span>
+          <h2 class="rule mt-2 font-display text-5xl md:text-6xl text-white">Onde estamos</h2>
+
+          <ul class="mt-8 space-y-5">
+            <li class="flex gap-4">
+              <span class="grid place-items-center w-11 h-11 rounded-lg bg-gold/10 text-gold shrink-0"><i data-lucide="map-pin" class="w-5 h-5"></i></span>
+              <div>
+                <h3 class="font-head uppercase tracking-wide text-zinc-100">Endereço</h3>
+                <p class="text-zinc-400">Rua das Tesouras, 248 — Centro<br>São Paulo / SP · CEP 01010-000</p>
+              </div>
+            </li>
+            <li class="flex gap-4">
+              <span class="grid place-items-center w-11 h-11 rounded-lg bg-gold/10 text-gold shrink-0"><i data-lucide="clock" class="w-5 h-5"></i></span>
+              <div>
+                <h3 class="font-head uppercase tracking-wide text-zinc-100">Horários</h3>
+                <p class="text-zinc-400">Seg a Sex · 09h às 20h<br>Sábado · 09h às 18h · Domingo: fechado</p>
+              </div>
+            </li>
+            <li class="flex gap-4">
+              <span class="grid place-items-center w-11 h-11 rounded-lg bg-gold/10 text-gold shrink-0"><i data-lucide="phone" class="w-5 h-5"></i></span>
+              <div>
+                <h3 class="font-head uppercase tracking-wide text-zinc-100">Contato</h3>
+                <p class="text-zinc-400">(11) 4002-8922 · contato@navalhaecia.com.br</p>
+              </div>
+            </li>
+          </ul>
+
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href="https://wa.me/5511940028922?text=Ol%C3%A1!%20Quero%20agendar%20um%20hor%C3%A1rio%20na%20Navalha%20%26%20Cia." target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 px-5 py-3 font-head uppercase tracking-wide text-white transition">
+              <i data-lucide="message-circle" class="w-5 h-5"></i> Chamar no WhatsApp
+            </a>
+            <a href="#agendamento" class="inline-flex items-center gap-2 rounded-lg border border-white/15 px-5 py-3 font-head uppercase tracking-wide text-zinc-100 hover:border-gold hover:text-gold transition">
+              <i data-lucide="calendar-check" class="w-5 h-5"></i> Agendar online
+            </a>
+          </div>
+        </div>
+
+        <!-- "Mapa" estilizado -->
+        <div class="rounded-2xl overflow-hidden border border-white/10 relative group">
+          <img src="https://picsum.photos/seed/shave/900/700" alt="Fachada e localização da barbearia" class="w-full h-[420px] object-cover grayscale group-hover:grayscale-0 transition duration-700" />
+          <div class="absolute inset-0 bg-gradient-to-t from-ink via-ink/30 to-transparent"></div>
+          <div class="absolute bottom-5 left-5 right-5 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2 text-white">
+              <i data-lucide="map-pin" class="w-5 h-5 text-gold"></i>
+              <span class="font-head uppercase tracking-wide text-sm">Centro · São Paulo</span>
+            </div>
+            <a href="https://maps.google.com/?q=Rua+das+Tesouras+248+Sao+Paulo" target="_blank" rel="noopener" class="rounded-md bg-gold/90 text-ink px-3 py-2 text-xs font-head uppercase tracking-wide hover:bg-gold transition">Ver no mapa</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================== RODAPÉ =================== -->
+  <footer class="border-t border-white/5 bg-ink">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 py-14">
+      <div class="grid md:grid-cols-3 gap-10">
+        <!-- Marca -->
+        <div>
+          <div class="flex items-center gap-2.5">
+            <span class="grid place-items-center w-10 h-10 rounded-md bg-gradient-to-br from-gold to-copper text-ink"><i data-lucide="scissors" class="w-5 h-5"></i></span>
+            <span class="font-display text-2xl tracking-wider text-white">NAVALHA<span class="text-gold">&amp;</span>CIA</span>
+          </div>
+          <p class="mt-4 text-sm text-zinc-400 max-w-xs">Barbearia clássica moderna. Onde o estilo encontra a tradição desde 2012.</p>
+          <div class="mt-5 flex gap-3">
+            <a href="#" aria-label="Instagram" class="grid place-items-center w-10 h-10 rounded-full border border-white/10 text-zinc-300 hover:text-gold hover:border-gold transition"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+            <a href="#" aria-label="Facebook" class="grid place-items-center w-10 h-10 rounded-full border border-white/10 text-zinc-300 hover:text-gold hover:border-gold transition"><i data-lucide="facebook" class="w-5 h-5"></i></a>
+            <a href="https://wa.me/5511940028922" target="_blank" rel="noopener" aria-label="WhatsApp" class="grid place-items-center w-10 h-10 rounded-full border border-white/10 text-zinc-300 hover:text-gold hover:border-gold transition"><i data-lucide="message-circle" class="w-5 h-5"></i></a>
+            <a href="#" aria-label="YouTube" class="grid place-items-center w-10 h-10 rounded-full border border-white/10 text-zinc-300 hover:text-gold hover:border-gold transition"><i data-lucide="youtube" class="w-5 h-5"></i></a>
+          </div>
+        </div>
+
+        <!-- Links -->
+        <div>
+          <h3 class="font-head uppercase tracking-wide text-zinc-200">Navegação</h3>
+          <ul class="mt-4 space-y-2 text-sm text-zinc-400">
+            <li><a href="#servicos" class="hover:text-gold transition">Serviços</a></li>
+            <li><a href="#agendamento" class="hover:text-gold transition">Agendamento</a></li>
+            <li><a href="#galeria" class="hover:text-gold transition">Galeria</a></li>
+            <li><a href="#equipe" class="hover:text-gold transition">Equipe</a></li>
+            <li><a href="#planos" class="hover:text-gold transition">Planos</a></li>
+          </ul>
+        </div>
+
+        <!-- Horários -->
+        <div>
+          <h3 class="font-head uppercase tracking-wide text-zinc-200">Funcionamento</h3>
+          <ul class="mt-4 space-y-2 text-sm text-zinc-400">
+            <li class="flex justify-between"><span>Seg — Sex</span><span class="text-zinc-300">09h – 20h</span></li>
+            <li class="flex justify-between"><span>Sábado</span><span class="text-zinc-300">09h – 18h</span></li>
+            <li class="flex justify-between"><span>Domingo</span><span class="text-zinc-300">Fechado</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Linha demo -->
+      <div class="mt-12 pt-6 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-zinc-500">
+        <p class="flex items-center gap-3">
+          <span class="inline-flex items-center gap-1.5 rounded-full border border-gold/40 bg-gold/10 px-2.5 py-1 text-[11px] font-head uppercase tracking-widest text-gold-soft">
+            <i data-lucide="flask-conical" class="w-3 h-3"></i> Demo
+          </span>
+          Site demonstrativo · Modelo disponível para personalização
+        </p>
+        <a href="../index.html" class="inline-flex items-center gap-1.5 hover:text-gold transition">
+          <i data-lucide="arrow-left" class="w-4 h-4"></i> Voltar ao portfólio
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Botão flutuante WhatsApp -->
+  <a href="https://wa.me/5511940028922?text=Ol%C3%A1!%20Quero%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener" aria-label="Falar no WhatsApp" class="fixed bottom-5 right-5 z-40 grid place-items-center w-14 h-14 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white shadow-xl shadow-emerald-900/40 hover:scale-105 transition">
+    <i data-lucide="message-circle" class="w-7 h-7"></i>
+  </a>
+
+  <!-- =================== MODAL DE CONFIRMAÇÃO =================== -->
+  <div id="modalConf" class="fixed inset-0 z-[70] hidden items-center justify-center bg-ink/90 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-label="Confirmação de agendamento">
+    <div class="w-full max-w-md rounded-2xl border border-gold/30 bg-gradient-to-b from-steel to-ink p-8 text-center animate-pop">
+      <div class="mx-auto grid place-items-center w-16 h-16 rounded-full bg-gradient-to-br from-gold-soft to-gold text-ink">
+        <i data-lucide="check" class="w-8 h-8"></i>
+      </div>
+      <h3 class="mt-5 font-display text-4xl text-white">Agendamento confirmado!</h3>
+      <p class="mt-2 text-zinc-400 text-sm">Enviamos os detalhes para o seu WhatsApp. Até breve!</p>
+
+      <div class="mt-6 text-left rounded-xl bg-ink/60 border border-white/10 p-5 space-y-2 text-sm">
+        <div class="flex justify-between gap-3"><span class="text-zinc-400">Cliente</span><span id="cfNome" class="text-zinc-100 font-medium text-right"></span></div>
+        <div class="flex justify-between gap-3"><span class="text-zinc-400">Serviço</span><span id="cfServico" class="text-zinc-100 font-medium text-right"></span></div>
+        <div class="flex justify-between gap-3"><span class="text-zinc-400">Profissional</span><span id="cfProf" class="text-zinc-100 font-medium text-right"></span></div>
+        <div class="flex justify-between gap-3"><span class="text-zinc-400">Data &amp; hora</span><span id="cfQuando" class="text-zinc-100 font-medium text-right"></span></div>
+        <div class="flex justify-between gap-3 border-t border-white/5 pt-2"><span class="text-zinc-400">Total</span><span id="cfTotal" class="text-gold font-display text-2xl"></span></div>
+      </div>
+
+      <button id="cfFechar" class="mt-6 w-full rounded-lg bg-gradient-to-r from-gold-soft to-gold px-6 py-3.5 font-head uppercase tracking-wide text-ink font-bold hover:-translate-y-0.5 transition">
+        Perfeito, obrigado!
+      </button>
+    </div>
+  </div>
+
+  <!-- =================== JAVASCRIPT =================== -->
+  <script>
+  (function () {
+    'use strict';
+
+    /* ---------- DADOS (barbearia fictícia) ---------- */
+    const servicos = [
+      { id: 's1', nome: 'Corte Clássico',     icon: 'scissors',     desc: 'Tesoura e máquina, acabamento na navalha e finalização.', dur: 40, preco: 55 },
+      { id: 's2', nome: 'Barba Terapia',       icon: 'flame',        desc: 'Toalha quente, navalha, óleos e hidratação completa.',     dur: 35, preco: 45 },
+      { id: 's3', nome: 'Combo Corte + Barba', icon: 'sparkles',     desc: 'O pacote completo para um visual impecável.',               dur: 70, preco: 90 },
+      { id: 's4', nome: 'Pigmentação',         icon: 'paintbrush',   desc: 'Disfarce de falhas e correção de densidade na barba/cabelo.', dur: 50, preco: 70 },
+      { id: 's5', nome: 'Corte Infantil',      icon: 'baby',         desc: 'Atendimento paciente e divertido para os pequenos.',       dur: 30, preco: 40 },
+      { id: 's6', nome: 'Hidratação Capilar',  icon: 'droplets',     desc: 'Tratamento profundo para fios mais fortes e saudáveis.',   dur: 30, preco: 50 },
+    ];
+
+    const profissionais = [
+      { id: 'p1', nome: 'Rafael Mendes',  esp: 'Cortes clássicos & navalha', foto: 'barber' },
+      { id: 'p2', nome: 'Diego Almeida',  esp: 'Barba & pigmentação',        foto: 'beard' },
+      { id: 'p3', nome: 'Lucas Ferreira', esp: 'Degradê & freestyle',        foto: 'haircut' },
+      { id: 'p4', nome: 'Bruno Castro',   esp: 'Cabelo & tratamentos',       foto: 'shave' },
+    ];
+
+    const galeria = [
+      { seed: 'haircut',  cap: 'Degradê navalhado' },
+      { seed: 'beard',    cap: 'Barba alinhada' },
+      { seed: 'barber',   cap: 'Corte clássico social' },
+      { seed: 'shave',    cap: 'Navalha quente' },
+      { seed: 'haircut2', cap: 'Pompadour moderno' },
+      { seed: 'beard2',   cap: 'Barba lenhador' },
+      { seed: 'barber2',  cap: 'Risca e contorno' },
+      { seed: 'shave2',   cap: 'Acabamento perfeito' },
+    ];
+
+    const depoimentos = [
+      { nome: 'André Souza',   txt: 'Melhor barbearia que já frequentei. Ambiente top e o Rafael manda muito bem no degradê.', foto: 'barber' },
+      { nome: 'Marcelo Lima',  txt: 'Atendimento impecável, horário sempre respeitado e aquela cerveja gelada. Virei cliente fixo.', foto: 'beard' },
+      { nome: 'Felipe Rocha',  txt: 'A barba terapia é outro nível. Saio de lá renovado toda vez. Recomendo demais!', foto: 'shave' },
+    ];
+
+    const moeda = (v) => 'R$ ' + v.toLocaleString('pt-BR');
+    const $  = (s, c = document) => c.querySelector(s);
+    const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));
+
+    /* ---------- RENDER: cards de serviços ---------- */
+    $('#servicosGrid').innerHTML = servicos.map(s => `
+      <article class="group rounded-2xl border border-white/10 bg-graphite p-6 hover:border-gold/50 hover:-translate-y-1 transition">
+        <div class="flex items-start justify-between">
+          <span class="grid place-items-center w-12 h-12 rounded-xl bg-gold/10 text-gold group-hover:bg-gold group-hover:text-ink transition">
+            <i data-lucide="${s.icon}" class="w-6 h-6"></i>
+          </span>
+          <span class="font-display text-3xl text-gold">${moeda(s.preco)}</span>
+        </div>
+        <h3 class="mt-5 font-head uppercase tracking-wide text-lg text-white">${s.nome}</h3>
+        <p class="mt-2 text-sm text-zinc-400">${s.desc}</p>
+        <div class="mt-5 flex items-center justify-between text-xs text-zinc-500">
+          <span class="inline-flex items-center gap-1.5"><i data-lucide="clock" class="w-4 h-4"></i> ${s.dur} min</span>
+          <a href="#agendamento" data-pick="${s.id}" class="inline-flex items-center gap-1 font-head uppercase tracking-wide text-gold hover:gap-2 transition-all">Agendar <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+        </div>
+      </article>
+    `).join('');
+
+    /* ---------- RENDER: equipe ---------- */
+    $('#equipeGrid').innerHTML = profissionais.map(p => `
+      <article class="group rounded-2xl overflow-hidden border border-white/10 bg-ink/60 hover:border-gold/50 transition">
+        <div class="relative aspect-[4/5] overflow-hidden">
+          <img src="https://picsum.photos/seed/${p.foto}/500/620" alt="Barbeiro ${p.nome}" class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition duration-700" />
+          <div class="absolute inset-0 bg-gradient-to-t from-ink via-ink/20 to-transparent"></div>
+        </div>
+        <div class="p-5">
+          <h3 class="font-head uppercase tracking-wide text-white">${p.nome}</h3>
+          <p class="text-sm text-gold">${p.esp}</p>
+        </div>
+      </article>
+    `).join('');
+
+    /* ---------- RENDER: galeria ---------- */
+    $('#galeriaGrid').innerHTML = galeria.map((g, i) => `
+      <button data-idx="${i}" class="gal-item group relative overflow-hidden rounded-xl border border-white/10 aspect-square focus:outline-none" aria-label="Ampliar: ${g.cap}">
+        <img src="https://picsum.photos/seed/${g.seed}/600/600" alt="${g.cap}" loading="lazy" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" />
+        <span class="absolute inset-0 bg-ink/0 group-hover:bg-ink/50 transition flex items-center justify-center">
+          <i data-lucide="zoom-in" class="w-7 h-7 text-white opacity-0 group-hover:opacity-100 transition"></i>
+        </span>
+        <span class="absolute bottom-2 left-2 text-xs font-head uppercase tracking-wide text-white/90 opacity-0 group-hover:opacity-100 transition">${g.cap}</span>
+      </button>
+    `).join('');
+
+    /* ---------- RENDER: depoimentos ---------- */
+    $('#depoimentosGrid').innerHTML = depoimentos.map(d => `
+      <figure class="rounded-2xl border border-white/10 bg-ink/60 p-7">
+        <div class="flex gap-1 text-gold mb-4">${'<i data-lucide="star" class="w-4 h-4 fill-current"></i>'.repeat(5)}</div>
+        <blockquote class="text-zinc-300">“${d.txt}”</blockquote>
+        <figcaption class="mt-5 flex items-center gap-3">
+          <img src="https://picsum.photos/seed/${d.foto}/80/80" alt="" class="w-11 h-11 rounded-full object-cover" />
+          <span class="font-head uppercase tracking-wide text-white text-sm">${d.nome}</span>
+        </figcaption>
+      </figure>
+    `).join('');
+
+    /* ---------- RENDER: opções do formulário ---------- */
+    $('#agServicos').innerHTML = servicos.map(s => `
+      <label class="cursor-pointer">
+        <input type="radio" name="servico" value="${s.id}" class="peer sr-only" />
+        <div class="rounded-xl border border-white/10 bg-steel px-4 py-3 peer-checked:border-gold peer-checked:bg-gold/10 transition">
+          <div class="flex items-center justify-between">
+            <span class="font-medium text-zinc-100 text-sm">${s.nome}</span>
+            <span class="text-gold font-head text-sm">${moeda(s.preco)}</span>
+          </div>
+          <span class="text-xs text-zinc-500">${s.dur} min</span>
+        </div>
+      </label>
+    `).join('');
+
+    $('#agProfissionais').innerHTML = profissionais.map(p => `
+      <label class="cursor-pointer">
+        <input type="radio" name="prof" value="${p.id}" class="peer sr-only" />
+        <div class="flex items-center gap-2 rounded-full border border-white/10 bg-steel pl-1.5 pr-4 py-1.5 peer-checked:border-gold peer-checked:bg-gold/10 transition">
+          <img src="https://picsum.photos/seed/${p.foto}/60/60" alt="" class="w-7 h-7 rounded-full object-cover" />
+          <span class="text-sm text-zinc-100">${p.nome.split(' ')[0]}</span>
+        </div>
+      </label>
+    `).join('');
+
+    /* ---------- ÍCONES (primeira passada) ---------- */
+    lucide.createIcons();
+
+    /* ---------- ESTADO DO AGENDAMENTO ---------- */
+    const estado = { servico: null, prof: null, data: null, hora: null };
+
+    // Configura input de data (hoje até +60 dias)
+    const inputData = $('#agData');
+    const hoje = new Date();
+    const fmtISO = (d) => d.toISOString().split('T')[0];
+    inputData.min = fmtISO(hoje);
+    const max = new Date(); max.setDate(max.getDate() + 60);
+    inputData.max = fmtISO(max);
+
+    // Slots base (a barbearia abre 09h-19h)
+    const SLOTS = ['09:00','09:40','10:20','11:00','11:40','13:00','13:40','14:20','15:00','15:40','16:20','17:00','17:40','18:20'];
+
+    // Geração pseudo-determinística de slots ocupados por (data+prof)
+    function ocupados(dataStr, profId) {
+      let h = 0;
+      const key = dataStr + (profId || '');
+      for (let i = 0; i < key.length; i++) h = (h * 31 + key.charCodeAt(i)) >>> 0;
+      return SLOTS.filter((_, i) => ((h >> i) & 1) === 1 && (i % 3 === (h % 3)));
+    }
+
+    function renderSlots() {
+      const grid = $('#slotsGrid');
+      const hint = $('#slotsHint');
+      if (!estado.data) {
+        grid.innerHTML = '';
+        hint.textContent = 'Selecione uma data para ver os horários.';
+        return;
+      }
+      const indisp = ocupados(estado.data, estado.prof);
+      hint.innerHTML = '<span class="text-gold">●</span> disponível &nbsp; <span class="text-zinc-600">●</span> ocupado';
+      grid.innerHTML = SLOTS.map(h => {
+        const livre = !indisp.includes(h);
+        const sel = estado.hora === h ? 'is-selected' : '';
+        return `<button type="button" data-hora="${h}" ${livre ? '' : 'disabled'}
+          class="slot ${sel} rounded-lg border px-2 py-2.5 text-sm font-medium transition
+          ${livre ? 'border-white/10 bg-steel text-zinc-100 hover:border-gold hover:text-gold' : 'border-white/5 bg-ink/40 text-zinc-600 line-through cursor-not-allowed'}">
+          ${h}</button>`;
+      }).join('');
+    }
+
+    /* ---------- RESUMO ---------- */
+    function fmtDataBR(iso) {
+      if (!iso) return '—';
+      const [y, m, d] = iso.split('-');
+      const dt = new Date(+y, +m - 1, +d);
+      return dt.toLocaleDateString('pt-BR', { weekday: 'short', day: '2-digit', month: 'short' });
+    }
+
+    function atualizaResumo() {
+      const s = servicos.find(x => x.id === estado.servico);
+      const p = profissionais.find(x => x.id === estado.prof);
+      $('#resServico').textContent = s ? s.nome : '—';
+      $('#resProf').textContent    = p ? p.nome : '—';
+      $('#resData').textContent    = fmtDataBR(estado.data);
+      $('#resHora').textContent    = estado.hora || '—';
+      $('#resDur').textContent     = s ? s.dur + ' min' : '—';
+      $('#resTotal').textContent   = moeda(s ? s.preco : 0);
+    }
+
+    /* ---------- LISTENERS DO FORM ---------- */
+    $('#agServicos').addEventListener('change', (e) => {
+      if (e.target.name === 'servico') { estado.servico = e.target.value; atualizaResumo(); }
+    });
+    $('#agProfissionais').addEventListener('change', (e) => {
+      if (e.target.name === 'prof') {
+        estado.prof = e.target.value;
+        estado.hora = null;            // reseta horário ao trocar profissional
+        renderSlots(); atualizaResumo();
+      }
+    });
+    inputData.addEventListener('change', () => {
+      estado.data = inputData.value || null;
+      estado.hora = null;
+      renderSlots(); atualizaResumo();
+    });
+    $('#slotsGrid').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-hora]');
+      if (!btn || btn.disabled) return;
+      estado.hora = btn.dataset.hora;
+      renderSlots(); atualizaResumo();
+    });
+
+    // Atalho: "Agendar" nos cards de serviço pré-seleciona o serviço
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest('[data-pick]');
+      if (!a) return;
+      const id = a.dataset.pick;
+      const radio = document.querySelector(`input[name="servico"][value="${id}"]`);
+      if (radio) { radio.checked = true; estado.servico = id; atualizaResumo(); }
+    });
+
+    /* ---------- VALIDAÇÃO + CONFIRMAÇÃO ---------- */
+    function mostraErro(msg) {
+      const box = $('#agErro');
+      box.querySelector('span').textContent = msg;
+      box.classList.remove('hidden');
+      box.classList.add('flex');
+    }
+    function limpaErro() {
+      const box = $('#agErro');
+      box.classList.add('hidden');
+      box.classList.remove('flex');
+    }
+
+    $('#formAgenda').addEventListener('submit', (e) => {
+      e.preventDefault();
+      limpaErro();
+      const nome = $('#agNome').value.trim();
+      const tel  = $('#agTel').value.trim();
+
+      if (!estado.servico) return mostraErro('Escolha um serviço.');
+      if (!estado.prof)    return mostraErro('Escolha um profissional.');
+      if (!estado.data)    return mostraErro('Selecione uma data.');
+      if (!estado.hora)    return mostraErro('Selecione um horário disponível.');
+      if (nome.length < 3) return mostraErro('Informe seu nome completo.');
+      if (tel.replace(/\D/g, '').length < 10) return mostraErro('Informe um telefone válido com DDD.');
+
+      const s = servicos.find(x => x.id === estado.servico);
+      const p = profissionais.find(x => x.id === estado.prof);
+
+      // Preenche modal
+      $('#cfNome').textContent    = nome;
+      $('#cfServico').textContent = s.nome;
+      $('#cfProf').textContent    = p.nome;
+      $('#cfQuando').textContent  = fmtDataBR(estado.data) + ' · ' + estado.hora;
+      $('#cfTotal').textContent   = moeda(s.preco);
+
+      abreModal('#modalConf');
+    });
+
+    /* ---------- MODAL UTIL ---------- */
+    function abreModal(sel) {
+      const m = $(sel);
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+    function fechaModal(sel) {
+      const m = $(sel);
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+    $('#cfFechar').addEventListener('click', () => fechaModal('#modalConf'));
+    $('#modalConf').addEventListener('click', (e) => { if (e.target.id === 'modalConf') fechaModal('#modalConf'); });
+
+    /* ---------- LIGHTBOX DA GALERIA ---------- */
+    let lbIndex = 0;
+    const lb = $('#lightbox');
+    function abreLightbox(i) {
+      lbIndex = (i + galeria.length) % galeria.length;
+      const g = galeria[lbIndex];
+      const img = $('#lbImg');
+      img.src = `https://picsum.photos/seed/${g.seed}/1200/900`;
+      img.alt = g.cap;
+      $('#lbCap').textContent = g.cap;
+      // reinicia animação de pop
+      img.classList.remove('animate-pop'); void img.offsetWidth; img.classList.add('animate-pop');
+      abreModal('#lightbox');
+    }
+    $('#galeriaGrid').addEventListener('click', (e) => {
+      const btn = e.target.closest('.gal-item');
+      if (btn) abreLightbox(+btn.dataset.idx);
+    });
+    $('#lbClose').addEventListener('click', () => fechaModal('#lightbox'));
+    $('#lbNext').addEventListener('click', () => abreLightbox(lbIndex + 1));
+    $('#lbPrev').addEventListener('click', () => abreLightbox(lbIndex - 1));
+    lb.addEventListener('click', (e) => { if (e.target === lb) fechaModal('#lightbox'); });
+
+    // Teclado: ESC fecha modais; setas navegam no lightbox
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { fechaModal('#lightbox'); fechaModal('#modalConf'); }
+      if (!lb.classList.contains('hidden')) {
+        if (e.key === 'ArrowRight') abreLightbox(lbIndex + 1);
+        if (e.key === 'ArrowLeft')  abreLightbox(lbIndex - 1);
+      }
+    });
+
+    /* ---------- MENU MOBILE ---------- */
+    const menuBtn = $('#menuBtn');
+    const mobileMenu = $('#mobileMenu');
+    menuBtn.addEventListener('click', () => {
+      const aberto = !mobileMenu.classList.toggle('hidden');
+      menuBtn.setAttribute('aria-expanded', String(aberto));
+    });
+    $$('#mobileMenu a').forEach(a => a.addEventListener('click', () => {
+      mobileMenu.classList.add('hidden');
+      menuBtn.setAttribute('aria-expanded', 'false');
+    }));
+
+    /* ---------- HEADER: sombra ao rolar ---------- */
+    const navbar = $('#navbar');
+    const onScroll = () => {
+      if (window.scrollY > 20) navbar.classList.add('shadow-xl', 'shadow-black/40');
+      else navbar.classList.remove('shadow-xl', 'shadow-black/40');
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    /* ---------- Recria ícones após render dinâmico ---------- */
+    lucide.createIcons();
+    atualizaResumo();
+  })();
+  </script>
+</body>
+</html>

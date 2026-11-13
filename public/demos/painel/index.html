@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXUS — Painel</title>
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Ícones Lucide -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Configuração inline do Tailwind -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            brand: {
+              50: '#eef2ff', 100: '#e0e7ff', 200: '#c7d2fe', 300: '#a5b4fc',
+              400: '#818cf8', 500: '#6366f1', 600: '#4f46e5', 700: '#4338ca',
+              800: '#3730a3', 900: '#312e81'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Scrollbar discreta */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-thumb { background: rgba(120,120,140,.35); border-radius: 99px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+  </style>
+</head>
+
+<body class="font-sans antialiased bg-slate-100 dark:bg-slate-950 text-slate-800 dark:text-slate-100">
+
+  <!-- Badge DEMO -->
+  <span class="fixed bottom-4 right-4 z-50 text-[10px] font-semibold tracking-widest px-2.5 py-1 rounded-full
+               bg-slate-900/70 text-white dark:bg-white/10 backdrop-blur border border-white/10 select-none">
+    DEMO
+  </span>
+
+  <div class="flex min-h-screen">
+
+    <!-- ================= SIDEBAR ================= -->
+    <aside id="sidebar"
+           class="fixed lg:sticky top-0 z-40 h-screen w-64 shrink-0 -translate-x-full lg:translate-x-0
+                  transition-transform duration-300 bg-white dark:bg-slate-900
+                  border-r border-slate-200 dark:border-slate-800 flex flex-col">
+      <!-- Logo -->
+      <div class="h-16 flex items-center gap-3 px-6 border-b border-slate-200 dark:border-slate-800">
+        <div class="h-9 w-9 grid place-items-center rounded-lg bg-brand-600 text-white">
+          <i data-lucide="hexagon" class="h-5 w-5"></i>
+        </div>
+        <span class="text-lg font-extrabold tracking-tight">NEXUS</span>
+        <!-- Fechar (mobile) -->
+        <button id="closeSidebar" class="ml-auto lg:hidden text-slate-400 hover:text-slate-600">
+          <i data-lucide="x" class="h-5 w-5"></i>
+        </button>
+      </div>
+
+      <!-- Navegação -->
+      <nav class="flex-1 overflow-y-auto p-4 space-y-1" id="navMenu">
+        <!-- Os data-section apontam para os painéis de conteúdo -->
+        <a href="#" data-section="overview"  class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition">
+          <i data-lucide="layout-dashboard" class="h-5 w-5"></i> Visão geral</a>
+        <a href="#" data-section="sales"     class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition">
+          <i data-lucide="trending-up" class="h-5 w-5"></i> Vendas</a>
+        <a href="#" data-section="customers" class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition">
+          <i data-lucide="users" class="h-5 w-5"></i> Clientes</a>
+        <a href="#" data-section="products"  class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition">
+          <i data-lucide="package" class="h-5 w-5"></i> Produtos</a>
+        <a href="#" data-section="reports"   class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition">
+          <i data-lucide="file-bar-chart" class="h-5 w-5"></i> Relatórios</a>
+        <a href="#" data-section="settings"  class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition">
+          <i data-lucide="settings" class="h-5 w-5"></i> Configurações</a>
+      </nav>
+
+      <!-- Card de upgrade -->
+      <div class="p-4">
+        <div class="rounded-xl bg-gradient-to-br from-brand-600 to-indigo-500 p-4 text-white">
+          <i data-lucide="sparkles" class="h-5 w-5"></i>
+          <p class="mt-2 text-sm font-semibold">Plano Pro</p>
+          <p class="text-xs text-white/80 mt-0.5">Desbloqueie relatórios avançados e IA.</p>
+          <button class="mt-3 w-full rounded-lg bg-white/20 hover:bg-white/30 text-xs font-semibold py-1.5 transition">Fazer upgrade</button>
+        </div>
+      </div>
+
+      <!-- Voltar ao portfólio -->
+      <div class="p-4 border-t border-slate-200 dark:border-slate-800">
+        <a href="../index.html" class="flex items-center gap-2 text-sm text-slate-500 hover:text-brand-600 dark:hover:text-brand-300 transition">
+          <i data-lucide="arrow-left" class="h-4 w-4"></i> Voltar ao portfólio
+        </a>
+      </div>
+    </aside>
+
+    <!-- Overlay (mobile) -->
+    <div id="overlay" class="fixed inset-0 z-30 bg-black/40 backdrop-blur-sm hidden lg:hidden"></div>
+
+    <!-- ================= CONTEÚDO PRINCIPAL ================= -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- ===== TOPBAR ===== -->
+      <header class="sticky top-0 z-20 h-16 flex items-center gap-3 px-4 sm:px-6
+                     bg-white/80 dark:bg-slate-900/80 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+        <!-- Hambúrguer (mobile) -->
+        <button id="openSidebar" class="lg:hidden text-slate-500 hover:text-slate-800 dark:hover:text-white">
+          <i data-lucide="menu" class="h-6 w-6"></i>
+        </button>
+
+        <!-- Título dinâmico da seção -->
+        <h1 id="pageTitle" class="text-lg font-semibold hidden sm:block">Visão geral</h1>
+
+        <!-- Busca -->
+        <div class="relative flex-1 max-w-md ml-auto">
+          <i data-lucide="search" class="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400"></i>
+          <input type="text" placeholder="Buscar..."
+                 class="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800
+                        pl-10 pr-3 py-2 text-sm outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20" />
+        </div>
+
+        <!-- Toggle tema -->
+        <button id="themeToggle" title="Alternar tema"
+                class="h-9 w-9 grid place-items-center rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          <i data-lucide="sun" class="h-5 w-5 hidden dark:block"></i>
+          <i data-lucide="moon" class="h-5 w-5 block dark:hidden"></i>
+        </button>
+
+        <!-- Notificações -->
+        <div class="relative">
+          <button id="notifBtn" class="relative h-9 w-9 grid place-items-center rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            <i data-lucide="bell" class="h-5 w-5"></i>
+            <span class="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-red-500 ring-2 ring-white dark:ring-slate-900"></span>
+          </button>
+          <!-- Dropdown notificações -->
+          <div id="notifMenu" class="hidden fixed sm:absolute top-16 sm:top-auto left-3 right-3 sm:left-auto sm:right-0 mt-0 sm:mt-2 w-auto sm:w-80 rounded-xl border border-slate-200 dark:border-slate-700
+                      bg-white dark:bg-slate-900 shadow-xl overflow-hidden">
+            <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+              <span class="font-semibold text-sm">Notificações</span>
+              <span class="text-xs text-brand-600 dark:text-brand-300 cursor-pointer">Marcar lidas</span>
+            </div>
+            <ul class="max-h-72 overflow-y-auto text-sm">
+              <li class="px-4 py-3 flex gap-3 hover:bg-slate-50 dark:hover:bg-slate-800/60">
+                <span class="h-8 w-8 grid place-items-center rounded-full bg-green-100 text-green-600 shrink-0"><i data-lucide="check" class="h-4 w-4"></i></span>
+                <div><p>Novo pedido <b>#3492</b> confirmado.</p><p class="text-xs text-slate-400 mt-0.5">há 5 min</p></div>
+              </li>
+              <li class="px-4 py-3 flex gap-3 hover:bg-slate-50 dark:hover:bg-slate-800/60">
+                <span class="h-8 w-8 grid place-items-center rounded-full bg-blue-100 text-blue-600 shrink-0"><i data-lucide="user-plus" class="h-4 w-4"></i></span>
+                <div><p><b>Marina Costa</b> criou uma conta.</p><p class="text-xs text-slate-400 mt-0.5">há 22 min</p></div>
+              </li>
+              <li class="px-4 py-3 flex gap-3 hover:bg-slate-50 dark:hover:bg-slate-800/60">
+                <span class="h-8 w-8 grid place-items-center rounded-full bg-amber-100 text-amber-600 shrink-0"><i data-lucide="alert-triangle" class="h-4 w-4"></i></span>
+                <div><p>Estoque baixo: <b>Teclado Mecânico</b>.</p><p class="text-xs text-slate-400 mt-0.5">há 1 h</p></div>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Avatar + menu -->
+        <div class="relative">
+          <button id="userBtn" class="flex items-center gap-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 px-1.5 py-1 transition">
+            <img src="https://picsum.photos/seed/admin/120/120" alt="Usuário" class="h-8 w-8 rounded-full object-cover" />
+            <span class="hidden sm:block text-sm font-medium">Lucas Andrade</span>
+            <i data-lucide="chevron-down" class="h-4 w-4 text-slate-400 hidden sm:block"></i>
+          </button>
+          <!-- Dropdown usuário -->
+          <div id="userMenu" class="hidden absolute right-0 mt-2 w-56 rounded-xl border border-slate-200 dark:border-slate-700
+                      bg-white dark:bg-slate-900 shadow-xl overflow-hidden">
+            <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800">
+              <p class="text-sm font-semibold">Lucas Andrade</p>
+              <p class="text-xs text-slate-400">lucas@nexus.com</p>
+            </div>
+            <ul class="py-1 text-sm">
+              <li><a href="#" class="flex items-center gap-2.5 px-4 py-2 hover:bg-slate-50 dark:hover:bg-slate-800"><i data-lucide="user" class="h-4 w-4"></i> Meu perfil</a></li>
+              <li><a href="#" class="flex items-center gap-2.5 px-4 py-2 hover:bg-slate-50 dark:hover:bg-slate-800"><i data-lucide="settings" class="h-4 w-4"></i> Configurações</a></li>
+              <li><a href="#" class="flex items-center gap-2.5 px-4 py-2 hover:bg-slate-50 dark:hover:bg-slate-800"><i data-lucide="life-buoy" class="h-4 w-4"></i> Ajuda</a></li>
+            </ul>
+            <div class="border-t border-slate-200 dark:border-slate-800 py-1">
+              <!-- Sair: volta para login -->
+              <a href="login.html" class="flex items-center gap-2.5 px-4 py-2 text-sm text-red-600 hover:bg-red-50 dark:hover:bg-red-500/10">
+                <i data-lucide="log-out" class="h-4 w-4"></i> Sair
+              </a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- ===== ÁREA DE CONTEÚDO ===== -->
+      <main class="flex-1 p-4 sm:p-6 space-y-6">
+
+        <!-- ============ SEÇÃO: VISÃO GERAL ============ -->
+        <section data-panel="overview" class="space-y-6">
+
+          <!-- KPIs -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+            <!-- Card 1: Receita -->
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5">
+              <div class="flex items-center justify-between">
+                <span class="text-sm text-slate-500">Receita</span>
+                <span class="h-9 w-9 grid place-items-center rounded-lg bg-brand-50 dark:bg-brand-500/10 text-brand-600 dark:text-brand-300"><i data-lucide="dollar-sign" class="h-5 w-5"></i></span>
+              </div>
+              <p class="mt-3 text-2xl font-bold">R$ 284.560</p>
+              <div class="mt-1 flex items-center gap-2 text-xs">
+                <span class="inline-flex items-center gap-0.5 text-green-600 font-medium"><i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i> 12,5%</span>
+                <span class="text-slate-400">vs. mês anterior</span>
+              </div>
+              <div class="relative mt-3 h-10"><canvas data-spark="84,90,82,95,100,110,118" data-color="#4f46e5"></canvas></div>
+            </div>
+
+            <!-- Card 2: Pedidos -->
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5">
+              <div class="flex items-center justify-between">
+                <span class="text-sm text-slate-500">Pedidos</span>
+                <span class="h-9 w-9 grid place-items-center rounded-lg bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-300"><i data-lucide="shopping-cart" class="h-5 w-5"></i></span>
+              </div>
+              <p class="mt-3 text-2xl font-bold">1.842</p>
+              <div class="mt-1 flex items-center gap-2 text-xs">
+                <span class="inline-flex items-center gap-0.5 text-green-600 font-medium"><i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i> 8,2%</span>
+                <span class="text-slate-400">vs. mês anterior</span>
+              </div>
+              <div class="relative mt-3 h-10"><canvas data-spark="60,65,62,70,68,75,82" data-color="#10b981"></canvas></div>
+            </div>
+
+            <!-- Card 3: Novos clientes -->
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5">
+              <div class="flex items-center justify-between">
+                <span class="text-sm text-slate-500">Novos clientes</span>
+                <span class="h-9 w-9 grid place-items-center rounded-lg bg-sky-50 dark:bg-sky-500/10 text-sky-600 dark:text-sky-300"><i data-lucide="user-plus" class="h-5 w-5"></i></span>
+              </div>
+              <p class="mt-3 text-2xl font-bold">312</p>
+              <div class="mt-1 flex items-center gap-2 text-xs">
+                <span class="inline-flex items-center gap-0.5 text-green-600 font-medium"><i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i> 5,1%</span>
+                <span class="text-slate-400">vs. mês anterior</span>
+              </div>
+              <div class="relative mt-3 h-10"><canvas data-spark="40,38,45,50,48,55,58" data-color="#0ea5e9"></canvas></div>
+            </div>
+
+            <!-- Card 4: Taxa de conversão -->
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5">
+              <div class="flex items-center justify-between">
+                <span class="text-sm text-slate-500">Taxa de conversão</span>
+                <span class="h-9 w-9 grid place-items-center rounded-lg bg-amber-50 dark:bg-amber-500/10 text-amber-600 dark:text-amber-300"><i data-lucide="target" class="h-5 w-5"></i></span>
+              </div>
+              <p class="mt-3 text-2xl font-bold">4,7%</p>
+              <div class="mt-1 flex items-center gap-2 text-xs">
+                <span class="inline-flex items-center gap-0.5 text-red-500 font-medium"><i data-lucide="arrow-down-right" class="h-3.5 w-3.5"></i> 1,3%</span>
+                <span class="text-slate-400">vs. mês anterior</span>
+              </div>
+              <div class="relative mt-3 h-10"><canvas data-spark="55,52,50,48,46,45,44" data-color="#f59e0b"></canvas></div>
+            </div>
+          </div>
+
+          <!-- Gráficos -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+            <!-- Linha: receita por mês -->
+            <div class="lg:col-span-2 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5">
+              <div class="flex items-center justify-between mb-4">
+                <div>
+                  <h3 class="font-semibold">Receita ao longo do ano</h3>
+                  <p class="text-xs text-slate-400">Comparativo 2025 vs. 2026</p>
+                </div>
+                <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-green-50 text-green-600 dark:bg-green-500/10 dark:text-green-300">+12,5%</span>
+              </div>
+              <div class="relative h-72"><canvas id="revenueChart"></canvas></div>
+            </div>
+
+            <!-- Rosca: vendas por canal -->
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5">
+              <h3 class="font-semibold mb-1">Vendas por canal</h3>
+              <p class="text-xs text-slate-400 mb-4">Distribuição no mês</p>
+              <div class="relative h-72"><canvas id="channelChart"></canvas></div>
+            </div>
+          </div>
+
+          <!-- Tabela + atividades -->
+          <div class="grid grid-cols-1 xl:grid-cols-3 gap-4">
+            <!-- Tabela de pedidos recentes -->
+            <div class="xl:col-span-2 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden">
+              <div class="flex items-center justify-between px-5 py-4 border-b border-slate-200 dark:border-slate-800">
+                <h3 class="font-semibold">Pedidos recentes</h3>
+                <button id="sortBtn" class="text-xs font-medium inline-flex items-center gap-1 text-slate-500 hover:text-brand-600">
+                  <i data-lucide="arrow-up-down" class="h-3.5 w-3.5"></i> Ordenar por valor
+                </button>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-sm">
+                  <thead class="text-left text-xs uppercase text-slate-400 bg-slate-50 dark:bg-slate-800/50">
+                    <tr>
+                      <th class="px-5 py-3 font-medium">Pedido</th>
+                      <th class="px-5 py-3 font-medium">Cliente</th>
+                      <th class="px-5 py-3 font-medium">Valor</th>
+                      <th class="px-5 py-3 font-medium">Status</th>
+                      <th class="px-5 py-3 font-medium">Data</th>
+                    </tr>
+                  </thead>
+                  <tbody id="ordersBody" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
+                </table>
+              </div>
+              <!-- Paginação simples -->
+              <div class="flex items-center justify-between px-5 py-3 border-t border-slate-200 dark:border-slate-800 text-sm">
+                <span id="pageInfo" class="text-slate-400 text-xs"></span>
+                <div class="flex items-center gap-1">
+                  <button id="prevPage" class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-40 text-xs">Anterior</button>
+                  <button id="nextPage" class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-40 text-xs">Próximo</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Atividades recentes -->
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5">
+              <h3 class="font-semibold mb-4">Atividades recentes</h3>
+              <ol class="relative border-l border-slate-200 dark:border-slate-700 ml-2 space-y-5">
+                <li class="ml-5">
+                  <span class="absolute -left-[7px] h-3.5 w-3.5 rounded-full bg-brand-600 ring-4 ring-white dark:ring-slate-900"></span>
+                  <p class="text-sm"><b>Ana Beatriz</b> finalizou o pedido #3492.</p>
+                  <p class="text-xs text-slate-400 mt-0.5">há 5 minutos</p>
+                </li>
+                <li class="ml-5">
+                  <span class="absolute -left-[7px] h-3.5 w-3.5 rounded-full bg-emerald-500 ring-4 ring-white dark:ring-slate-900"></span>
+                  <p class="text-sm">Pagamento de <b>R$ 1.290</b> aprovado.</p>
+                  <p class="text-xs text-slate-400 mt-0.5">há 18 minutos</p>
+                </li>
+                <li class="ml-5">
+                  <span class="absolute -left-[7px] h-3.5 w-3.5 rounded-full bg-sky-500 ring-4 ring-white dark:ring-slate-900"></span>
+                  <p class="text-sm"><b>Marina Costa</b> criou uma nova conta.</p>
+                  <p class="text-xs text-slate-400 mt-0.5">há 22 minutos</p>
+                </li>
+                <li class="ml-5">
+                  <span class="absolute -left-[7px] h-3.5 w-3.5 rounded-full bg-amber-500 ring-4 ring-white dark:ring-slate-900"></span>
+                  <p class="text-sm">Estoque baixo em <b>Teclado Mecânico</b>.</p>
+                  <p class="text-xs text-slate-400 mt-0.5">há 1 hora</p>
+                </li>
+                <li class="ml-5">
+                  <span class="absolute -left-[7px] h-3.5 w-3.5 rounded-full bg-slate-400 ring-4 ring-white dark:ring-slate-900"></span>
+                  <p class="text-sm">Relatório mensal gerado com sucesso.</p>
+                  <p class="text-xs text-slate-400 mt-0.5">há 3 horas</p>
+                </li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ SEÇÕES SECUNDÁRIAS (placeholder elegante) ============ -->
+        <section data-panel="sales" class="hidden">
+          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-8 text-center">
+            <i data-lucide="trending-up" class="h-10 w-10 mx-auto text-brand-500"></i>
+            <h3 class="mt-3 text-lg font-semibold">Vendas</h3>
+            <p class="text-sm text-slate-400 mt-1 max-w-md mx-auto">Acompanhe o funil de vendas, metas por equipe e desempenho dos vendedores em tempo real.</p>
+          </div>
+        </section>
+        <section data-panel="customers" class="hidden">
+          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-8 text-center">
+            <i data-lucide="users" class="h-10 w-10 mx-auto text-brand-500"></i>
+            <h3 class="mt-3 text-lg font-semibold">Clientes</h3>
+            <p class="text-sm text-slate-400 mt-1 max-w-md mx-auto">Gerencie sua base de clientes, segmentos e histórico de relacionamento.</p>
+          </div>
+        </section>
+        <section data-panel="products" class="hidden">
+          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-8 text-center">
+            <i data-lucide="package" class="h-10 w-10 mx-auto text-brand-500"></i>
+            <h3 class="mt-3 text-lg font-semibold">Produtos</h3>
+            <p class="text-sm text-slate-400 mt-1 max-w-md mx-auto">Controle seu catálogo, preços e níveis de estoque em um único lugar.</p>
+          </div>
+        </section>
+        <section data-panel="reports" class="hidden">
+          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-8 text-center">
+            <i data-lucide="file-bar-chart" class="h-10 w-10 mx-auto text-brand-500"></i>
+            <h3 class="mt-3 text-lg font-semibold">Relatórios</h3>
+            <p class="text-sm text-slate-400 mt-1 max-w-md mx-auto">Exporte relatórios personalizados em PDF, Excel ou agende envios automáticos.</p>
+          </div>
+        </section>
+        <section data-panel="settings" class="hidden">
+          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-8 text-center">
+            <i data-lucide="settings" class="h-10 w-10 mx-auto text-brand-500"></i>
+            <h3 class="mt-3 text-lg font-semibold">Configurações</h3>
+            <p class="text-sm text-slate-400 mt-1 max-w-md mx-auto">Ajuste preferências da conta, integrações, equipe e segurança.</p>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    /* ============ Ícones ============ */
+    lucide.createIcons();
+
+    /* ============ Tema claro/escuro ============ */
+    const root = document.documentElement;
+    if (localStorage.getItem('nexus-theme') === 'dark') root.classList.add('dark');
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      root.classList.toggle('dark');
+      localStorage.setItem('nexus-theme', root.classList.contains('dark') ? 'dark' : 'light');
+      // Atualiza cores dos gráficos no novo tema
+      updateChartsTheme();
+    });
+
+    /* ============ Sidebar mobile ============ */
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('overlay');
+    const openS = () => { sidebar.classList.remove('-translate-x-full'); overlay.classList.remove('hidden'); };
+    const closeS = () => { sidebar.classList.add('-translate-x-full'); overlay.classList.add('hidden'); };
+    document.getElementById('openSidebar').addEventListener('click', openS);
+    document.getElementById('closeSidebar').addEventListener('click', closeS);
+    overlay.addEventListener('click', closeS);
+
+    /* ============ Navegação entre seções ============ */
+    const navLinks = document.querySelectorAll('.nav-link');
+    const panels = document.querySelectorAll('[data-panel]');
+    const pageTitle = document.getElementById('pageTitle');
+
+    // Estilos de link ativo/inativo
+    const activeCls = ['bg-brand-50','dark:bg-brand-500/10','text-brand-700','dark:text-brand-300'];
+    const idleCls = ['text-slate-600','dark:text-slate-300','hover:bg-slate-100','dark:hover:bg-slate-800'];
+
+    function setActive(section, label) {
+      navLinks.forEach(l => {
+        const on = l.dataset.section === section;
+        l.classList.remove(...activeCls, ...idleCls);
+        l.classList.add(...(on ? activeCls : idleCls));
+      });
+      panels.forEach(p => p.classList.toggle('hidden', p.dataset.panel !== section));
+      pageTitle.textContent = label;
+    }
+
+    navLinks.forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        setActive(link.dataset.section, link.textContent.trim());
+        if (window.innerWidth < 1024) closeS(); // fecha menu no mobile
+      });
+    });
+    // Estado inicial: Visão geral
+    setActive('overview', 'Visão geral');
+
+    /* ============ Dropdowns (notificações / usuário) ============ */
+    const notifBtn = document.getElementById('notifBtn');
+    const notifMenu = document.getElementById('notifMenu');
+    const userBtn = document.getElementById('userBtn');
+    const userMenu = document.getElementById('userMenu');
+
+    function toggleMenu(menu, others) {
+      menu.classList.toggle('hidden');
+      others.forEach(m => m.classList.add('hidden'));
+    }
+    notifBtn.addEventListener('click', (e) => { e.stopPropagation(); toggleMenu(notifMenu, [userMenu]); });
+    userBtn.addEventListener('click', (e) => { e.stopPropagation(); toggleMenu(userMenu, [notifMenu]); });
+    // Fecha ao clicar fora
+    document.addEventListener('click', () => { notifMenu.classList.add('hidden'); userMenu.classList.add('hidden'); });
+
+    /* ============ Dados fictícios de pedidos ============ */
+    const orders = [
+      { id: '#3492', cliente: 'Ana Beatriz',   seed: 'ana',    valor: 1290.00, status: 'Pago',      data: '30/06/2026' },
+      { id: '#3491', cliente: 'Carlos Mendes',  seed: 'carlos', valor: 540.50,  status: 'Pendente',  data: '30/06/2026' },
+      { id: '#3490', cliente: 'Marina Costa',   seed: 'marina', valor: 2380.00, status: 'Pago',      data: '29/06/2026' },
+      { id: '#3489', cliente: 'João Pereira',   seed: 'joao',   valor: 189.90,  status: 'Cancelado', data: '29/06/2026' },
+      { id: '#3488', cliente: 'Fernanda Lima',  seed: 'fer',    valor: 875.00,  status: 'Enviado',   data: '28/06/2026' },
+      { id: '#3487', cliente: 'Rafael Souza',   seed: 'rafa',   valor: 3120.75, status: 'Pago',      data: '28/06/2026' },
+      { id: '#3486', cliente: 'Beatriz Rocha',  seed: 'bia',    valor: 65.00,   status: 'Pendente',  data: '27/06/2026' },
+      { id: '#3485', cliente: 'Diego Martins',  seed: 'diego',  valor: 1540.00, status: 'Enviado',   data: '27/06/2026' },
+      { id: '#3484', cliente: 'Patrícia Alves', seed: 'pati',   valor: 430.20,  status: 'Pago',      data: '26/06/2026' },
+      { id: '#3483', cliente: 'Gustavo Nunes',  seed: 'gus',    valor: 980.00,  status: 'Cancelado', data: '26/06/2026' },
+    ];
+
+    // Mapa de cores por status (badges)
+    const statusStyle = {
+      'Pago':      'bg-green-100 text-green-700 dark:bg-green-500/15 dark:text-green-300',
+      'Pendente':  'bg-amber-100 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300',
+      'Enviado':   'bg-sky-100 text-sky-700 dark:bg-sky-500/15 dark:text-sky-300',
+      'Cancelado': 'bg-red-100 text-red-700 dark:bg-red-500/15 dark:text-red-300',
+    };
+    const brl = v => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+    // Paginação
+    let pageSize = 5, currentPage = 1, sortDesc = false;
+    let data = [...orders];
+
+    function renderTable() {
+      const start = (currentPage - 1) * pageSize;
+      const rows = data.slice(start, start + pageSize);
+      const body = document.getElementById('ordersBody');
+      body.innerHTML = rows.map(o => `
+        <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50">
+          <td class="px-5 py-3 font-medium">${o.id}</td>
+          <td class="px-5 py-3">
+            <div class="flex items-center gap-2.5">
+              <img src="https://picsum.photos/seed/${o.seed}/120/120" class="h-7 w-7 rounded-full object-cover" alt="">
+              <span>${o.cliente}</span>
+            </div>
+          </td>
+          <td class="px-5 py-3 font-medium">${brl(o.valor)}</td>
+          <td class="px-5 py-3"><span class="text-xs font-medium px-2.5 py-1 rounded-full ${statusStyle[o.status]}">${o.status}</span></td>
+          <td class="px-5 py-3 text-slate-500">${o.data}</td>
+        </tr>`).join('');
+
+      const totalPages = Math.ceil(data.length / pageSize);
+      document.getElementById('pageInfo').textContent =
+        `Mostrando ${start + 1}–${Math.min(start + pageSize, data.length)} de ${data.length} pedidos`;
+      document.getElementById('prevPage').disabled = currentPage === 1;
+      document.getElementById('nextPage').disabled = currentPage === totalPages;
+    }
+    document.getElementById('prevPage').addEventListener('click', () => { if (currentPage > 1) { currentPage--; renderTable(); } });
+    document.getElementById('nextPage').addEventListener('click', () => {
+      if (currentPage < Math.ceil(data.length / pageSize)) { currentPage++; renderTable(); }
+    });
+    // Ordenação por valor
+    document.getElementById('sortBtn').addEventListener('click', () => {
+      sortDesc = !sortDesc;
+      data.sort((a, b) => sortDesc ? b.valor - a.valor : a.valor - b.valor);
+      currentPage = 1; renderTable();
+    });
+    renderTable();
+
+    /* ============ Sparklines dos KPIs ============ */
+    document.querySelectorAll('[data-spark]').forEach(canvas => {
+      const values = canvas.dataset.spark.split(',').map(Number);
+      const color = canvas.dataset.color;
+      new Chart(canvas, {
+        type: 'line',
+        data: {
+          labels: values.map((_, i) => i),
+          datasets: [{ data: values, borderColor: color, borderWidth: 2, fill: true,
+            backgroundColor: color + '22', tension: 0.4, pointRadius: 0 }]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { display: false }, tooltip: { enabled: false } },
+          scales: { x: { display: false }, y: { display: false } }
+        }
+      });
+    });
+
+    /* ============ Gráficos principais ============ */
+    const gridColor = () => root.classList.contains('dark') ? 'rgba(148,163,184,.15)' : 'rgba(100,116,139,.12)';
+    const tickColor = () => root.classList.contains('dark') ? '#94a3b8' : '#64748b';
+
+    // Linha: receita por mês
+    const revenueChart = new Chart(document.getElementById('revenueChart'), {
+      type: 'line',
+      data: {
+        labels: ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'],
+        datasets: [
+          {
+            label: '2026',
+            data: [42,48,45,60,72,84,90,88,96,104,110,118].map(v => v * 1000),
+            borderColor: '#4f46e5', backgroundColor: 'rgba(79,70,229,.12)',
+            fill: true, tension: 0.4, borderWidth: 2.5, pointRadius: 0, pointHoverRadius: 5
+          },
+          {
+            label: '2025',
+            data: [30,34,38,42,50,58,64,60,70,76,80,88].map(v => v * 1000),
+            borderColor: '#94a3b8', borderDash: [5,5],
+            fill: false, tension: 0.4, borderWidth: 2, pointRadius: 0, pointHoverRadius: 5
+          }
+        ]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        interaction: { mode: 'index', intersect: false },
+        plugins: {
+          legend: { position: 'top', align: 'end', labels: { usePointStyle: true, boxWidth: 8 } },
+          tooltip: { callbacks: { label: c => `${c.dataset.label}: ${c.parsed.y.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}` } }
+        },
+        scales: {
+          x: { grid: { display: false }, ticks: { color: tickColor() } },
+          y: {
+            grid: { color: gridColor() },
+            ticks: { color: tickColor(), callback: v => 'R$ ' + (v/1000) + 'k' }
+          }
+        }
+      }
+    });
+
+    // Rosca: vendas por canal
+    const channelChart = new Chart(document.getElementById('channelChart'), {
+      type: 'doughnut',
+      data: {
+        labels: ['Loja online','Marketplace','Vendas diretas','Indicações'],
+        datasets: [{
+          data: [45, 28, 17, 10],
+          backgroundColor: ['#4f46e5','#10b981','#0ea5e9','#f59e0b'],
+          borderWidth: 0, hoverOffset: 6
+        }]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false, cutout: '64%',
+        plugins: {
+          legend: { position: 'bottom', labels: { usePointStyle: true, boxWidth: 8, color: tickColor(), padding: 14 } },
+          tooltip: { callbacks: { label: c => `${c.label}: ${c.parsed}%` } }
+        }
+      }
+    });
+
+    // Atualiza cores dos eixos/legendas ao trocar de tema
+    function updateChartsTheme() {
+      revenueChart.options.scales.x.ticks.color = tickColor();
+      revenueChart.options.scales.y.ticks.color = tickColor();
+      revenueChart.options.scales.y.grid.color = gridColor();
+      revenueChart.update();
+      channelChart.options.plugins.legend.labels.color = tickColor();
+      channelChart.update();
+    }
+  </script>
+</body>
+</html>
