@@ -409,13 +409,13 @@ export const designProjects = [
   { title: 'Estudo de Arte II', cat: 'Arte', image: A('design/art-233.webp') },
   { title: 'Estudo de Arte III', cat: 'Arte', image: A('design/art-223.webp') },
   { title: 'Design · vxlgogb I', cat: 'Social', image: A('design/vxlgogb-1.webp') },
-  { title: 'Design · vxlgogb II', cat: 'Social', image: A('design/vxlgogb-2.jpg') },
+  { title: 'Design · vxlgogb II', cat: 'Social', image: A('design/vxlgogb-2.webp') },
   { title: 'Design · vxlgogb III', cat: 'Social', image: A('design/vxlgogb-3.webp') },
   { title: 'Design · vxlgogb IV', cat: 'Social', image: A('design/vxlgogb-4.webp') },
   { title: 'Design · vxlgogb V', cat: 'Social', image: A('design/vxlgogb-5.webp') },
   { title: 'Design · vxlgogb VI', cat: 'Social', image: A('design/vxlgogb-6.webp') },
   { title: 'Design · vxlgogb VII', cat: 'Social', image: A('design/vxlgogb-7.webp') },
-  { title: 'Design · vxlgogb VIII', cat: 'Social', image: A('design/vxlgogb-8.jpg') },
+  { title: 'Design · vxlgogb VIII', cat: 'Social', image: A('design/vxlgogb-8.webp') },
 ]
 
 /* ----------------------------- VÍDEO ----------------------------- */

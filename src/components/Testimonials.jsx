@@ -2,6 +2,16 @@ import { Star } from 'lucide-react'
 import Reveal from './Reveal'
 import { testimonials } from '../data/testimonials'
 
+function initials(name) {
+  return name
+    .split(' ')
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0])
+    .join('')
+    .toUpperCase()
+}
+
 export default function Testimonials() {
   return (
     <section id="depoimentos" className="scroll-mt-20 px-5 py-24 sm:px-10 lg:px-16">
@@ -28,11 +38,12 @@ export default function Testimonials() {
           <Reveal key={t.name} delay={i * 0.08}>
             <article className="card-surface rounded-2xl border border-white/[0.07] p-6">
               <div className="flex items-center gap-3 mb-4">
-                <img
-                  src={t.image}
-                  alt={t.name}
-                  className="h-12 w-12 rounded-full object-cover ring-2 ring-primary/30"
-                />
+                <span
+                  aria-hidden="true"
+                  className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-gradient-to-br from-primary/30 to-secondary/20 text-sm font-bold text-white ring-2 ring-primary/25"
+                >
+                  {initials(t.name)}
+                </span>
                 <div>
                   <h3 className="font-sans text-sm font-semibold text-white">{t.name}</h3>
                   <p className="text-[11px] text-slate-500">{t.role}</p>

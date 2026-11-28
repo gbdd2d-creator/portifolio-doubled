@@ -6,12 +6,14 @@ import TechMarquee from './components/TechMarquee'
 import Services from './components/Services'
 import FeaturedWork from './components/FeaturedWork'
 import Process from './components/Process'
+import Packages from './components/Packages'
 import Projects from './components/Projects'
 import Downloads from './components/Downloads'
 import HomeApps from './components/HomeApps'
 import Testimonials from './components/Testimonials'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
+import MobileCta from './components/MobileCta'
 import { TABS } from './tabs'
 
 // rotas: #/inicio | #/projetos | #/projetos/design | #/downloads | #/contato
@@ -67,6 +69,7 @@ export default function App() {
                 <Services onNavigate={navigate} />
                 <FeaturedWork onNavigate={navigate} />
                 <Process onNavigate={navigate} />
+                <Packages />
                 <HomeApps onNavigate={navigate} />
                 <Testimonials />
               </>
@@ -78,6 +81,7 @@ export default function App() {
         </main>
         <Footer onNavigate={navigate} />
       </div>
+      <MobileCta active={tab} />
     </>
   )
 }
