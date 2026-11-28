@@ -14,12 +14,17 @@ export const downloadApps = [
     subtitle: 'Otimizador de Windows para gamers',
     desc: 'Aplicativo desktop que otimiza o Windows para jogos e trabalho: perfis prontos, monitor em tempo real e reversão segura.',
     image: A('code/wingame.webp'),
-    version: '1.0.0',
+    version: '1.1.0',
     platform: 'Windows',
     tags: ['Electron', 'React', 'TypeScript'],
     files: [
       {
-        label: 'WinGame Optimizer · Instalador',
+        label: 'Portátil (.zip)',
+        url: DL('WinGame-Optimizer-Portable.zip'),
+        size: '66,9 MB',
+      },
+      {
+        label: 'Instalador (.exe)',
         url: GD('1kFLtYugSD-AbgAxIinq5IgaKsrfa9twF'),
         size: '~75 MB',
         external: true,
