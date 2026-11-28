@@ -1,6 +1,5 @@
 import { Download, ArrowRight, Monitor, Smartphone } from 'lucide-react'
 import Reveal from './Reveal'
-import SectionHeading from './SectionHeading'
 import { downloadApps } from '../data/downloads'
 import { useLang } from '../i18n'
 
@@ -10,10 +9,22 @@ export default function HomeApps({ onNavigate }) {
   const { t } = useLang()
 
   return (
-    <section id="apps" className="container-x scroll-mt-20 py-20 sm:py-28">
-      <div className="flex flex-wrap items-end justify-between gap-6">
-        <SectionHeading eyebrow={t.homeApps.eyebrow} title={t.homeApps.title} description={t.homeApps.desc} />
-        <Reveal className="mb-12 hidden sm:block">
+    <section id="apps" className="scroll-mt-20 px-5 py-24 sm:px-10 lg:px-16">
+      <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
+        <Reveal>
+          <div className="mb-3 flex items-center gap-3">
+            <span className="font-sans text-sm font-bold tabular-nums text-primary">04</span>
+            <span className="h-px w-8 bg-primary/60" />
+            <span className="text-[11px] font-semibold uppercase tracking-[0.25em] text-slate-400">
+              {t.homeApps.eyebrow}
+            </span>
+          </div>
+          <h2 className="font-sans text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
+            {t.homeApps.title}
+          </h2>
+          <p className="mt-4 max-w-xl text-sm leading-relaxed text-slate-400">{t.homeApps.desc}</p>
+        </Reveal>
+        <Reveal className="hidden sm:block">
           <button onClick={() => onNavigate('downloads')} className="btn-ghost group whitespace-nowrap">
             {t.homeApps.seeAll}
             <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
@@ -21,26 +32,26 @@ export default function HomeApps({ onNavigate }) {
         </Reveal>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-5 sm:grid-cols-2">
         {downloadApps.map((app, i) => {
           const Icon = platformIcons[app.platform] || Monitor
           return (
-            <Reveal key={app.title} delay={(i % 4) * 0.06}>
+            <Reveal key={app.title} delay={(i % 2) * 0.06} className="h-full">
               <button
                 onClick={() => onNavigate('downloads')}
-                className="card-surface ring-gradient group flex h-full w-full flex-col p-5 text-left transition-all duration-300 hover:-translate-y-1 hover:shadow-glow"
+                className="card-surface ring-gradient group flex h-full w-full flex-col p-6 text-left transition-all duration-300 hover:-translate-y-1"
               >
                 <div className="flex items-center justify-between">
-                  <span className="grid h-11 w-11 place-items-center rounded-xl bg-gradient-to-br from-neon/20 to-accent/10 text-neon-soft ring-1 ring-white/10 transition-all duration-300 group-hover:from-neon group-hover:to-accent group-hover:text-white">
-                    <Icon size={20} />
+                  <span className="grid h-12 w-12 place-items-center rounded-xl bg-primary/10 text-primary ring-1 ring-primary/20">
+                    <Icon size={21} />
                   </span>
                   <span className="chip text-[11px]">v{app.version}</span>
                 </div>
-                <h3 className="mt-4 font-sans text-base font-semibold text-white transition-colors group-hover:text-neon-soft">
+                <h3 className="mt-5 font-sans text-lg font-semibold text-white">
                   {app.title}
                 </h3>
                 <p className="mt-1.5 text-sm leading-relaxed text-slate-400">{app.subtitle}</p>
-                <span className="mt-auto inline-flex items-center gap-1.5 pt-4 text-sm font-medium text-slate-500 transition-colors group-hover:text-neon-soft">
+                <span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-semibold text-primary">
                   {t.homeApps.download}
                   <Download size={14} className="transition-transform group-hover:-translate-y-0.5" />
                 </span>

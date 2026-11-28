@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Gauge, Server, Bot, Send, Code2, Eye, MonitorPlay, MousePointerClick } from 'lucide-react'
+import { Gauge, Server, Bot, Send, Code2, Eye, MonitorPlay, MousePointerClick, Search } from 'lucide-react'
 import SectionHeading from './SectionHeading'
 import ProjectModal from './ProjectModal'
 import { codeProjects } from '../data/projects'
@@ -88,29 +88,51 @@ function CardIcon({ p }) {
 
 export default function CodeProjects() {
   const [active, setActive] = useState('todos')
+  const [search, setSearch] = useState('')
   const [selected, setSelected] = useState(null)
   const { t, lang } = useLang()
 
   const list = useMemo(() => {
     const localized = codeProjects.map((p) => localizeProject(p, lang))
-    if (active === 'todos') return localized
-    if (active === 'live') return localized.filter((p) => p.live)
-    return localized.filter((p) => p.type === active)
-  }, [active, lang])
+    let filtered = localized
+    if (active === 'live') filtered = filtered.filter((p) => p.live)
+    else if (active !== 'todos') filtered = filtered.filter((p) => p.type === active)
+    if (search.trim()) {
+      const q = search.toLowerCase()
+      filtered = filtered.filter(
+        (p) =>
+          p.title.toLowerCase().includes(q) ||
+          p.subtitle.toLowerCase().includes(q) ||
+          p.desc.toLowerCase().includes(q) ||
+          p.tags.some((tag) => tag.toLowerCase().includes(q))
+      )
+    }
+    return filtered
+  }, [active, lang, search])
 
   return (
     <section id="codigo" className="container-x scroll-mt-20 py-20 sm:py-28">
       <SectionHeading eyebrow={t.code.eyebrow} title={t.code.title} description={t.code.desc} />
 
-      <div className="mb-9 flex flex-wrap gap-2">
+      <div className="mb-6 flex flex-wrap gap-3">
+        <div className="relative flex-1 min-w-[200px]">
+          <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
+          <input
+            type="text"
+            placeholder={t.code.searchPlaceholder}
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            className="w-full rounded-xl border border-white/10 bg-white/[0.02] px-4 py-3 pl-10 text-sm text-white focus:border-primary/50 focus:outline-none transition-colors"
+          />
+        </div>
         {filterKeys.map((key) => (
           <button
             key={key}
             onClick={() => setActive(key)}
             className={`rounded-full px-4 py-2 text-sm font-medium transition-all ${
               active === key
-                ? 'bg-gradient-to-r from-neon to-accent text-white shadow-glow'
-                : 'border border-white/10 bg-white/[0.02] text-slate-300 hover:-translate-y-0.5 hover:border-neon/40 hover:text-white'
+                ? 'bg-gradient-to-r from-primary to-secondary text-white shadow-glow'
+                : 'border border-white/10 bg-white/[0.02] text-slate-300 hover:-translate-y-0.5 hover:border-primary/30 hover:text-white'
             }`}
           >
             {t.code.filters[key]}
@@ -136,10 +158,10 @@ export default function CodeProjects() {
 
                 {/* selo "Ao vivo" para demos navegáveis */}
                 {p.live && (
-                  <span className="pointer-events-none absolute left-3 top-3 flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-500/15 px-2.5 py-1 text-[11px] font-semibold text-emerald-300 backdrop-blur">
+                  <span className="pointer-events-none absolute left-3 top-3 flex items-center gap-1.5 rounded-full border border-primary/30 bg-primary/15 px-2.5 py-1 text-[11px] font-semibold text-primary backdrop-blur">
                     <span className="relative flex h-2 w-2">
-                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                      <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-75" />
+                      <span className="relative inline-flex h-2 w-2 rounded-full bg-primary" />
                     </span>
                     {t.code.live}
                   </span>

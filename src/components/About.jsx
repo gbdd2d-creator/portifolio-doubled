@@ -18,7 +18,7 @@ export default function About({ onNavigate }) {
           return (
             <Reveal key={a.title} delay={i * 0.1}>
               <div className="card-surface ring-gradient group flex h-full flex-col p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-glow">
-                <div className="mb-4 grid h-12 w-12 place-items-center rounded-xl bg-gradient-to-br from-neon/25 to-accent/10 text-neon-soft ring-1 ring-white/10 transition-all duration-300 group-hover:from-neon group-hover:to-accent group-hover:text-white group-hover:shadow-glow-sm">
+                <div className="mb-4 grid h-12 w-12 place-items-center rounded-xl bg-primary/10 text-primary ring-1 ring-primary/20">
                   <Icon size={21} />
                 </div>
                 <h3 className="text-lg font-semibold text-white">{a.title}</h3>
@@ -34,7 +34,7 @@ export default function About({ onNavigate }) {
 
                 <button
                   onClick={() => onNavigate?.('projetos')}
-                  className="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-medium text-slate-500 transition-colors hover:text-neon-soft"
+                  className="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-medium text-slate-500 transition-colors hover:text-primary"
                 >
                   {t.about.seeWork}
                   <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" />
@@ -48,7 +48,7 @@ export default function About({ onNavigate }) {
       {profile.location && (
         <Reveal delay={0.15} className="mt-6">
           <div className="flex items-center gap-2 text-sm text-slate-500">
-            <MapPin size={15} className="text-neon-soft" />
+            <MapPin size={15} className="text-primary" />
             {profile.location}
           </div>
         </Reveal>

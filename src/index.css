@@ -5,6 +5,12 @@
 @layer base {
   :root {
     color-scheme: dark;
+    /* tokens do design system */
+    --bg: #07070a;
+    --fg: #f4f4f6;
+    --card: #101014;
+    --line: rgba(255, 255, 255, 0.08);
+    --primary: #8b5cf6;
   }
 
   html {
@@ -12,10 +18,10 @@
   }
 
   body {
-    @apply bg-[color:var(--bg)] text-[color:var(--fg)] font-body antialiased;
+    @apply bg-ink-950 text-slate-100 font-body antialiased;
   }
 
-  /* fundo profundo com gradientes sutis + grão fino */
+  /* fundo limpo: um único halo suave no topo, sem grão nem aurora */
   body::before {
     content: '';
     position: fixed;
@@ -23,130 +29,89 @@
     z-index: -1;
     pointer-events: none;
     background:
-      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(139, 92, 246, 0.18), transparent 60%),
-      radial-gradient(ellipse 50% 40% at 110% 0%, rgba(14, 165, 233, 0.10), transparent 55%),
-      radial-gradient(ellipse 50% 50% at 0% 100%, rgba(236, 72, 153, 0.08), transparent 60%);
-  }
-
-  /* textura de grão extremamente leve */
-  body::after {
-    content: '';
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    opacity: 0.02;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3Ce feTurbulence type='fractalNoise' baseFrequency='0.3' numOctaves='1' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
-
-  /* máscara sutil para suavizar elementos sobre o fundo */
-  body::after {
-    mask-image: radial-gradient(ellipse at 50% 0%, black, transparent);
+      radial-gradient(ellipse 70% 45% at 50% -8%, rgba(139, 92, 246, 0.09), transparent 60%),
+      linear-gradient(to bottom, transparent 55%, rgba(8, 145, 178, 0.04));
   }
 
   h1, h2, h3, h4 {
-    @apply font-sans font-semibold leading-tight tracking-tight;
+    @apply font-sans font-semibold leading-tight tracking-tight text-white;
   }
 
   ::selection {
-    @apply bg-primary/20 text-primary;
+    @apply bg-primary/25 text-white;
   }
 
-  /* foco visível consistente (teclado) — acessibilidade + acabamento */
   :where(a, button, [role='button'], [tabindex]):focus-visible {
     outline: none;
-    @apply ring-2 ring-primary ring-offset-2;
+    @apply ring-2 ring-primary/70 ring-offset-2 ring-offset-ink-950;
   }
 
-  /* links sutis */
   a {
-    @apply transition-colors hover:text-primary underline underline-offset-4 hover:underline;
-  }
-
-  /* badges de destaque */
-  .badge {
-    @apply inline-flex items-center rounded-full px-2.5 py-1 text-xs font-medium transition-colors;
-  }
-  .badge-primary {
-    @apply badge bg-primary/10 text-primary border border-primary/20;
-  }
-  .badge-secondary {
-    @apply badge bg-secondary/10 text-secondary border border-secondary/20;
+    @apply transition-colors hover:text-primary underline-offset-4;
   }
 }
 
 @layer components {
   .container-x {
-    @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12;
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8 lg:px-10;
   }
 
+  /* ---------- tipografia de destaque ---------- */
   .gradient-text {
-    @apply bg-gradient-to-r from-primary via-secondary to-primary bg-clip-text text-transparent;
-    background-size: 200% auto;
-    animation: shimmer 7s linear infinite;
-    padding-right: 0.06em;
+    @apply bg-gradient-to-r from-primary via-accent to-secondary bg-clip-text text-transparent;
     -webkit-box-decoration-break: clone;
     box-decoration-break: clone;
   }
 
   .text-glow {
-    text-shadow: 0 0 32px rgba(139, 92, 246, 0.35);
+    text-shadow: none;
   }
 
   .hairline {
-    @apply h-px w-full bg-gradient-to-r from-transparent via-white/10 to-transparent;
+    @apply h-px w-full bg-white/10;
+  }
+
+  /* ---------- badges / chips ---------- */
+  .badge {
+    @apply inline-flex items-center rounded-full px-2.5 py-1 text-xs font-medium;
+  }
+  .badge-primary {
+    @apply badge bg-primary/10 text-primary-foreground text-primary border border-primary/25;
+  }
+  .badge-secondary {
+    @apply badge bg-secondary/10 text-secondary border border-secondary/25;
   }
 
   .chip {
-    @apply inline-flex items-center rounded-full border border-white/15 bg-white/[0.02] px-3 py-1 text-xs font-medium text-slate-400 transition-colors duration-200;
+    @apply inline-flex items-center rounded-md border border-white/10 bg-white/[0.03] px-2.5 py-1 text-xs font-medium text-slate-400 transition-colors duration-200;
   }
   .chip:hover {
-    @apply border-primary/40 text-primary;
+    @apply border-primary/30 text-primary;
   }
 
+  /* ---------- botões: sólido e fantasma, sem brilho ---------- */
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition-all duration-200 ease-out;
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold transition-all duration-200 ease-out;
   }
 
   .btn-primary {
-    @apply btn relative isolate overflow-hidden bg-primary text-white shadow-glow hover:-translate-y-0.5 active:translate-y-0;
-    transition: background-position 0.45s ease, transform 0.2s ease, box-shadow 0.2s ease;
-    background-image: linear-gradient(120deg, #a78bfa, #f472b6 42%, #ec4899);
-    background-size: 160% 160%;
-    background-position: 0% 50%;
-  }
-  .btn-primary:hover {
-    background-position: 100% 50%;
-    transform: translateY(-2px);
-    box-shadow: 0 0 0 1px rgba(139, 92, 246, 0.3), 0 12px 30px rgba(139, 92, 246, 0.3);
-  }
-  /* reflexo sutil no botão */
-  .btn-primary::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.2), transparent 70%);
-    transform: translateX(-130%) skewX(-12deg);
-    transition: transform 0.7s ease;
-  }
-  .btn-primary:hover::before {
-    transform: translateX(130%) skewX(-12deg);
+    @apply btn bg-primary text-white hover:bg-primary/90 active:scale-[0.98];
   }
 
   .btn-ghost {
-    @apply btn border border-white/20 bg-white/[0.02] text-slate-300 hover:-translate-y-0.5 hover:border-primary/30 hover:bg-white/[0.04] active:translate-y-0;
+    @apply btn border border-white/[0.12] bg-transparent text-slate-300 hover:border-white/25 hover:bg-white/[0.04] hover:text-white active:scale-[0.98];
   }
 
+  /* ---------- cards: superfície plana, borda fina ---------- */
   .card-surface {
-    @apply rounded-2xl border border-white/10 bg-[color:var(--card)] transition-colors duration-300;
+    @apply rounded-2xl border border-white/[0.07] bg-[#101014] transition-all duration-300;
   }
   .group-hover .card-surface,
   .card-surface:hover {
-    @apply border-white/15;
+    @apply border-white/[0.14];
   }
 
-  /* efeito de anel de foco no hover dos cards */
+  /* anel de foco discreto no hover (substitui o gradiente antigo) */
   .ring-gradient {
     position: relative;
   }
@@ -155,27 +120,22 @@
     position: absolute;
     inset: 0;
     border-radius: inherit;
-    padding: 1px;
-    background: linear-gradient(135deg, rgba(139, 92, 246, 0.6), rgba(14, 165, 233, 0.4), transparent 60%);
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
+    pointer-events: none;
+    box-shadow: inset 0 0 0 1px rgba(139, 92, 246, 0.25);
     opacity: 0;
     transition: opacity 0.3s ease;
-    pointer-events: none;
   }
   .group-hover .ring-gradient::after,
   .ring-gradient:hover::after {
     opacity: 1;
   }
 
-  /* estado active dos botões */
   .btn:active {
-    @apply scale-95;
+    @apply scale-[0.98];
   }
 }
 
-/* acessibilidade / desempenho: respeita quem prefere menos movimento */
+/* acessibilidade / desempenho */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -187,8 +147,8 @@
   }
 }
 
-/* scrollbar */
-::-webkit-scrollbar { width: 10px; height: 10px; }
-::-webkit-scrollbar-track { background: var(--bg); }
-::-webkit-scrollbar-thumb { background: var(--border); border-radius: 999px; }
-::-webkit-scrollbar-thumb:hover { background: var(--primary); }
+/* scrollbar fina */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.12); border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(139, 92, 246, 0.5); }

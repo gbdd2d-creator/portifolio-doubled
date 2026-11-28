@@ -60,11 +60,11 @@ export default function ProjectModal({ project, onClose }) {
                 <div className="flex items-center gap-3 py-3 pl-4 pr-16 sm:pl-5">
                   <div className="hidden items-center gap-1.5 sm:flex">
                     <span className="h-3 w-3 rounded-full bg-accent/70" />
-                    <span className="h-3 w-3 rounded-full bg-yellow-400/70" />
-                    <span className="h-3 w-3 rounded-full bg-emerald-400/70" />
+                    <span className="h-3 w-3 rounded-full bg-secondary/70" />
+                    <span className="h-3 w-3 rounded-full bg-primary/70" />
                   </div>
                   <div className="flex min-w-0 flex-1 items-center gap-2 rounded-lg border border-white/10 bg-ink-950/60 px-3 py-1.5 text-xs text-slate-400">
-                    <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400" />
+                    <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
                     <span className="truncate">{t.modal.preview} · {project.title}</span>
                   </div>
 

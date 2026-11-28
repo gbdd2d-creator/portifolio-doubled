@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import Reveal from './Reveal'
-import SectionHeading from './SectionHeading'
 import { codeProjects } from '../data/projects'
 import { useLang, localizeProject } from '../i18n'
 
@@ -60,14 +59,22 @@ export default function FeaturedWork({ onNavigate }) {
   const { t, lang } = useLang()
   const featured = featuredBase.map((p) => localizeProject(p, lang))
   return (
-    <section id="destaques" className="container-x scroll-mt-20 py-20 sm:py-28">
-      <div className="flex flex-wrap items-end justify-between gap-6">
-        <SectionHeading
-          eyebrow={t.featured.eyebrow}
-          title={t.featured.title}
-          description={t.featured.desc}
-        />
-        <Reveal className="mb-12 hidden sm:block">
+    <section id="destaques" className="scroll-mt-20 px-5 py-24 sm:px-10 lg:px-16">
+      <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
+        <Reveal>
+          <div className="mb-3 flex items-center gap-3">
+            <span className="font-sans text-sm font-bold tabular-nums text-primary">02</span>
+            <span className="h-px w-8 bg-primary/60" />
+            <span className="text-[11px] font-semibold uppercase tracking-[0.25em] text-slate-400">
+              {t.featured.eyebrow}
+            </span>
+          </div>
+          <h2 className="font-sans text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
+            {t.featured.title}
+          </h2>
+          <p className="mt-4 max-w-xl text-sm leading-relaxed text-slate-400">{t.featured.desc}</p>
+        </Reveal>
+        <Reveal className="hidden sm:block">
           <button onClick={() => onNavigate('projetos')} className="btn-ghost group whitespace-nowrap">
             {t.featured.seeAll}
             <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
@@ -75,12 +82,12 @@ export default function FeaturedWork({ onNavigate }) {
         </Reveal>
       </div>
 
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-6 sm:grid-cols-2">
         {featured.map((p, i) => (
-          <Reveal key={p.title} delay={(i % 3) * 0.08}>
+          <Reveal key={p.title} delay={(i % 2) * 0.08} className="h-full">
             <button
               onClick={() => onNavigate('projetos')}
-              className="card-surface ring-gradient group h-full w-full overflow-hidden text-left transition-all duration-300 hover:-translate-y-1.5 hover:shadow-glow"
+              className="card-surface ring-gradient group h-full w-full overflow-hidden text-left transition-all duration-300 hover:-translate-y-1"
             >
               <div className="relative">
                 {p.demo ? (
@@ -99,10 +106,10 @@ export default function FeaturedWork({ onNavigate }) {
                 )}
 
                 {p.live && (
-                  <span className="pointer-events-none absolute left-3 top-3 flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-500/15 px-2.5 py-1 text-[11px] font-semibold text-emerald-300 backdrop-blur">
+                  <span className="pointer-events-none absolute left-3 top-3 flex items-center gap-1.5 rounded-full border border-primary/30 bg-primary/15 px-2.5 py-1 text-[11px] font-semibold text-primary backdrop-blur">
                     <span className="relative flex h-2 w-2">
-                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                      <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-75" />
+                      <span className="relative inline-flex h-2 w-2 rounded-full bg-primary" />
                     </span>
                     {t.featured.live}
                   </span>
@@ -113,11 +120,11 @@ export default function FeaturedWork({ onNavigate }) {
                 </span>
               </div>
 
-              <div className="p-5">
-                <h3 className="font-sans text-lg font-semibold text-white transition-colors group-hover:text-neon-soft">
+              <div className="p-6">
+                <h3 className="font-sans text-xl font-semibold text-white">
                   {p.title}
                 </h3>
-                <p className="text-xs font-medium uppercase tracking-wide text-neon-soft">{p.subtitle}</p>
+                <p className="text-xs font-medium uppercase tracking-wide text-primary">{p.subtitle}</p>
                 <div className="mt-3 flex flex-wrap gap-1.5">
                   {p.tags.slice(0, 3).map((t) => (
                     <span key={t} className="chip text-[11px]">

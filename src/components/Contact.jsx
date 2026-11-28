@@ -75,21 +75,21 @@ export default function Contact() {
   ].filter(Boolean)
 
   const cardClass =
-    'group flex items-center gap-4 rounded-xl border border-white/10 bg-white/[0.03] px-5 py-4 text-left transition-all hover:-translate-y-0.5 hover:border-neon/40 hover:bg-white/[0.06] hover:shadow-glow-sm'
+    'group flex items-center gap-4 rounded-xl border border-white/10 bg-white/[0.03] px-5 py-4 text-left transition-all hover:-translate-y-0.5 hover:border-white/25 hover:bg-white/[0.05]'
 
   return (
     <section id="contato" className="container-x scroll-mt-20 py-16 sm:py-24">
       <Reveal>
-        <div className="relative overflow-hidden rounded-3xl border border-white/[0.08] bg-gradient-to-br from-ink-850 to-ink-900 px-6 py-14 sm:px-12 sm:py-16">
-          <div className="pointer-events-none absolute -left-20 -top-20 h-64 w-64 rounded-full bg-neon/20 blur-[100px]" />
-          <div className="pointer-events-none absolute -bottom-24 -right-10 h-64 w-64 rounded-full bg-accent/15 blur-[100px]" />
+        <div className="relative overflow-hidden rounded-3xl border border-white/[0.08] bg-[#0d0d11] px-6 py-14 sm:px-12 sm:py-16">
+          <div className="pointer-events-none absolute -left-20 -top-20 h-64 w-64 rounded-full bg-primary/10 blur-[100px]" />
+          <div className="pointer-events-none absolute -bottom-24 -right-10 h-64 w-64 rounded-full bg-secondary/10 blur-[100px]" />
 
           <div className="relative grid items-center gap-10 lg:grid-cols-[1fr_minmax(0,26rem)]">
             <div>
               <span className="chip mb-5 gap-2 py-1.5 pl-2.5">
                 <span className="relative flex h-1.5 w-1.5">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400/70" />
-                  <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary/70" />
+                  <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-primary" />
                 </span>
                 {t.contact.available}
               </span>
@@ -100,7 +100,7 @@ export default function Contact() {
               <ul className="mt-6 space-y-2.5 text-sm text-slate-400">
                 {t.contact.bullets.map((b) => (
                   <li key={b} className="flex items-center gap-2.5">
-                    <span className="h-1 w-1 rounded-full bg-neon-soft" />
+                    <span className="h-1 w-1 rounded-full bg-primary" />
                     {b}
                   </li>
                 ))}
@@ -112,7 +112,7 @@ export default function Contact() {
                 const Icon = c.icon
                 const inner = (
                   <>
-                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-gradient-to-br from-neon/20 to-accent/10 text-neon-soft ring-1 ring-white/10 transition-all duration-300 group-hover:from-neon group-hover:to-accent group-hover:text-white">
+                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary ring-1 ring-primary/20">
                       <Icon size={18} />
                     </span>
                     <span className="min-w-0 flex-1">
@@ -120,12 +120,12 @@ export default function Contact() {
                       <span className="block truncate text-sm font-medium text-white">{c.value}</span>
                     </span>
                     {c.action ? (
-                      <span className="flex items-center gap-1.5 text-xs font-medium text-slate-400 transition-colors group-hover:text-neon-soft">
+                      <span className="flex items-center gap-1.5 text-xs font-medium text-slate-400 transition-colors group-hover:text-primary">
                         {copied ? <Check size={16} /> : <Copy size={16} />}
                         {c.hint}
                       </span>
                     ) : (
-                      <ArrowUpRight size={18} className="text-slate-500 transition-colors group-hover:text-neon-soft" />
+                      <ArrowUpRight size={18} className="text-slate-500 transition-colors group-hover:text-primary" />
                     )}
                   </>
                 )

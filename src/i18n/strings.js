@@ -12,6 +12,7 @@ export const STRINGS = {
       seeProjects: 'Ver projetos',
       downloads: 'Baixar apps',
       contact: 'Entrar em contato',
+      quote: 'Orçamento rápido',
       scroll: 'Role para conhecer',
       statLabels: ['Projetos de código', 'Peças de design', 'Áreas de atuação'],
     },
@@ -87,6 +88,7 @@ export const STRINGS = {
       live: 'Ao vivo',
       openPreview: 'Abrir prévia',
       seeDetails: 'Ver detalhes',
+      searchPlaceholder: 'Buscar projetos...',
     },
     downloads: {
       eyebrow: 'Downloads',
@@ -150,6 +152,7 @@ export const STRINGS = {
       seeProjects: 'See projects',
       downloads: 'Download apps',
       contact: 'Contact me',
+      quote: 'Quick quote',
       scroll: 'Scroll to explore',
       statLabels: ['Code projects', 'Design pieces', 'Areas of work'],
     },
@@ -225,6 +228,7 @@ export const STRINGS = {
       live: 'Live',
       openPreview: 'Open preview',
       seeDetails: 'View details',
+      searchPlaceholder: 'Search projects...',
     },
     downloads: {
       eyebrow: 'Downloads',
@@ -288,6 +292,7 @@ export const STRINGS = {
       seeProjects: 'Ver proyectos',
       downloads: 'Descargar apps',
       contact: 'Contactarme',
+      quote: 'Presupuesto rápido',
       scroll: 'Desplázate para conocer',
       statLabels: ['Proyectos de código', 'Piezas de diseño', 'Áreas de trabajo'],
     },
@@ -363,6 +368,7 @@ export const STRINGS = {
       live: 'En vivo',
       openPreview: 'Abrir vista previa',
       seeDetails: 'Ver detalles',
+      searchPlaceholder: 'Buscar proyectos...',
     },
     downloads: {
       eyebrow: 'Descargas',

@@ -1,14 +1,15 @@
 import { useCallback, useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
-import Navbar from './components/Navbar'
+import Sidebar from './components/Sidebar'
 import Hero from './components/Hero'
 import TechMarquee from './components/TechMarquee'
+import Services from './components/Services'
 import FeaturedWork from './components/FeaturedWork'
-import About from './components/About'
 import Process from './components/Process'
 import Projects from './components/Projects'
 import Downloads from './components/Downloads'
 import HomeApps from './components/HomeApps'
+import Testimonials from './components/Testimonials'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
 import { TABS } from './tabs'
@@ -50,30 +51,33 @@ export default function App() {
 
   return (
     <>
-      <Navbar active={tab} onNavigate={navigate} />
-      <main className="min-h-[70vh] pt-16">
-        <motion.div
-          key={`${tab}/${service || ''}`}
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.35, ease: [0.21, 0.47, 0.32, 0.98] }}
-        >
-          {tab === 'inicio' && (
-            <>
-              <Hero onNavigate={navigate} />
-              <TechMarquee />
-              <FeaturedWork onNavigate={navigate} />
-              <HomeApps onNavigate={navigate} />
-              <About onNavigate={navigate} />
-              <Process onNavigate={navigate} />
-            </>
-          )}
-          {tab === 'projetos' && <Projects service={service} onNavigate={navigate} />}
-          {tab === 'downloads' && <Downloads />}
-          {tab === 'contato' && <Contact />}
-        </motion.div>
-      </main>
-      <Footer onNavigate={navigate} />
+      <Sidebar active={tab} onNavigate={navigate} />
+      <div className="md:pl-[260px]">
+        <main className="min-h-[70vh] pt-16 md:pt-0">
+          <motion.div
+            key={`${tab}/${service || ''}`}
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.35, ease: [0.21, 0.47, 0.32, 0.98] }}
+          >
+            {tab === 'inicio' && (
+              <>
+                <Hero onNavigate={navigate} />
+                <TechMarquee />
+                <Services onNavigate={navigate} />
+                <FeaturedWork onNavigate={navigate} />
+                <Process onNavigate={navigate} />
+                <HomeApps onNavigate={navigate} />
+                <Testimonials />
+              </>
+            )}
+            {tab === 'projetos' && <Projects service={service} onNavigate={navigate} />}
+            {tab === 'downloads' && <Downloads />}
+            {tab === 'contato' && <Contact />}
+          </motion.div>
+        </main>
+        <Footer onNavigate={navigate} />
+      </div>
     </>
   )
 }

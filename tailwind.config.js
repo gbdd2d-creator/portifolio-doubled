@@ -4,22 +4,26 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Paleta sofisticada - Dark professional
+        // Nova paleta clean - Dark Sophisticated
         ink: {
-          950: '#08080c',
-          900: '#0e0e14',
-          850: '#14141e',
-          800: '#1a1a24',
-          700: '#20202a',
+          950: '#040406',
+          900: '#0a0a0d',
+          850: '#101014',
+          800: '#16161a',
+          700: '#1c1c20',
         },
-        // Gradientes premium
+        // Cores principais - substituindo neon por primárias sofisticadas
         primary: {
           DEFAULT: '#8b5cf6',
           foreground: '#f8fafc',
+          50: '#f3f4f6',
+          100: '#e5e7eb',
         },
         secondary: {
-          DEFAULT: '#06b6d4',
-          foreground: '#0c0c10',
+          DEFAULT: '#0891b2',
+          foreground: '#0f172a',
+          50: '#f0f9ff',
+          100: '#e0f2fe',
         },
         muted: {
           DEFAULT: '#6b7280',
@@ -28,6 +32,8 @@ export default {
         accent: {
           DEFAULT: '#ec4899',
           soft: '#f472b6',
+          50: '#fef2ff',
+          100: '#feable',
         },
         card: {
           DEFAULT: '#18181f',
@@ -36,21 +42,62 @@ export default {
         border: {
           DEFAULT: '#30363d',
         },
+        // Compatibilidade: componentes usam classes neon (Projects, Downloads, etc.)
+        // mapeadas para a paleta primary para manter o design coerente
+        neon: {
+          DEFAULT: '#8b5cf6',
+          soft: '#a78bfa',
+        },
+        // Novas cores clean
+        surface: {
+          DEFAULT: '#0f0f14',
+          subtle: '#1a1a20',
+        },
+        info: {
+          DEFAULT: '#06b6d4',
+          muted: '#93c5dc',
+        },
+        success: {
+          DEFAULT: '#22c55e',
+          muted: '#86efac',
+        },
+        warning: {
+          DEFAULT: '#f59e0b',
+          muted: '#fbbf24',
+        },
+        error: {
+          DEFAULT: '#ef4444',
+          muted: '#f87171',
+        },
       },
       fontFamily: {
         sans: ['Archivo', 'system-ui', 'sans-serif'],
         body: ['Space Grotesk', 'system-ui', 'sans-serif'],
+        display: ['Playfair Display', 'serif'],
       },
       boxShadow: {
-        glow: '0 0 0 1px rgba(139, 92, 246, 0.28), 0 18px 50px -20px rgba(139, 92, 246, 0.5)',
-        'glow-sm': '0 0 0 1px rgba(139, 92, 255, 0.22), 0 10px 34px -12px rgba(139, 92, 255, 0.45)',
-        'glow-card': '0 4px 20px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(139, 92, 246, 0.15)',
-        'inset-card': 'inset 0 1px 0 rgba(255, 255, 255, 0.05)',
+        // Sombras mais sutis - clean
+        glow: '0 0 0 1px rgba(139, 92, 246, 0.15), 0 8px 20px -10px rgba(0, 0, 0, 0.4)',
+        'glow-sm': '0 0 0 1px rgba(139, 92, 246, 0.1), 0 6px 14px -8px rgba(0, 0, 0, 0.3)',
+        'glow-card': '0 4px 12px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(139, 92, 246, 0.1)',
+        'glow-cyan': '0 0 20px rgba(6, 182, 212, 0.4)',
+        'inset-card': 'inset 0 1px 0 rgba(255, 255, 255, 0.03)',
+        'elevated': '0 10px 40px rgba(0, 0, 0, 0.3)',
+        // Sombras para cards e elementos
+        card: '0 2px 8px rgba(0, 0, 0, 0.2)',
+        input: '0 1px 2px rgba(0, 0, 0, 0.1)',
+      },
+      borderRadius: {
+        lg: '12px',
+        md: '8px',
+        sm: '4px',
+        none: '0px',
       },
       keyframes: {
+        // Animações mais sutis
         float: {
           '0%,100%': { transform: 'translateY(0px)' },
-          '50%': { transform: 'translateY(-8px)' },
+          '50%': { transform: 'translateY(-4px)' },
         },
         bob: {
           '0%,100%': { transform: 'translateY(-2px)' },
@@ -65,16 +112,16 @@ export default {
           '100%': { transform: 'translateX(-50%)' },
         },
         'pulse-glow': {
-          '0%,100%': { opacity: '0.5' },
-          '50%': { opacity: '0.85' },
+          '0%,100%': { opacity: '0.4' },
+          '50%': { opacity: '0.7' },
         },
         'spin-slow': {
           to: { transform: 'rotate(360deg)' },
         },
         aurora: {
           '0%,100%': { transform: 'translate(0,0) scale(1)' },
-          '33%': { transform: 'translate(4%,-4%) scale(1.08)' },
-          '66%': { transform: 'translate(-3%,3%) scale(0.96)' },
+          '33%': { transform: 'translate(4%,-4%) scale(1.05)' },
+          '66%': { transform: 'translate(-3%,3%) scale(0.95)' },
         },
         'gradient-pan': {
           '0%,100%': { backgroundPosition: '0% 50%' },
@@ -90,25 +137,47 @@ export default {
         },
         'float-slow': {
           '0%,100%': { transform: 'translateY(0)' },
-          '50%': { transform: 'translateY(-12px)' },
+          '50%': { transform: 'translateY(-8px)' },
         },
         'scale-in': {
           '0%': { transform: 'scale(0.95)', opacity: 0 },
           '100%': { transform: 'scale(1)', opacity: 1 },
         },
+        // Nova animação de slide-in
+        'slide-in': {
+          '0%': { opacity: 0, transform: 'translateY(20px)' },
+          '100%': { opacity: 1, transform: 'translateY(0)' },
+        },
+        'fade-in': {
+          '0%': { opacity: 0 },
+          '100%': { opacity: 1 },
+        },
+        'fade-in-up': {
+          '0%': { opacity: 0, transform: 'translateY(10px)' },
+          '100%': { opacity: 1, transform: 'translateY(0)' },
+        },
+        'counter-up': {
+          '0%': { number: 0 },
+          '100%': { number: '{target}' },
+        },
       },
       animation: {
-        float: 'float 6s ease-in-out infinite',
-        bob: 'bob 1.8s ease-in-out infinite',
-        shimmer: 'shimmer 6s linear infinite',
-        marquee: 'marquee 28s linear infinite',
-        'pulse-glow': 'pulse-glow 5s ease-in-out infinite',
-        'spin-slow': 'spin-slow 24s linear infinite',
-        aurora: 'aurora 18s ease-in-out infinite',
-        'gradient-pan': 'gradient-pan 8s ease-in-out infinite',
-        shine: 'shine 6s ease-in-out infinite',
-        'float-slow': 'float-slow 8s ease-in-out infinite',
+        float: 'float 8s ease-in-out infinite',
+        bob: 'bob 2s ease-in-out infinite',
+        shimmer: 'shimmer 8s linear infinite',
+        marquee: 'marquee 32s linear infinite',
+        'pulse-glow': 'pulse-glow 6s ease-in-out infinite',
+        'spin-slow': 'spin-slow 30s linear infinite',
+        aurora: 'aurora 20s ease-in-out infinite',
+        'gradient-pan': 'gradient-pan 10s ease-in-out infinite',
+        shine: 'shine 8s ease-in-out infinite',
+        'float-slow': 'float-slow 10s ease-in-out infinite',
         'scale-in': 'scale-in 0.4s ease-out',
+        // Novas animações clean
+        'slide-in': 'slide-in 0.6s ease-out forwards',
+        'fade-in': 'fade-in 0.5s ease-out forwards',
+        'fade-in-up': 'fade-in-up 0.5s ease-out forwards',
+        'counter-up': 'counter-up 2s ease-out forwards',
       },
     },
   },

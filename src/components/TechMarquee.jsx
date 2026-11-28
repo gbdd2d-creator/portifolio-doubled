@@ -15,9 +15,9 @@ export default function TechMarquee() {
         {row.map((t, i) => (
           <span
             key={i}
-            className="inline-flex items-center gap-2 rounded-full border border-white/[0.07] bg-white/[0.02] px-4 py-1.5 text-sm font-medium text-slate-400 transition-colors duration-200 hover:border-neon/30 hover:text-neon-soft"
+            className="inline-flex items-center gap-2 rounded-full border border-white/[0.07] bg-white/[0.02] px-4 py-1.5 text-sm font-medium text-slate-400 transition-colors duration-200 hover:border-primary/30 hover:text-primary"
           >
-            <span className="h-1.5 w-1.5 rounded-full bg-neon/50" />
+            <span className="h-1.5 w-1.5 rounded-full bg-primary/50" />
             {t}
           </span>
         ))}
