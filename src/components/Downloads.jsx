@@ -1,13 +1,27 @@
-import { Gauge, MousePointerClick, Wallet, Download, MessageCircle, Package, Monitor, Smartphone, ExternalLink } from 'lucide-react'
+import {
+  Gauge,
+  MousePointerClick,
+  Wallet,
+  Download,
+  MessageCircle,
+  Package,
+  Monitor,
+  Smartphone,
+  Globe,
+  ExternalLink,
+  Plus,
+  MoreVertical,
+  Share,
+} from 'lucide-react'
 import SectionHeading from './SectionHeading'
 import Reveal from './Reveal'
-import { downloadApps } from '../data/downloads'
+import { downloadApps, FINANCEIRO_URL } from '../data/downloads'
 import { profile } from '../config'
 import { useLang } from '../i18n'
 
 const icons = { Gauge, MousePointerClick, Wallet }
 
-const platformIcons = { Windows: Monitor, Android: Smartphone }
+const platformIcons = { Windows: Monitor, Android: Smartphone, Web: Globe }
 
 function waLink(message) {
   return `https://wa.me/${profile.whatsapp}?text=${encodeURIComponent(message)}`
@@ -42,17 +56,154 @@ function CardArt({ app }) {
 function PlatformBadge({ app }) {
   const Icon = platformIcons[app.platform] || Monitor
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-1 text-[11px] font-medium text-slate-300">
+    <span
+      className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-1 text-[11px] font-medium text-slate-300 ${
+        app.external ? 'hidden sm:inline-flex' : ''
+      }`}
+    >
       <Icon size={12} className="text-neon-soft" />
       {app.platform}
-      <span className="text-slate-500">·</span>
-      v{app.version}
+      {app.version && (
+        <>
+          <span className="text-slate-500">·</span>v{app.version}
+        </>
+      )}
     </span>
+  )
+}
+
+/* Botões / links do rodapé do card */
+function CardActions({ app, t }) {
+  if (app.external) {
+    return (
+      <a href={app.external} target="_blank" rel="noopener noreferrer" className="btn-primary group w-full">
+        <ExternalLink size={16} />
+        {t.downloads.openSite} · {app.title}
+        <span className="ml-auto text-xs font-normal opacity-75">↗</span>
+      </a>
+    )
+  }
+
+  if (app.files) {
+    return (
+      <div className="flex flex-col gap-2">
+        {app.files.map((f) =>
+          f.external ? (
+            <a
+              key={f.label}
+              href={f.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-primary w-full"
+            >
+              <ExternalLink size={16} />
+              {t.downloads.download} · {f.label}
+              <span className="text-xs font-normal opacity-75">({f.size})</span>
+            </a>
+          ) : (
+            <a key={f.label} href={f.url} download className="btn-primary w-full">
+              <Download size={16} />
+              {t.downloads.download} · {f.label}
+              <span className="text-xs font-normal opacity-75">({f.size})</span>
+            </a>
+          )
+        )}
+      </div>
+    )
+  }
+
+  return (
+    <a
+      href={waLink(t.downloads.requestMsg.replace('{app}', app.title))}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="btn-ghost w-full"
+    >
+      <MessageCircle size={16} className="text-neon-soft" />
+      {t.downloads.requestBtn}
+    </a>
+  )
+}
+
+/* Tutorial: como adicionar o site à tela inicial (Android/Chrome e iOS/Safari) */
+function InstallGuide({ t }) {
+  const guide = t.downloads
+  const steps = [
+    {
+      key: 'android',
+      title: guide.androidTitle,
+      icon: MoreVertical,
+      platformIcon: Smartphone,
+      list: guide.androidSteps,
+    },
+    {
+      key: 'ios',
+      title: guide.iosTitle,
+      icon: Share,
+      platformIcon: Share,
+      list: guide.iosSteps,
+    },
+  ]
+
+  return (
+    <Reveal>
+      <div className="card-surface ring-gradient group mt-6 overflow-hidden p-6 sm:p-8">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+          <div className="flex items-start gap-3">
+            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-neon/25 to-accent/15 text-neon-soft ring-1 ring-white/10">
+              <Plus size={20} />
+            </span>
+            <div>
+              <h3 className="font-sans text-lg font-semibold text-white">{guide.installTitle}</h3>
+              <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-slate-400">{guide.installDesc}</p>
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-6 grid gap-4 sm:grid-cols-2">
+          {steps.map((s) => {
+            const StepIcon = s.icon
+            return (
+              <div key={s.key} className="rounded-xl border border-white/10 bg-white/[0.02] p-5">
+                <div className="flex items-center gap-2">
+                  <StepIcon size={15} className="text-neon-soft" />
+                  <h4 className="text-sm font-semibold text-white">{s.title}</h4>
+                </div>
+                <ol className="mt-4 space-y-3">
+                  {s.list.map((step, i) => (
+                    <li key={step} className="flex gap-3 text-sm leading-relaxed text-slate-400">
+                      <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-white/[0.06] text-[11px] font-semibold text-neon-soft">
+                        {i + 1}
+                      </span>
+                      <span>{step}</span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            )
+          })}
+        </div>
+
+        <div className="mt-6 flex flex-col gap-4 border-t border-white/10 pt-5 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-xs leading-relaxed text-slate-500">{guide.installNote}</p>
+          <a
+            href={FINANCEIRO_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-ghost shrink-0 px-5 py-2.5 text-sm"
+          >
+            <ExternalLink size={15} className="text-neon-soft" />
+            {guide.openFinance}
+          </a>
+        </div>
+      </div>
+    </Reveal>
   )
 }
 
 export default function Downloads() {
   const { t } = useLang()
+  const hasInstallable = downloadApps.some((app) => app.installable)
 
   return (
     <section id="downloads" className="container-x scroll-mt-20 py-20 sm:py-28">
@@ -86,47 +237,15 @@ export default function Downloads() {
                 </div>
 
                 <div className="mt-auto pt-6">
-                  {app.files ? (
-                    <div className="flex flex-col gap-2">
-                      {app.files.map((f) =>
-                        f.external ? (
-                          <a
-                            key={f.label}
-                            href={f.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="btn-primary w-full"
-                          >
-                            <ExternalLink size={16} />
-                            {t.downloads.download} · {f.label}
-                            <span className="text-xs font-normal opacity-75">({f.size})</span>
-                          </a>
-                        ) : (
-                          <a key={f.label} href={f.url} download className="btn-primary w-full">
-                            <Download size={16} />
-                            {t.downloads.download} · {f.label}
-                            <span className="text-xs font-normal opacity-75">({f.size})</span>
-                          </a>
-                        )
-                      )}
-                    </div>
-                  ) : (
-                    <a
-                      href={waLink(t.downloads.requestMsg.replace('{app}', app.title))}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn-ghost w-full"
-                    >
-                      <MessageCircle size={16} className="text-neon-soft" />
-                      {t.downloads.requestBtn}
-                    </a>
-                  )}
+                  <CardActions app={app} t={t} />
                 </div>
               </div>
             </div>
           </Reveal>
         ))}
       </div>
+
+      {hasInstallable && <InstallGuide t={t} />}
     </section>
   )
 }

@@ -5,9 +5,14 @@ const DL = (p) => import.meta.env.BASE_URL + 'downloads/' + p
 /* Link de download direto do Google Drive (export=download) */
 const GD = (id) => 'https://drive.google.com/uc?export=download&id=' + id
 
-/* Aplicativos disponíveis para download.
+/* Site do Financeiro (PWA) — em vez de baixar, o usuário abre o site
+   e adiciona à tela inicial do celular (instruções na seção de downloads). */
+export const FINANCEIRO_URL = 'https://financeiro-amarelo.vercel.app/'
+
+/* Aplicativos disponíveis.
    - files[]: arquivos hospedados em /public/downloads (baixam direto).
-   - request: true -> arquivo grande demais para hospedar no site; pedir via WhatsApp. */
+   - external: URL -> card abre o site/app externo em nova aba (sem download).
+   - installable: true -> card mostra também o tutorial de "adicionar à tela inicial". */
 export const downloadApps = [
   {
     title: 'WinGame Optimizer',
@@ -44,21 +49,12 @@ export const downloadApps = [
   {
     title: 'Financeiro',
     subtitle: 'App de controle financeiro',
-    desc: 'Aplicativo PWA para organizar ganhos e gastos, instalável no Android. Login com Google e sincronização na nuvem.',
+    desc: 'Aplicativo PWA para organizar ganhos e gastos, com login e sincronização na nuvem. Abra o site e adicione à tela inicial do celular para usar como um app.',
     icon: 'Wallet',
     version: '1.0',
-    platform: 'Android',
+    platform: 'Web',
     tags: ['PWA', 'Firebase', 'JavaScript'],
-    files: [{ label: 'Financeiro.apk', url: DL('Financeiro.apk'), size: '1 MB' }],
-  },
-  {
-    title: 'Otimizador Windows',
-    subtitle: 'Sistema de otimização',
-    desc: 'Aplicação com interface gráfica (PowerShell + WPF) para otimizar Windows 10/11 com segurança e reversibilidade.',
-    icon: 'Gauge',
-    version: '1.0',
-    platform: 'Windows',
-    tags: ['PowerShell', 'WPF', 'Windows'],
-    files: [{ label: 'OtimizadorWindows.exe', url: DL('OtimizadorWindows.exe'), size: '0,1 MB' }],
+    external: FINANCEIRO_URL,
+    installable: true,
   },
 ]
