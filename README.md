@@ -47,3 +47,4 @@ O `base: './'` no `vite.config.js` já deixa o site funcionando em qualquer um d
 
 As imagens dos sites em `public/assets/code/` foram capturadas automaticamente.
 Para atualizar uma, basta substituir o arquivo `.png` correspondente mantendo o mesmo nome.
+"# portifolio-doubled" 
