@@ -2,9 +2,6 @@
 const A = (p) => import.meta.env.BASE_URL + 'assets/' + p
 const DL = (p) => import.meta.env.BASE_URL + 'downloads/' + p
 
-/* Link de download direto do Google Drive (export=download) */
-const GD = (id) => 'https://drive.google.com/uc?export=download&id=' + id
-
 /* Site do Financeiro (PWA) — em vez de baixar, o usuário abre o site
    e adiciona à tela inicial do celular (instruções na seção de downloads). */
 export const FINANCEIRO_URL = 'https://financeiro-amarelo.vercel.app/'
@@ -19,7 +16,7 @@ export const downloadApps = [
     subtitle: 'Otimizador de Windows para gamers',
     desc: 'Aplicativo desktop que otimiza o Windows para jogos e trabalho: perfis prontos, monitor em tempo real e reversão segura.',
     image: A('code/wingame.webp'),
-    version: '1.1.0',
+    version: '1.2.0',
     platform: 'Windows',
     tags: ['Electron', 'React', 'TypeScript'],
     files: [
@@ -30,9 +27,8 @@ export const downloadApps = [
       },
       {
         label: 'Instalador (.exe)',
-        url: GD('1kFLtYugSD-AbgAxIinq5IgaKsrfa9twF'),
-        size: '~75 MB',
-        external: true,
+        url: DL('WinGame-Optimizer-Setup-1.2.0.exe'),
+        size: '74,6 MB',
       },
     ],
   },
